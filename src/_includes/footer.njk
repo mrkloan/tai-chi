@@ -9,6 +9,7 @@
     </div>
     
     <nav class="footer__nav" aria-label="Navigation secondaire">
+      <p class="footer__nav-title">Navigation</p>
       <ul class="footer__nav-list">
         <li class="footer__nav-item">
           <a href="/" class="footer__nav-link">Accueil</a>
@@ -26,13 +27,17 @@
     </nav>
     
     <div class="footer__contact">
+      <p class="footer__nav-title">Contact</p>
       <p class="footer__contact-item">
         <a href="mailto:{{ site.contact.email }}" class="footer__contact-link">{{ site.contact.email }}</a>
+      </p>
+      <p class="footer__contact-item">
+        {{ site.address.postal_code }} {{ site.address.city }}
       </p>
     </div>
   </div>
   
   <div class="footer__bottom">
-    <p class="footer__copyright">&copy; {{ "now" | date("yyyy") }} EFMIE Tai Chi Chuan. Tous droits réservés.</p>
+    <p class="footer__copyright">&copy; {{ "now" | date("yyyy") }} EFMIE - École des Formes Martiales Internes et Externes. Tous droits réservés.</p>
   </div>
 </footer>

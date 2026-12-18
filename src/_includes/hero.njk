@@ -2,24 +2,24 @@
   <div class="hero__overlay"></div>
   <div class="hero__content">
     <h1 id="hero-title" class="hero__title">
-      <span class="hero__title-main">{{ title | default("Tai Chi Chuan") }}</span>
-      <span class="hero__title-sub">{{ subtitle | default("à Neuilly-sur-Seine") }}</span>
+      <span class="hero__title-main">{{ heroData.title | default("Tai Chi Chuan") }}</span>
+      <span class="hero__title-sub">{{ heroData.subtitle | default("à Neuilly-sur-Seine") }}</span>
     </h1>
     
-    {% if description %}
-    <p class="hero__description">{{ description }}</p>
+    {% if heroData.description %}
+    <p class="hero__description">{{ heroData.description }}</p>
     {% endif %}
     
-    {% if cta %}
+    {% if heroData.cta %}
     <div class="hero__cta">
-      {% for item in cta %}
+      {% for item in heroData.cta %}
       <a href="{{ item.url }}" class="button button--{{ item.style | default("primary") }}">{{ item.text }}</a>
       {% endfor %}
     </div>
     {% endif %}
   </div>
   
-  {% if background %}
-  <div class="hero__background" style="--bg-image: url('{{ background }}')"></div>
+  {% if heroData.background %}
+  <div class="hero__background" style="--bg-image: url('{{ heroData.background }}')"></div>
   {% endif %}
 </section>

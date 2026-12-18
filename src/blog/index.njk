@@ -1,35 +1,36 @@
 ---
 layout: page.njk
-title: "Blog - École EFMIE Tai Chi Chuan"
+title: "Blog"
 description: "Retrouvez nos articles, conseils pratiques et actualités sur le Tai Chi Chuan et le Qi Gong."
 ---
 
-<h2>Nos dernières publications</h2>
-
-<p class="text-center">
-  Découvrez nos articles sur les disciplines que nous enseignons, des conseils pratiques 
-  pour votre entraînement, des comptes-rendus d'événements et des réflexions sur la philosophie 
-  du Tai Chi Chuan et du Qi Gong. 
-</p>
-
-<p class="text-center">
-  <em>De nouveaux contenus sont régulièrement ajoutés pour vous accompagner dans votre pratique.</em>
-</p>
-
-{% set allPosts = collections.posts %}
-{% if allPosts.length > 0 %}
-<div class="blog__grid">
-  {% for post in allPosts %}
-  {% include "card.njk" %}
-  {% endfor %}
+<div class="section">
+  <div class="section__inner">
+    <header class="section__header">
+      <h1 class="section__title">Nos articles</h1>
+      <p class="section__description">
+        Découvrez nos articles sur le Tai Chi Chuan et le Qi Gong : conseils pratiques, 
+        bienfaits pour la santé et philosophie de ces arts énergétiques.
+      </p>
+    </header>
+    
+    {% set allPosts = collections.posts %}
+    {% if allPosts.length > 0 %}
+    <div class="blog__grid">
+      {% for post in allPosts %}
+      {% include "card.njk" %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center">
+      <em>Aucun article publié pour le moment. Revenez bientôt !</em>
+    </p>
+    {% endif %}
+    
+    <div class="text-center mt-xl">
+      <p>
+        Une suggestion de sujet ? <a href="mailto:{{ site.contact.email }}?subject=Suggestion%20d'article">Contactez-nous</a> !
+      </p>
+    </div>
+  </div>
 </div>
-{% else %}
-<p class="text-center mt-lg">
-  <em>Aucun article publié pour le moment. Revenez bientôt pour découvrir nos prochains contenus !</em>
-</p>
-{% endif %}
-
-<p class="text-center mt-lg">
-  Vous avez une question ou un sujet que vous aimeriez voir traité ? 
-  <a href="mailto:{{ site.contact.email }}?subject=Suggestion%20d'article">Contactez-nous</a> !
-</p>

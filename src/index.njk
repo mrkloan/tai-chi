@@ -2,37 +2,32 @@
 layout: home.njk
 title: "École des Formes Martiales Internes et Externes (EFMIE)"
 description: "Tai Chi Chuan et Qi Gong à Neuilly-sur-Seine - Cours pour tous niveaux, démonstrations et événements"
-image: "/images/og-image.jpg"
 ---
 
-{# Hero Section #}
 {% set heroData = {
   "title": "EFMIE",
   "subtitle": "Tai Chi Chuan & Qi Gong",
-  "description": "École des Formes Martiales Internes et Externes (EFMIE) à Neuilly-sur-Seine",
-  "background": "/images/hero-bg.jpg",
+  "description": "École des Formes Martiales Internes et Externes à Neuilly-sur-Seine. Découvrez ces arts énergétiques millénaires dans une ambiance conviviale et bienveillante.",
   "cta": [
     { "text": "Découvrir nos disciplines", "url": "/a-propos/", "style": "primary" },
-    { "text": "Horaires et lieu", "url": "/contact/", "style": "secondary" }
+    { "text": "Horaires et tarifs", "url": "/contact/", "style": "secondary" }
   ]
 } %}
 
 {% include "hero.njk" %}
 
-{# Introduction Section #}
 <section class="section" aria-labelledby="intro-title">
   <div class="section__inner">
     <h2 id="intro-title" class="section__title">Bienvenue à l'EFMIE</h2>
     <p class="section__description text-center">
       Découvrez une approche holistique du bien-être à travers le <strong>Tai Chi Chuan</strong> 
-      et le <strong>Qi Gong</strong>. Nos cours à Neuilly-sur-Seine s'adressent à tous, 
+      et le <strong>Qi Gong</strong>. Nos cours à Neuilly-sur-Seine s'adressent à tous,
       des débutants aux pratiquants confirmés.
     </p>
   </div>
 </section>
 
-{# Disciplines Section #}
-<section class="section" aria-labelledby="disciplines-title">
+<section class="section section--alt" aria-labelledby="disciplines-title">
   <div class="section__inner">
     <header class="section__header">
       <h2 id="disciplines-title" class="section__title">Nos disciplines</h2>
@@ -46,24 +41,25 @@ image: "/images/og-image.jpg"
         <div class="feature__icon" aria-hidden="true">🧘</div>
         <h3 class="feature__title">Tai Chi Chuan</h3>
         <p class="feature__description">
-          Art martial interne chinois, le Tai Chi Chuan allie mouvements lents et fluides, 
+          Art martial interne chinois, le Tai Chi Chuan allie mouvements lents et fluides,
           respiration consciente et concentration pour harmoniser corps et esprit.
         </p>
+        <a href="/a-propos/#tai-chi" class="feature__link">En savoir plus →</a>
       </div>
       
       <div class="feature">
         <div class="feature__icon" aria-hidden="true">🌿</div>
         <h3 class="feature__title">Qi Gong</h3>
         <p class="feature__description">
-          Pratique millénaire de santé, le Qi Gong repose sur des exercices de respiration, 
+          Pratique millénaire de santé, le Qi Gong repose sur des exercices de respiration,
           des postures et des mouvements pour cultiver et équilibrer l'énergie vitale.
         </p>
+        <a href="/a-propos/#qi-gong" class="feature__link">En savoir plus →</a>
       </div>
     </div>
   </div>
 </section>
 
-{# Benefits Section #}
 <section class="section" aria-labelledby="benefits-title">
   <div class="section__inner">
     <header class="section__header">
@@ -73,12 +69,12 @@ image: "/images/og-image.jpg"
       </p>
     </header>
     
-    <div class="features">
+    <div class="features features--4">
       <div class="feature">
         <div class="feature__icon" aria-hidden="true">💪</div>
         <h3 class="feature__title">Santé physique</h3>
         <p class="feature__description">
-          Renforcez votre corps, améliorez votre souplesse et préservez votre vitalité 
+          Renforcez votre corps, améliorez votre souplesse et préservez votre vitalité
           grâce à des mouvements doux et progressifs.
         </p>
       </div>
@@ -87,7 +83,7 @@ image: "/images/og-image.jpg"
         <div class="feature__icon" aria-hidden="true">⚖️</div>
         <h3 class="feature__title">Équilibre mental</h3>
         <p class="feature__description">
-          Cultivez la sérénité, réduisez le stress et développez une meilleure concentration 
+          Cultivez la sérénité, réduisez le stress et développez une meilleure concentration
           par la pratique régulière.
         </p>
       </div>
@@ -104,7 +100,7 @@ image: "/images/og-image.jpg"
         <div class="feature__icon" aria-hidden="true">❤️</div>
         <h3 class="feature__title">Énergie vitale</h3>
         <p class="feature__description">
-          Stimulez et harmonisez la circulation de votre énergie pour un mieux-être 
+          Stimulez et harmonisez la circulation de votre énergie pour un mieux-être
           durable au quotidien.
         </p>
       </div>
@@ -112,16 +108,39 @@ image: "/images/og-image.jpg"
   </div>
 </section>
 
-{# CTA Section #}
-<section class="section" style="background-color: var(--color-primary); color: var(--color-white);">
+<section class="section section--cta" aria-labelledby="cta-title">
   <div class="section__inner text-center">
-    <h2 class="section__title" style="color: var(--color-white);">Rejoignez-nous</h2>
-    <p class="section__description" style="color: var(--color-secondary-light);">
-      Découvrez les bienfaits du Tai Chi Chuan et du Qi Gong dans un cadre convivial 
-      à Neuilly-sur-Seine.
+    <h2 id="cta-title" class="section__title">Rejoignez-nous</h2>
+    <p class="section__description">
+      Découvrez les bienfaits du Tai Chi Chuan et du Qi Gong dans un cadre convivial
+      à Neuilly-sur-Seine. Premier cours d'essai gratuit !
     </p>
     <div class="mt-lg">
-      <a href="/contact/" class="button button--secondary">Voir les horaires et tarifs</a>
+      <a href="/contact/" class="button button--large">Voir les horaires et tarifs</a>
     </div>
   </div>
 </section>
+
+{% set allPosts = collections.posts %}
+{% if allPosts.length > 0 %}
+<section class="section section--alt" aria-labelledby="recent-posts-title">
+  <div class="section__inner">
+    <header class="section__header">
+      <h2 id="recent-posts-title" class="section__title">Derniers articles</h2>
+      <p class="section__description">
+        Conseils, bienfaits et philosophie du Tai Chi Chuan et du Qi Gong.
+      </p>
+    </header>
+    
+    <div class="blog__grid">
+      {% for post in allPosts | slice(0, 2) %}
+      {% include "card.njk" %}
+      {% endfor %}
+    </div>
+    
+    <div class="text-center mt-lg">
+      <a href="/blog/" class="button button--secondary">Voir tous les articles</a>
+    </div>
+  </div>
+</section>
+{% endif %}

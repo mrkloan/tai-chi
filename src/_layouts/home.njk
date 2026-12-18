@@ -2,16 +2,4 @@
 layout: base.njk
 ---
 
-{% set heroData = {
-  "title": "Tai Chi Chuan",
-  "subtitle": "EFMIE",
-  "description": "Tai Chi Chuan et Qi Gong à Neuilly-sur-Seine - Cours pour tous niveaux, démonstrations et événements.",
-  "background": "/images/hero-bg.jpg",
-  "cta": [
-    { "text": "Découvrir", "url": "/a-propos/", "style": "primary" },
-    { "text": "Nous rejoindre", "url": "/contact/", "style": "secondary" }
-  ]
-} %}
-
-{% include "hero.njk" %}
-
+{{ content | safe }}

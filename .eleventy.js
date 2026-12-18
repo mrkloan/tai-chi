@@ -46,8 +46,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/robots.txt");
 
   // Custom filters
-  eleventyConfig.addFilter("date", function (date, format = "dd MMMM yyyy") {
-    const dt = new Date(date);
+  eleventyConfig.addFilter("date", function (date, format = "full") {
+    const dt = date === "now" ? new Date() : new Date(date);
+    if (format === "yyyy") return dt.getFullYear().toString();
+    if (format === "YYYY") return dt.getFullYear().toString();
     return dt.toLocaleDateString("fr-FR", {
       day: "numeric",
       month: "long",
@@ -56,7 +58,7 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("isoDate", function (date) {
-    const dt = new Date(date);
+    const dt = date === "now" ? new Date() : new Date(date);
     return dt.toISOString();
   });
 
@@ -107,12 +109,13 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode("meta", function (data) {
     const site = this.ctx.site;
     const pageTitle = data.title || site.title;
+    const fullTitle = pageTitle === site.title ? pageTitle : `${pageTitle} | ${site.title}`;
     const pageDescription = data.description || site.description;
     const pageUrl = data.url || site.url + this.page.url;
     const pageImage = data.image || site.image;
 
     return `
-      <title>${pageTitle} | ${site.title}</title>
+      <title>${fullTitle}</title>
       <meta name="description" content="${pageDescription}">
       <meta property="og:title" content="${pageTitle}">
       <meta property="og:description" content="${pageDescription}">

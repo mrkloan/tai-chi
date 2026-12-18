@@ -1,33 +1,29 @@
 <article class="card {% if featured %}card--featured{% endif %}">
-  {% if image %}
+  {% if post and post.data.image %}
   <div class="card__image">
-    {% image image, alt, caption %}
+    <img loading="lazy" src="{{ post.data.image }}" alt="{{ post.data.title }}" />
   </div>
   {% endif %}
   
   <div class="card__content">
-    {% if category %}
-    <span class="card__category">{{ category }}</span>
-    {% endif %}
-    
-    <h3 class="card__title">
-      <a href="{{ url }}" class="card__link">{{ title }}</a>
-    </h3>
-    
-    {% if date %}
-    <time class="card__date" datetime="{{ date | isoDate }}">{{ date | date }}</time>
-    {% endif %}
-    
-    {% if excerpt %}
-    <p class="card__excerpt">{{ excerpt }}</p>
-    {% endif %}
-    
-    {% if tags %}
+    {% if post and post.data.tags %}
     <div class="card__tags">
-      {% for tag in tags %}
+      {% for tag in post.data.tags %}
       <span class="tag">{{ tag }}</span>
       {% endfor %}
     </div>
+    {% endif %}
+    
+    <h3 class="card__title">
+      <a href="{{ post.url }}" class="card__link">{{ post.data.title }}</a>
+    </h3>
+    
+    {% if post and post.data.date %}
+    <time class="card__date" datetime="{{ post.data.date | isoDate }}">{{ post.data.date | date }}</time>
+    {% endif %}
+    
+    {% if post and post.data.description %}
+    <p class="card__excerpt">{{ post.data.description }}</p>
     {% endif %}
   </div>
 </article>

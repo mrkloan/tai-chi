@@ -4,7 +4,6 @@ title: "Le Qi Gong pour débutants : par où commencer ?"
 date: 2024-09-27
 description: "Guide pratique pour bien démarrer la pratique du Qi Gong et en comprendre les principes fondamentaux."
 tags: [qi gong, débutants, initiation, conseils]
-image: /images/qi-gong-debutants.jpg
 ---
 
 ## Introduction

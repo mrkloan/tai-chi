@@ -4,7 +4,6 @@ title: "Les multiples bienfaits du Tai Chi Chuan pour la santé"
 date: 2024-09-28
 description: "Découvrez comment la pratique régulière du Tai Chi Chuan peut transformer votre santé physique et mentale."
 tags: [santé, bien-être, tai chi chuan, bienfaits]
-image: /images/tai-chi-bienfaits.jpg
 ---
 
 ## Introduction
