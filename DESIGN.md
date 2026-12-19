@@ -86,5 +86,6 @@ Flows:
 ## 5. Deployment
 
 GitHub Actions workflow on push to `main`: install → `vite build` (with
-`base: '/'` — the site is served from a domain root via a custom domain on
-GitHub Pages) → `actions/deploy-pages`.
+`base: '/tai-chi/'`, matching the repository name — project Pages serves from
+`https://<owner>.github.io/<repo>/`; switch back to `'/'` if a custom domain is
+configured) → `actions/deploy-pages`.
