@@ -1,0 +1,45 @@
+import { readonly, ref } from 'vue'
+import type { Form, Movement } from './types'
+
+const forms = ref<Form[]>([])
+const movements = ref<Movement[]>([])
+const loading = ref(true)
+const error = ref<string | null>(null)
+
+let loadPromise: Promise<void> | null = null
+
+/** Fetches and holds the static catalog (forms + movements). Runs once. */
+export function loadCatalog(): Promise<void> {
+  if (!loadPromise) {
+    loadPromise = (async () => {
+      try {
+        const base = import.meta.env.BASE_URL
+        const [formsRes, movementsRes] = await Promise.all([
+          fetch(`${base}data/forms.json`),
+          fetch(`${base}data/movements.json`),
+        ])
+        if (!formsRes.ok || !movementsRes.ok) {
+          throw new Error('Could not load the catalog data.')
+        }
+        forms.value = (await formsRes.json()) as Form[]
+        movements.value = (await movementsRes.json()) as Movement[]
+      } catch (e) {
+        error.value = e instanceof Error ? e.message : 'Could not load the catalog data.'
+      } finally {
+        loading.value = false
+      }
+    })()
+  }
+  return loadPromise
+}
+
+export function useCatalog() {
+  return {
+    forms: readonly(forms),
+    movements: readonly(movements),
+    loading: readonly(loading),
+    error: readonly(error),
+    formById: (id: string) => forms.value.find((f) => f.id === id),
+    movementById: (id: string) => movements.value.find((m) => m.id === id),
+  }
+}
