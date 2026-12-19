@@ -1,0 +1,62 @@
+[
+  {
+    "id": "24-form",
+    "title": "24 Form",
+    "description": "The classic Yang-style short form: 24 movements flowing from Commencing to Closing.",
+    "emoji": "☯️",
+    "youtubeId": "8-JEv7tdLig",
+    "movements": [
+      { "movementId": "commencing", "direction": "South" },
+      { "movementId": "part-wild-horses-mane", "direction": "East" },
+      { "movementId": "part-wild-horses-mane", "direction": "East" },
+      { "movementId": "part-wild-horses-mane", "direction": "East" },
+      { "movementId": "white-crane-spreads-wings", "direction": "East" },
+      { "movementId": "brush-knee-twist-step", "direction": "North-East" },
+      { "movementId": "brush-knee-twist-step", "direction": "North" },
+      { "movementId": "brush-knee-twist-step", "direction": "North-West" },
+      { "movementId": "play-the-lute", "direction": "North-West" },
+      { "movementId": "repulse-the-monkey", "direction": "North" },
+      { "movementId": "repulse-the-monkey", "direction": "North" },
+      { "movementId": "repulse-the-monkey", "direction": "North" },
+      { "movementId": "repulse-the-monkey", "direction": "North" },
+      { "movementId": "grasp-peacocks-tail", "direction": "West" },
+      { "movementId": "grasp-peacocks-tail", "direction": "South-West" },
+      { "movementId": "single-whip", "direction": "East" },
+      { "movementId": "wave-hands-like-clouds", "direction": "South" },
+      { "movementId": "wave-hands-like-clouds", "direction": "West" },
+      { "movementId": "wave-hands-like-clouds", "direction": "South" },
+      { "movementId": "single-whip", "direction": "East" },
+      { "movementId": "high-pat-on-horse", "direction": "East" },
+      { "movementId": "kick-with-heel", "direction": "North-East" },
+      { "movementId": "strike-to-ears", "direction": "North-West" },
+      { "movementId": "kick-with-heel", "direction": "South-West" },
+      { "movementId": "snake-creeps-down", "direction": "South" },
+      { "movementId": "golden-rooster-stands-on-one-leg", "direction": "East" },
+      { "movementId": "golden-rooster-stands-on-one-leg", "direction": "West" },
+      { "movementId": "fair-lady-works-at-shuttles", "direction": "North-East" },
+      { "movementId": "fair-lady-works-at-shuttles", "direction": "North-West" },
+      { "movementId": "needle-at-sea-bottom", "direction": "South" },
+      { "movementId": "flash-the-arm", "direction": "South" },
+      { "movementId": "turn-deflect-parry-punch", "direction": "East" },
+      { "movementId": "apparent-close-up", "direction": "East" },
+      { "movementId": "cross-hands", "direction": "South" },
+      { "movementId": "closing", "direction": "South" }
+    ]
+  },
+  {
+    "id": "beginner-short-form",
+    "title": "Beginner Short Form",
+    "description": "A gentle 8-movement sequence for first-time practitioners.",
+    "emoji": "🌱",
+    "movements": [
+      { "movementId": "commencing", "direction": "South" },
+      { "movementId": "part-wild-horses-mane", "direction": "East" },
+      { "movementId": "white-crane-spreads-wings", "direction": "East" },
+      { "movementId": "brush-knee-twist-step", "direction": "North" },
+      { "movementId": "grasp-peacocks-tail", "direction": "West" },
+      { "movementId": "single-whip", "direction": "East" },
+      { "movementId": "wave-hands-like-clouds", "direction": "South" },
+      { "movementId": "closing", "direction": "South" }
+    ]
+  }
+]
