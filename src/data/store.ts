@@ -13,6 +13,8 @@ export function loadCatalog(): Promise<void> {
   if (!loadPromise) {
     loadPromise = (async () => {
       try {
+        error.value = null
+        loading.value = true
         const base = import.meta.env.BASE_URL
         const [formsRes, movementsRes] = await Promise.all([
           fetch(`${base}data/forms.json`),
@@ -41,6 +43,7 @@ export function loadCatalog(): Promise<void> {
         }
       } catch (e) {
         error.value = e instanceof Error ? e.message : 'Could not load the catalog data.'
+        loadPromise = null
       } finally {
         loading.value = false
       }
@@ -55,6 +58,7 @@ export function useCatalog() {
     movements: readonly(movements),
     loading: readonly(loading),
     error: readonly(error),
+    retry: () => loadCatalog(),
     formById: (id: string) => forms.value.find((f) => f.id === id),
     movementById: (id: string) => movements.value.find((m) => m.id === id),
   }

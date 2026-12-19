@@ -85,6 +85,23 @@ button {
   color: var(--accent);
 }
 
+.retry-button {
+  margin-top: var(--space);
+  padding: calc(var(--space) * 0.5) var(--space);
+  min-height: var(--tap-min);
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  opacity: 0.9;
+}
+
 .page-title {
   font-size: 1.5rem;
   margin-bottom: var(--space);

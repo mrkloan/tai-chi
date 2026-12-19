@@ -4,12 +4,10 @@ import { computed, ref } from 'vue'
 const props = defineProps<{ videoId: string }>()
 
 const playing = ref(false)
-const thumbnailError = ref(false)
 
 const embedUrl = computed(
   () => `https://www.youtube-nocookie.com/embed/${props.videoId}?autoplay=1&rel=0`,
 )
-const thumbnailUrl = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqdefault.jpg`)
 </script>
 
 <template>
@@ -29,14 +27,6 @@ const thumbnailUrl = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqd
       aria-label="Play the form demonstration video"
       @click="playing = true"
     >
-      <img
-        v-if="!thumbnailError"
-        :src="thumbnailUrl"
-        alt=""
-        class="youtube-facade__thumb"
-        loading="lazy"
-        @error="thumbnailError = true"
-      />
       <span class="youtube-facade__play" aria-hidden="true">▶</span>
       <span class="youtube-facade__label">Watch the demonstration</span>
     </button>
@@ -67,24 +57,14 @@ const thumbnailUrl = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqd
   height: 100%;
   padding: 0;
   border: none;
-  background: #000;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
   cursor: pointer;
-  display: block;
-}
-
-.youtube-facade__thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .youtube-facade__play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   width: 64px;
   height: 64px;
   border-radius: 50%;

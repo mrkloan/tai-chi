@@ -40,9 +40,9 @@ function chunk(type, data) {
 }
 
 // Sample the taijitu at (nx, ny) in [-1, 1] (y down). Returns an RGBA array.
-// Symbol radius R keeps the icon inside the maskable safe zone (80% circle).
-function sample(nx, ny) {
-  const R = 0.78
+// Regular icons use R=0.95 (near full-bleed). Maskable icons use R=0.78 to
+// stay inside the 80% safe zone circle required by the maskable spec.
+function sample(nx, ny, R) {
   if (Math.hypot(nx, ny) > R) return ACCENT
   const sx = nx / R
   const sy = ny / R
@@ -54,7 +54,7 @@ function sample(nx, ny) {
   return light ? LIGHT : DARK
 }
 
-function encodePng(size) {
+function encodePng(size, radius) {
   const SS = 4 // supersampling factor for smooth edges
   const ihdr = Buffer.alloc(13)
   ihdr.writeUInt32BE(size, 0)
@@ -71,7 +71,7 @@ function encodePng(size) {
         for (let sx = 0; sx < SS; sx++) {
           const nx = ((x + (sx + 0.5) / SS) / size) * 2 - 1
           const ny = ((y + (sy + 0.5) / SS) / size) * 2 - 1
-          const px = sample(nx, ny)
+          const px = sample(nx, ny, radius)
           for (let c = 0; c < 4; c++) acc[c] += px[c]
         }
       }
@@ -87,12 +87,15 @@ function encodePng(size) {
   ])
 }
 
-for (const [name, size] of [
-  ['icon-192.png', 192],
-  ['icon-512.png', 512],
-  ['icon-maskable-512.png', 512],
-  ['apple-touch-icon.png', 180],
+const REGULAR_RADIUS = 0.95
+const MASKABLE_RADIUS = 0.78
+
+for (const [name, size, radius] of [
+  ['icon-192.png', 192, REGULAR_RADIUS],
+  ['icon-512.png', 512, REGULAR_RADIUS],
+  ['icon-maskable-512.png', 512, MASKABLE_RADIUS],
+  ['apple-touch-icon.png', 180, REGULAR_RADIUS],
 ]) {
-  writeFileSync(join(outDir, name), encodePng(size))
-  console.log(`wrote public/icons/${name} (${size}x${size})`)
+  writeFileSync(join(outDir, name), encodePng(size, radius))
+  console.log(`wrote public/icons/${name} (${size}x${size}, r=${radius})`)
 }

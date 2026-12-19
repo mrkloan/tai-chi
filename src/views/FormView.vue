@@ -7,7 +7,7 @@ import MovementItem from '../components/MovementItem.vue'
 import YouTubeFacade from '../components/YouTubeFacade.vue'
 
 const route = useRoute()
-const { loading, error, formById, movementById } = useCatalog()
+const { loading, error, retry, formById, movementById } = useCatalog()
 const isOnline = useOnline()
 
 const form = computed(() => formById(route.params.id as string))
@@ -25,7 +25,10 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
 
 <template>
   <p v-if="loading" class="state">Loading…</p>
-  <p v-else-if="error" class="state state--error">{{ error }}</p>
+  <div v-else-if="error" class="state state--error">
+    <p>{{ error }}</p>
+    <button type="button" class="retry-button" @click="retry">Try again</button>
+  </div>
   <section v-else-if="!form" class="state">
     <p>Form not found.</p>
     <RouterLink to="/">Back to all forms</RouterLink>
@@ -39,7 +42,7 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
     </header>
     <YouTubeFacade v-if="videoId" :video-id="videoId" class="form-video" />
     <ol class="movement-list">
-      <li v-for="(entry, index) in movements" :key="index">
+      <li v-for="(entry, index) in movements" :key="`${entry.movement?.id ?? 'unknown'}-${index}`">
         <MovementItem :index="index + 1" :movement="entry.movement" :direction="entry.direction" />
       </li>
     </ol>
