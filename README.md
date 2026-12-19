@@ -4,6 +4,22 @@ Mobile-first, offline-capable catalog of Taï Chi forms for the club. Vue 3 + Vi
 TypeScript, static JSON data, deployed to GitHub Pages via GitHub Actions.
 See [DESIGN.md](DESIGN.md) for the full design.
 
+## Install the app on your phone
+
+Once deployed, the app can be installed from the browser — no app store needed.
+Load it once while online so the whole catalog is cached for offline use.
+
+**Android (Chrome):** open the site URL → install prompt or menu **⋮ → Install
+app** / **Add to Home screen** → confirm. The app icon appears on the home
+screen and launches fullscreen.
+
+**iPhone / iPad (Safari):** open the site URL in **Safari** → **Share → Add to
+Home Screen** → **Add**. Launch it from the home screen like a native app.
+
+After the first online visit, the catalog works fully offline (airplane mode
+included); only the YouTube demonstration video needs connectivity. Updates are
+applied automatically on the next launch.
+
 ## Develop
 
 ```sh
