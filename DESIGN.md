@@ -86,4 +86,5 @@ Flows:
 ## 5. Deployment
 
 GitHub Actions workflow on push to `main`: install → `vite build` (with
-`base: '/<repo>/'`) → `actions/deploy-pages`. Custom domain optional later.
+`base: '/'` — the site is served from a domain root via a custom domain on
+GitHub Pages) → `actions/deploy-pages`.

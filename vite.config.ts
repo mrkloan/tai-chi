@@ -2,10 +2,10 @@ import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// GitHub Pages serves the site from https://<owner>.github.io/<repo>/,
-// so the base path must match the repository name.
+// The site is served from a domain root (custom domain on GitHub Pages),
+// so the base path is '/'.
 export default defineConfig({
-  base: '/efmie/',
+  base: '/',
   plugins: [
     vue(),
     VitePWA({
