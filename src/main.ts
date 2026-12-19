@@ -13,6 +13,8 @@ const router = createRouter({
     { path: '/', name: 'home', component: HomeView },
     { path: '/form/:id', name: 'form', component: FormView },
   ],
+  // Restore the list position when navigating back; start at the top otherwise.
+  scrollBehavior: (to, from, savedPosition) => savedPosition ?? { top: 0 },
 })
 
 createApp(App).use(router).mount('#app')

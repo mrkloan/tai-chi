@@ -21,8 +21,24 @@ export function loadCatalog(): Promise<void> {
         if (!formsRes.ok || !movementsRes.ok) {
           throw new Error('Could not load the catalog data.')
         }
-        forms.value = (await formsRes.json()) as Form[]
-        movements.value = (await movementsRes.json()) as Movement[]
+        const formsData: unknown = await formsRes.json()
+        const movementsData: unknown = await movementsRes.json()
+        if (!Array.isArray(formsData) || !Array.isArray(movementsData)) {
+          throw new Error('Catalog data has an invalid format.')
+        }
+        forms.value = formsData as Form[]
+        movements.value = movementsData as Movement[]
+        // Warn about references to unknown movements so data editors notice typos.
+        const knownMovementIds = new Set(movements.value.map((m) => m.id))
+        for (const form of forms.value) {
+          for (const entry of form.movements ?? []) {
+            if (!knownMovementIds.has(entry.movementId)) {
+              console.warn(
+                `Form "${form.id}" references unknown movement "${entry.movementId}".`,
+              )
+            }
+          }
+        }
       } catch (e) {
         error.value = e instanceof Error ? e.message : 'Could not load the catalog data.'
       } finally {

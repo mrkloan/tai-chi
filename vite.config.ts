@@ -10,7 +10,6 @@ export default defineConfig({
     vue(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'data/*.json'],
       manifest: {
         name: 'Taï Chi Forms',
         short_name: 'Taï Chi',

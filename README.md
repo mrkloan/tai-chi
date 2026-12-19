@@ -10,6 +10,7 @@ See [DESIGN.md](DESIGN.md) for the full design.
 npm install
 npm run dev        # local dev server
 npm run build      # type-check + production build to dist/
+npm run test       # smoke tests (Vitest)
 npm run preview    # serve the production build locally
 ```
 
