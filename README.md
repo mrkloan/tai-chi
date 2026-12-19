@@ -53,7 +53,7 @@ dependencies). Re-run `npm run generate-icons` after changing the script.
 
 Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the app and
 publishes it to GitHub Pages. One-time setup in the repository settings:
-**Settings → Pages → Source: "GitHub Actions"**. The app is built with
-`base: '/'` (see `vite.config.ts`), so it must be served from a domain root:
-configure a **custom domain** in **Settings → Pages** (the project URL
-`https://<owner>.github.io/<repo>/` would not work with a root base).
+**Settings → Pages → Source: "GitHub Actions"**. The site is published at
+`https://<owner>.github.io/<repo>/` — the Vite `base` in `vite.config.ts`
+(`/tai-chi/`) must match the repository name. If a **custom domain** is
+configured later in **Settings → Pages**, change `base` back to `'/'`.
