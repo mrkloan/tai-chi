@@ -3,7 +3,7 @@ import type { Locale } from './locales'
 // The default locale defines the message keys; every other locale must define
 // exactly the same keys (enforced at compile time via Record<MessageKey, string>).
 const frFR = {
-  appTitle: 'Formes de Taï Chi',
+  appTitle: 'Taï Chi',
   forms: 'Formes',
   loading: 'Chargement…',
   retry: 'Réessayer',
@@ -30,7 +30,7 @@ const frFR = {
 export type MessageKey = keyof typeof frFR
 
 const enGB: Record<MessageKey, string> = {
-  appTitle: 'Taï Chi Forms',
+  appTitle: 'Taï Chi',
   forms: 'Forms',
   loading: 'Loading…',
   retry: 'Try again',
@@ -55,7 +55,7 @@ const enGB: Record<MessageKey, string> = {
 }
 
 const zhCN: Record<MessageKey, string> = {
-  appTitle: '太极拳套路',
+  appTitle: '太极拳',
   forms: '套路',
   loading: '加载中…',
   retry: '重试',
@@ -80,7 +80,7 @@ const zhCN: Record<MessageKey, string> = {
 }
 
 const ukUA: Record<MessageKey, string> = {
-  appTitle: 'Форми Тай Чі',
+  appTitle: 'Тай Чі',
   forms: 'Форми',
   loading: 'Завантаження…',
   retry: 'Спробувати ще раз',
