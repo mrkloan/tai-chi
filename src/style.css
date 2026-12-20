@@ -1,5 +1,6 @@
-/* Design tokens — see DESIGN.md section 4. */
+/* Design tokens — see DESIGN.md section 5. */
 :root {
+  color-scheme: light;
   --accent: #b03a2e;
   --accent-soft: rgba(176, 58, 46, 0.1);
   --bg: #fafaf7;
@@ -13,16 +14,17 @@
   --tap-min: 48px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --accent: #e06b5e;
-    --accent-soft: rgba(224, 107, 94, 0.15);
-    --bg: #141513;
-    --surface: #1e201d;
-    --text: #edeee9;
-    --text-muted: #9aa09a;
-    --border: #2e312c;
-  }
+/* Dark theme. data-theme is always set on <html> (inline script in
+   index.html + useTheme composable): stored choice, else system preference. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --accent: #e06b5e;
+  --accent-soft: rgba(224, 107, 94, 0.15);
+  --bg: #141513;
+  --surface: #1e201d;
+  --text: #edeee9;
+  --text-muted: #9aa09a;
+  --border: #2e312c;
 }
 
 *,

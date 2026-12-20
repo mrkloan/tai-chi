@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import LanguageSelector from './components/LanguageSelector.vue'
+import ThemeToggle from './components/ThemeToggle.vue'
 import { loadCatalog } from './data/store'
 import { useI18n } from './i18n'
 
@@ -15,7 +16,10 @@ const { t } = useI18n()
     <header class="app-bar">
       <div class="app-bar__inner">
         <RouterLink to="/" class="app-bar__title">☯️ {{ t('appTitle') }}</RouterLink>
-        <LanguageSelector />
+        <div class="app-bar__actions">
+          <LanguageSelector />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
     <main class="app-main">
@@ -59,6 +63,13 @@ const { t } = useI18n()
   font-weight: 700;
   color: var(--text);
   text-decoration: none;
+}
+
+.app-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 0.5);
+  flex-shrink: 0;
 }
 
 .app-main {

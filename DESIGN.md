@@ -86,13 +86,13 @@ src/
     index.ts       # reactive locale, setLocale (persists), t/te, keyLabel, resolveLocalized
   data/            # JSON loading + typed accessors (forms, movements)
     vocabularies.ts # allowed type/family/club keys + type emojis
-  composables/     # useOnline (connectivity), useFilterSelection (persisted filters)
+  composables/     # useOnline (connectivity), useFilterSelection (persisted filters), useTheme (persisted theme)
   views/
     HomeView.vue   # filter bar + list of forms: emoji, title, description
     FormView.vue   # header (emoji, title, chips, description) → YouTube embed → movement list
   components/
     FormCard.vue, MovementItem.vue, YouTubeFacade.vue, LanguageSelector.vue,
-    FormFilters.vue, Chip.vue
+    FormFilters.vue, Chip.vue, ThemeToggle.vue
 public/
   data/forms.json, movements.json
 ```
@@ -167,8 +167,15 @@ Flows:
 
 - **Layout**: single column, max-width ~640px centered, generous whitespace;
   mobile-first.
-- **Color**: one accent (deep red `#B03A2E`) on neutral gray/white; dark mode via
-  `prefers-color-scheme`.
+- **Color**: one accent (deep red `#B03A2E`) on neutral gray/white. Light/dark
+  theme via a header toggle (🌙/☀️, icon shows the mode the click switches to)
+  right of the language selector: the choice is persisted in `localStorage`
+  (`taichi-forms-theme`), defaults to the system preference
+  (`prefers-color-scheme`, tracked live until an explicit choice), and tokens
+  switch through `data-theme` on `<html>` plus `color-scheme` (set pre-paint by
+  an inline script in `index.html`); the accessible label is the `theme.dark`
+  message and the hover title matches the icon (`theme.toDark` for 🌙,
+  `theme.toLight` for ☀️).
 - **Type**: system font stack (no webfont download, instant offline), large
   readable sizes — readable outdoors, mid-practice.
 - **Components**: form cards (emoji + title + description, full-width tap targets

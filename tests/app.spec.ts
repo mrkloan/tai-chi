@@ -13,6 +13,24 @@ function stubFetchWith(formsData: unknown, movementsData: unknown) {
   )
 }
 
+// jsdom does not implement matchMedia; stub it with a fixed system theme.
+function stubMatchMedia(dark: boolean) {
+  Object.defineProperty(window, 'matchMedia', {
+    value: (query: string) => ({
+      matches: dark && query.includes('dark'),
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }),
+    writable: true,
+    configurable: true,
+  })
+}
+
 // Fresh module state per mount: the catalog store and the i18n locale are
 // module-level; the locale is re-read from localStorage on each import.
 async function mountApp(initialPath: string) {
@@ -46,6 +64,7 @@ describe('catalog app', () => {
   beforeEach(() => {
     localStorage.clear()
     stubFetchWith(forms, movements)
+    stubMatchMedia(false)
     Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
   })
 
@@ -203,6 +222,7 @@ describe('i18n', () => {
   beforeEach(() => {
     localStorage.clear()
     stubFetchWith(forms, movements)
+    stubMatchMedia(false)
     Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
   })
 
@@ -271,5 +291,51 @@ describe('i18n', () => {
     await wrapper.find('select.language-selector').setValue('en-GB')
     expect(document.documentElement.lang).toBe('en-GB')
     expect(document.title).toBe('Taï Chi')
+  })
+})
+
+describe('theme', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    stubFetchWith(forms, movements)
+    stubMatchMedia(false)
+    Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
+  })
+
+  it('follows the system theme when no choice is stored', async () => {
+    stubMatchMedia(true)
+    await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(localStorage.getItem('taichi-forms-theme')).toBeNull()
+  })
+
+  it('toggles the theme and persists the choice', async () => {
+    const wrapper = await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    const button = wrapper.find('.theme-toggle')
+    expect(button.attributes('aria-pressed')).toBe('false')
+    expect(button.attributes('title')).toBe('Basculer en mode sombre') // moon, FR default locale
+    await button.trigger('click')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(localStorage.getItem('taichi-forms-theme')).toBe('dark')
+    expect(button.attributes('aria-pressed')).toBe('true')
+    expect(button.attributes('title')).toBe('Basculer en mode clair') // sun, FR default locale
+    await button.trigger('click')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(localStorage.getItem('taichi-forms-theme')).toBe('light')
+  })
+
+  it('restores the stored theme on the next launch, over the system one', async () => {
+    localStorage.setItem('taichi-forms-theme', 'dark')
+    stubMatchMedia(false)
+    await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+  })
+
+  it('ignores a stored value that is not a theme', async () => {
+    localStorage.setItem('taichi-forms-theme', 'blue')
+    stubMatchMedia(false)
+    await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
 })

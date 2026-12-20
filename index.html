@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#B03A2E" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#B03A2E" />
+    <script>
+      // Apply the persisted/system theme before first paint (avoids a flash).
+      try {
+        var stored = localStorage.getItem('taichi-forms-theme')
+        var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#141513' : '#B03A2E'
+      } catch (e) {}
+    </script>
     <meta name="description" content="Catalogue de formes de Taï Chi pour accompagner l'apprentissage" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
