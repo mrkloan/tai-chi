@@ -98,7 +98,10 @@ Flows:
   kept as the option's `aria-label`/`title` so each choice stays accessible
   and unambiguous. The select shows the active locale's flag, carries
   `t('language')` as `aria-label`, and keeps a tap target ≥ 48px. The header
-  title truncates on very narrow screens.
+  title truncates on very narrow screens. Known limitation: embedded Chromium
+  contexts without full system font support (e.g. Electron-based app panels)
+  render flag emoji as letter pairs ("FR", "GB"); system browsers on
+  Windows 11+ and mobile OSes render the flags correctly.
 - **Persistence**: the explicit choice is stored in `localStorage`
   (`taichi-forms-locale`) and restored on the next launch. With no stored
   preference, the app uses the default locale `fr-FR`. The `<html lang>`

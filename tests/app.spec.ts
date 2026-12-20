@@ -119,20 +119,23 @@ describe('i18n', () => {
     Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
   })
 
-  it('shows a language selector with one flag button per locale', async () => {
+  it('shows a language dropdown with one flag option per locale', async () => {
     const wrapper = await mountApp('/')
-    const buttons = wrapper.findAll('.language-selector__button')
-    expect(buttons).toHaveLength(4)
-    const labels = buttons.map((b) => b.attributes('aria-label'))
+    const select = wrapper.find('select.language-selector')
+    expect(select.exists()).toBe(true)
+    const options = select.findAll('option')
+    expect(options).toHaveLength(4)
+    const labels = options.map((o) => o.attributes('aria-label'))
     expect(labels).toEqual(['Français', 'English', '中文 (普通话)', 'Українська'])
-    // French is the default locale: its button is the pressed one.
-    expect(buttons[0].attributes('aria-pressed')).toBe('true')
-    expect(buttons[1].attributes('aria-pressed')).toBe('false')
+    const flags = options.map((o) => o.text())
+    expect(flags).toEqual(['🇫🇷', '🇬🇧', '🇨🇳', '🇺🇦'])
+    // French is the default locale: it is the selected option.
+    expect((select.element as HTMLSelectElement).value).toBe('fr-FR')
   })
 
-  it('switches the whole UI and content to English when the flag is clicked', async () => {
+  it('switches the whole UI and content to English when the dropdown changes', async () => {
     const wrapper = await mountApp('/form/beginner-short-form')
-    await wrapper.find('button[aria-label="English"]').trigger('click')
+    await wrapper.find('select.language-selector').setValue('en-GB')
     const text = wrapper.text()
     expect(text).toContain('Taï Chi Forms')
     expect(text).toContain('Beginner Short Form')
@@ -140,12 +143,12 @@ describe('i18n', () => {
     expect(text).toContain('East')
     expect(text).toContain('Closing')
     expect(text).toContain('← All forms')
-    expect(wrapper.find('button[aria-label="English"]').attributes('aria-pressed')).toBe('true')
+    expect((wrapper.find('select.language-selector').element as HTMLSelectElement).value).toBe('en-GB')
   })
 
   it('remembers the selected language in localStorage', async () => {
     const wrapper = await mountApp('/')
-    await wrapper.find('button[aria-label="English"]').trigger('click')
+    await wrapper.find('select.language-selector').setValue('en-GB')
     expect(localStorage.getItem('taichi-forms-locale')).toBe('en-GB')
   })
 
@@ -156,7 +159,7 @@ describe('i18n', () => {
     expect(text).toContain('Форми')
     expect(text).toContain('Форма 24')
     expect(text).toContain('Коротка форма для початківців')
-    expect(wrapper.find('button[aria-label="Українська"]').attributes('aria-pressed')).toBe('true')
+    expect((wrapper.find('select.language-selector').element as HTMLSelectElement).value).toBe('uk-UA')
   })
 
   it('supports Chinese (standard Mandarin)', async () => {
@@ -178,7 +181,7 @@ describe('i18n', () => {
   it('updates the document language and title with the locale', async () => {
     const wrapper = await mountApp('/')
     expect(document.documentElement.lang).toBe('fr-FR')
-    await wrapper.find('button[aria-label="English"]').trigger('click')
+    await wrapper.find('select.language-selector').setValue('en-GB')
     expect(document.documentElement.lang).toBe('en-GB')
     expect(document.title).toBe('Taï Chi Forms')
   })
