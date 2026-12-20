@@ -1,4 +1,4 @@
-# Taï Chi Forms PWA — Design Doc
+# Taï Chi PWA — Design Doc
 
 A mobile-first, offline-capable progressive web app for a Taï Chi club: a public
 catalog of Taï Chi forms to support the learning process. No accounts, no backend —
@@ -82,8 +82,8 @@ key is displayed raw as a last resort.
 src/
   i18n/            # locales, UI messages, locale state + persistence, helpers
     locales.ts     # supported locales, flags, native labels, default locale
-    messages.ts    # typed UI string dictionaries per locale (incl. direction keys)
-    index.ts       # reactive locale, setLocale (persists), t/te, resolveLocalized
+    messages.ts    # typed UI string dictionaries per locale (incl. direction and classification keys)
+    index.ts       # reactive locale, setLocale (persists), t/te, keyLabel, resolveLocalized
   data/            # JSON loading + typed accessors (forms, movements)
     vocabularies.ts # allowed type/family/club keys + type emojis
   views/
@@ -109,8 +109,10 @@ Flows:
   persisted, not in the URL.
 - **Form page** (`/#/form/:id`): page header with emoji, title, then
   classification chips (type with its emoji, families, clubs) between the
-  title and the description; then the list of all movements composing the
-  form, each with emoji, name and direction (specific to this form).
+  title and the description; each chip shows its category name (type, family,
+  club — localized) as a hover tooltip; then the list of all movements
+  composing the form, each with emoji, name and direction (specific to this
+  form).
 - **YouTube embed** (optional per form): rendered between the header and the
   movement list, only when `youtubeId` is present *and* the user is online
   (`navigator.onLine`). Click-to-load facade (thumbnail + play button): no
@@ -131,6 +133,10 @@ Flows:
   contexts without full system font support (e.g. Electron-based app panels)
   render flag emoji as letter pairs ("FR", "GB"); system browsers on
   Windows 11+ and mobile OSes render the flags correctly.
+- **App name**: the header title and the document title show the localized
+  short name via the `appTitle` message — `Taï Chi` (fr-FR, en-GB), `太极拳`
+  (zh-CN), `Тай Чі` (uk-UA). The static `index.html` title matches the default
+  locale.
 - **Persistence**: the explicit choice is stored in `localStorage`
   (`taichi-forms-locale`) and restored on the next launch. With no stored
   preference, the app uses the default locale `fr-FR`. The `<html lang>`
@@ -168,7 +174,8 @@ Flows:
   go, name + direction), sticky back button on the form page, header with title
   on the left and the language selector on the right, classification chips
   (small rounded labels — type with emoji, family, club — read-only on the form
-  page between title and description), and the homepage filter bar (three
+  page between title and description, with the category name as hover tooltip),
+  and the homepage filter bar (three
   compact dropdowns on a single row, each opening a multi-select option list
   with checkmarks; the button shows the selected count, tap targets ≥ 48px).
 - **Icons**: emoji only — no icon library (flags included).
