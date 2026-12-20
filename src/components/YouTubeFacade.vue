@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from '../i18n'
 
 const props = defineProps<{ videoId: string }>()
+
+const { t } = useI18n()
 
 const playing = ref(false)
 
@@ -15,7 +18,7 @@ const embedUrl = computed(
     <iframe
       v-if="playing"
       :src="embedUrl"
-      title="Form demonstration video"
+      :title="t('videoTitle')"
       allow="autoplay; encrypted-media; picture-in-picture"
       allowfullscreen
       class="youtube-facade__frame"
@@ -24,11 +27,11 @@ const embedUrl = computed(
       v-else
       type="button"
       class="youtube-facade__poster"
-      aria-label="Play the form demonstration video"
+      :aria-label="t('playDemo')"
       @click="playing = true"
     >
       <span class="youtube-facade__play" aria-hidden="true">▶</span>
-      <span class="youtube-facade__label">Watch the demonstration</span>
+      <span class="youtube-facade__label">{{ t('watchDemo') }}</span>
     </button>
   </div>
 </template>

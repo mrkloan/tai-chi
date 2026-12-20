@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { useCatalog } from '../data/store'
-import { useOnline } from '../composables/useOnline'
 import MovementItem from '../components/MovementItem.vue'
 import YouTubeFacade from '../components/YouTubeFacade.vue'
+import { useOnline } from '../composables/useOnline'
+import { useCatalog } from '../data/store'
+import { useI18n } from '../i18n'
 
 const route = useRoute()
 const { loading, error, retry, formById, movementById } = useCatalog()
+const { t, resolveLocalized } = useI18n()
 const isOnline = useOnline()
 
 const form = computed(() => formById(route.params.id as string))
+
+const errorText = computed(() => (error.value ? t(error.value) : ''))
 
 const movements = computed(() =>
   (form.value?.movements ?? []).map((entry) => ({
@@ -24,21 +28,21 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
 </script>
 
 <template>
-  <p v-if="loading" class="state">Loading…</p>
+  <p v-if="loading" class="state">{{ t('loading') }}</p>
   <div v-else-if="error" class="state state--error">
-    <p>{{ error }}</p>
-    <button type="button" class="retry-button" @click="retry">Try again</button>
+    <p>{{ errorText }}</p>
+    <button type="button" class="retry-button" @click="retry">{{ t('retry') }}</button>
   </div>
   <section v-else-if="!form" class="state">
-    <p>Form not found.</p>
-    <RouterLink to="/">Back to all forms</RouterLink>
+    <p>{{ t('formNotFound') }}</p>
+    <RouterLink to="/">{{ t('backToForms') }}</RouterLink>
   </section>
   <article v-else>
-    <RouterLink to="/" class="back-link">← All forms</RouterLink>
+    <RouterLink to="/" class="back-link">{{ t('backToForms') }}</RouterLink>
     <header class="form-header">
       <span class="form-header__emoji" aria-hidden="true">{{ form.emoji }}</span>
-      <h1 class="form-header__title">{{ form.title }}</h1>
-      <p class="form-header__description">{{ form.description }}</p>
+      <h1 class="form-header__title">{{ resolveLocalized(form.title) }}</h1>
+      <p class="form-header__description">{{ resolveLocalized(form.description) }}</p>
     </header>
     <YouTubeFacade v-if="videoId" :video-id="videoId" class="form-video" />
     <ol class="movement-list">

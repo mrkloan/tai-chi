@@ -12,6 +12,7 @@ everything is static and publicly accessible.
 | PWA | `vite-plugin-pwa` (Workbox) | Precache everything (app shell, JSON data, assets) → full offline support |
 | Routing | Vue Router, hash mode | GitHub Pages has no SPA fallback; hash URLs survive refresh and deep links |
 | Styling | Hand-rolled CSS with custom properties | Two screens; no UI framework needed, keeps bundle tiny |
+| i18n | Hand-rolled composable (`src/i18n/`) | Few strings, no pluralization/formatting needs; no new dependency, keeps bundle tiny |
 | Data | Static JSON in `public/data/` | Fetched at runtime, precached by the service worker |
 | Deploy | GitHub Actions → GitHub Pages | `actions/deploy-pages`, builds on every push to `main` |
 
@@ -25,21 +26,35 @@ Two statically declared JSON documents:
 - `public/data/forms.json` — the forms:
   `{ id, title, description, emoji, youtubeId?, movements: [{ movementId, direction }] }`
 
-The **direction lives on the form's movement entry**, not on the movement itself:
-the same movement can face different directions in different forms.
+All user-facing text in the data is a **localized string**: a record keyed by
+locale code (`fr-FR`, `en-GB`, `zh-CN`, `uk-UA`) — see section 4. The **direction
+lives on the form's movement entry**, not on the movement itself: the same movement
+can face different directions in different forms. Directions are a closed
+vocabulary stored as **keys** (`north`, `south`, `east`, `west`, `north-east`,
+`north-west`, `south-east`, `south-west`), translated through the UI messages so
+the JSON stays compact.
 
 ```json
 // movements.json
-{ "id": "part-wild-horse-mane", "name": "Part the Wild Horse's Mane", "emoji": "🐴" }
+{
+  "id": "part-wild-horses-mane",
+  "name": {
+    "fr-FR": "Séparer la crinière du cheval sauvage",
+    "en-GB": "Part the Wild Horse's Mane",
+    "zh-CN": "野马分鬃",
+    "uk-UA": "Розділити гриву дикого коня"
+  },
+  "emoji": "🐴"
+}
 
 // forms.json
 {
   "id": "24-form",
-  "title": "24 Form",
-  "description": "The classic short form.",
+  "title": { "fr-FR": "Forme 24", "en-GB": "24 Form", "zh-CN": "二十四式", "uk-UA": "Форма 24" },
+  "description": { "fr-FR": "…", "en-GB": "…", "zh-CN": "…", "uk-UA": "…" },
   "emoji": "☯️",
   "youtubeId": "...",
-  "movements": [{ "movementId": "part-wild-horse-mane", "direction": "East" }]
+  "movements": [{ "movementId": "part-wild-horses-mane", "direction": "east" }]
 }
 ```
 
@@ -47,12 +62,16 @@ the same movement can face different directions in different forms.
 
 ```
 src/
+  i18n/            # locales, UI messages, locale state + persistence, helpers
+    locales.ts     # supported locales, flags, native labels, default locale
+    messages.ts    # typed UI string dictionaries per locale (incl. direction keys)
+    index.ts       # reactive locale, setLocale (persists), t/te, resolveLocalized
   data/            # JSON loading + typed accessors (forms, movements)
   views/
     HomeView.vue   # list of all forms: emoji, title, description
     FormView.vue   # header (emoji, title, description) → YouTube embed → movement list
   components/
-    FormCard.vue, MovementItem.vue, YouTubeFacade.vue
+    FormCard.vue, MovementItem.vue, YouTubeFacade.vue, LanguageSelector.vue
 public/
   data/forms.json, movements.json
 ```
@@ -70,7 +89,32 @@ Flows:
 - **Offline**: the service worker precaches the entire app (shell + JSON). The
   only online-dependent feature is the YouTube embed, which degrades gracefully.
 
-## 4. Design system
+## 4. Internationalization (i18n)
+
+- **Locales**: `fr-FR` (default), `en-GB`, `zh-CN` (standard Mandarin), `uk-UA`.
+- **Language selector**: in the app header, on the right — one flag-emoji button
+  per locale (🇫🇷 🇬🇧 🇨🇳 🇺🇦). The active locale is highlighted; buttons carry
+  the native language name as `aria-label`/`title` and `aria-pressed`, and keep
+  tap targets ≥ 48px. The header title truncates on very narrow screens.
+- **Persistence**: the explicit choice is stored in `localStorage`
+  (`taichi-forms-locale`) and restored on the next launch. With no stored
+  preference, the app uses the default locale `fr-FR`. The `<html lang>`
+  attribute and the document title follow the active locale.
+- **UI strings**: typed dictionaries in `src/i18n/messages.ts` (every locale must
+  define every key — checked at compile time). `t(key)` resolves against the
+  active locale, falling back to `fr-FR`.
+- **Content strings** (form titles/descriptions, movement names): localized
+  records in the JSON data. Resolution order: active locale → `fr-FR` → first
+  available locale, so a missing translation never breaks the UI.
+- **Directions**: stored as keys on each form movement entry and translated via
+  `direction.*` UI messages. The catalog loader warns about unknown direction
+  keys (like it does for unknown movement ids); an untranslated key is displayed
+  raw as a last resort.
+- **Adding a locale**: add the code to `src/i18n/locales.ts` (code, flag, native
+  label), a complete dictionary in `src/i18n/messages.ts`, and the translations
+  in the JSON data.
+
+## 5. Design system
 
 - **Layout**: single column, max-width ~640px centered, generous whitespace;
   mobile-first.
@@ -80,10 +124,11 @@ Flows:
   readable sizes — readable outdoors, mid-practice.
 - **Components**: form cards (emoji + title + description, full-width tap targets
   ≥ 48px), movement list items (emoji in a fixed-size circle where an image would
-  go, name + direction), sticky back button on the form page.
-- **Icons**: emoji only — no icon library.
+  go, name + direction), sticky back button on the form page, header with title
+  on the left and the language selector on the right.
+- **Icons**: emoji only — no icon library (flags included).
 
-## 5. Deployment
+## 6. Deployment
 
 GitHub Actions workflow on push to `main`: install → `vite build` (with
 `base: '/tai-chi/'`, matching the repository name — project Pages serves from

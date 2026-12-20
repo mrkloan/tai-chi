@@ -1,25 +1,40 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { Movement } from '../data/types'
+import { useI18n } from '../i18n'
+import type { MessageKey } from '../i18n/messages'
 
-defineProps<{
+const props = defineProps<{
   index: number
   movement: Movement | undefined
   direction: string
 }>()
+
+const { t, te, resolveLocalized } = useI18n()
+
+const name = computed(() =>
+  props.movement ? resolveLocalized(props.movement.name) : t('unknownMovement'),
+)
+
+// Directions are data-driven keys; show the raw key if it has no translation.
+const directionLabel = computed(() => {
+  const key = `direction.${props.direction}`
+  return te(key) ? t(key as MessageKey) : props.direction
+})
 </script>
 
 <template>
   <div class="movement-item">
     <span class="movement-item__index">{{ index }}</span>
     <span v-if="movement?.image" class="movement-item__media">
-      <img :src="movement.image" :alt="movement.name" class="movement-item__image" loading="lazy" />
+      <img :src="movement.image" :alt="name" class="movement-item__image" loading="lazy" />
     </span>
     <span v-else class="movement-item__media movement-item__media--emoji" aria-hidden="true">
       {{ movement?.emoji ?? '❓' }}
     </span>
     <span class="movement-item__body">
-      <span class="movement-item__name">{{ movement?.name ?? 'Unknown movement' }}</span>
-      <span class="movement-item__direction">{{ direction }}</span>
+      <span class="movement-item__name">{{ name }}</span>
+      <span class="movement-item__direction">{{ directionLabel }}</span>
     </span>
   </div>
 </template>
