@@ -24,7 +24,7 @@ Two statically declared JSON documents:
   `{ id, name, emoji }`. Emojis are used instead of images for now (no assets yet);
   an optional `image` field can be added later without changing the forms.
 - `public/data/forms.json` — the forms:
-  `{ id, title, description, emoji, youtubeId?, movements: [{ movementId, direction }] }`
+  `{ id, title, description, emoji, type, families, clubs?, youtubeId?, movements: [{ movementId, direction }] }`
 
 All user-facing text in the data is a **localized string**: a record keyed by
 locale code (`fr-FR`, `en-GB`, `zh-CN`, `uk-UA`) — see section 4. The **direction
@@ -33,6 +33,21 @@ can face different directions in different forms. Directions are a closed
 vocabulary stored as **keys** (`north`, `south`, `east`, `west`, `north-east`,
 `north-west`, `south-east`, `south-west`), translated through the UI messages so
 the JSON stays compact.
+
+The **classification** of a form uses the same key pattern:
+
+- `type` — a single key from the closed vocabulary `qi-gong`, `fists`, `sword`,
+  `staff`, `fan`. Each type carries its own emoji; labels are translated via
+  `type.*` UI messages.
+- `families` — a non-empty array of keys from `yang`, `chen`, translated via
+  `family.*` UI messages.
+- `clubs` — an optional array of keys (0, 1 or more) from the club vocabulary
+  (currently `efmie` only), translated via `club.*` UI messages.
+
+The allowed keys and the type emojis are declared in a typed vocabulary module
+(`src/data/vocabularies.ts`). The catalog loader warns about unknown keys (like
+it does for unknown direction keys and movement ids); an unknown or untranslated
+key is displayed raw as a last resort.
 
 ```json
 // movements.json
@@ -53,6 +68,9 @@ the JSON stays compact.
   "title": { "fr-FR": "Forme 24", "en-GB": "24 Form", "zh-CN": "二十四式", "uk-UA": "Форма 24" },
   "description": { "fr-FR": "…", "en-GB": "…", "zh-CN": "…", "uk-UA": "…" },
   "emoji": "☯️",
+  "type": "fists",
+  "families": ["yang"],
+  "clubs": ["efmie"],
   "youtubeId": "...",
   "movements": [{ "movementId": "part-wild-horses-mane", "direction": "east" }]
 }
@@ -67,21 +85,30 @@ src/
     messages.ts    # typed UI string dictionaries per locale (incl. direction keys)
     index.ts       # reactive locale, setLocale (persists), t/te, resolveLocalized
   data/            # JSON loading + typed accessors (forms, movements)
+    vocabularies.ts # allowed type/family/club keys + type emojis
   views/
-    HomeView.vue   # list of all forms: emoji, title, description
-    FormView.vue   # header (emoji, title, description) → YouTube embed → movement list
+    HomeView.vue   # filter bar + list of forms: emoji, title, description
+    FormView.vue   # header (emoji, title, chips, description) → YouTube embed → movement list
   components/
-    FormCard.vue, MovementItem.vue, YouTubeFacade.vue, LanguageSelector.vue
+    FormCard.vue, MovementItem.vue, YouTubeFacade.vue, LanguageSelector.vue,
+    FormFilters.vue, Chip.vue
 public/
   data/forms.json, movements.json
 ```
 
 Flows:
 
-- **Home** (`/#/`): list of all existing forms — emoji icon, title, description.
-- **Form page** (`/#/form/:id`): page header with emoji, title, description; then
-  the list of all movements composing the form, each with emoji, name and
-  direction (specific to this form).
+- **Home** (`/#/`): a filter bar above the list of all existing forms — emoji
+  icon, title, description. One labelled group of toggle chips per criterion
+  (type, family, club); each group accepts multiple selected values. A form is
+  displayed when it matches **every** group that has at least one selected
+  value (AND across groups, OR within a group); a group with no selection is
+  ignored. When nothing matches, a localized empty state is shown. Filter
+  state is in-memory only — not persisted, not in the URL.
+- **Form page** (`/#/form/:id`): page header with emoji, title, then
+  classification chips (type with its emoji, families, clubs) between the
+  title and the description; then the list of all movements composing the
+  form, each with emoji, name and direction (specific to this form).
 - **YouTube embed** (optional per form): rendered between the header and the
   movement list, only when `youtubeId` is present *and* the user is online
   (`navigator.onLine`). Click-to-load facade (thumbnail + play button): no
@@ -116,6 +143,12 @@ Flows:
   `direction.*` UI messages. The catalog loader warns about unknown direction
   keys (like it does for unknown movement ids); an untranslated key is displayed
   raw as a last resort.
+- **Classification strings**: filter group labels (`filter.type`,
+  `filter.family`, `filter.club` — "club" localizes to "association" in
+  French), type labels (`type.*`), family labels (`family.*`), club labels
+  (`club.*`), and the no-match empty state (`noMatchingForms`) are UI messages
+  like any other: every locale defines every key. Proper nouns (Yang, Chen,
+  EFMIE) may stay identical across locales.
 - **Adding a locale**: add the code to `src/i18n/locales.ts` (code, flag, native
   label), a complete dictionary in `src/i18n/messages.ts`, and the translations
   in the JSON data.
@@ -131,7 +164,11 @@ Flows:
 - **Components**: form cards (emoji + title + description, full-width tap targets
   ≥ 48px), movement list items (emoji in a fixed-size circle where an image would
   go, name + direction), sticky back button on the form page, header with title
-  on the left and the language selector on the right.
+  on the left and the language selector on the right, classification chips
+  (small rounded labels — type with emoji, family, club — read-only on the form
+  page between title and description), and the homepage filter bar (one
+  labelled group of toggle chips per criterion, selected chips highlighted with
+  the accent, tap targets ≥ 48px).
 - **Icons**: emoji only — no icon library (flags included).
 
 ## 6. Deployment
