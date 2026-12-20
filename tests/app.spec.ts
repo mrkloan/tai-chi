@@ -110,6 +110,51 @@ describe('catalog app', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('up'))
     warn.mockRestore()
   })
+
+  it('filters the forms by type, combining selections within a group (OR)', async () => {
+    const wrapper = await mountApp('/')
+    const chip = (label: string) =>
+      wrapper.findAll('.filters__chip').find((c) => c.text().includes(label))!
+    // Both catalog forms are "fists"; selecting "Épée" (sword) matches nothing.
+    await chip('Épée').trigger('click')
+    expect(wrapper.text()).toContain('Aucune forme ne correspond')
+    expect(wrapper.text()).not.toContain('Forme 24')
+    // Adding "Poings" (fists) to the same group widens the match (OR).
+    await chip('Poings').trigger('click')
+    expect(wrapper.text()).toContain('Forme 24')
+    expect(wrapper.text()).toContain('Forme courte débutant')
+  })
+
+  it('applies every active filter group together (AND across groups)', async () => {
+    const wrapper = await mountApp('/')
+    const chip = (label: string) =>
+      wrapper.findAll('.filters__chip').find((c) => c.text().includes(label))!
+    await chip('Poings').trigger('click') // type matches both forms
+    await chip('Chen').trigger('click') // family matches none (forms are Yang)
+    expect(wrapper.text()).toContain('Aucune forme ne correspond')
+    // Deselecting the family group ignores it again.
+    await chip('Chen').trigger('click')
+    expect(wrapper.text()).toContain('Forme 24')
+  })
+
+  it('shows classification chips on the form page', async () => {
+    const wrapper = await mountApp('/form/24-form')
+    const labels = wrapper.findAll('.chip').map((c) => c.text())
+    expect(labels.some((l) => l.includes('Poings'))).toBe(true)
+    expect(labels.some((l) => l.includes('Yang'))).toBe(true)
+    expect(labels.some((l) => l.includes('EFMIE'))).toBe(true)
+  })
+
+  it('warns about unknown classification keys', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    stubFetchWith(
+      [{ ...forms[0], type: 'laser', families: ['yang'], clubs: ['efmie'] }],
+      movements,
+    )
+    await mountApp('/')
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('laser'))
+    warn.mockRestore()
+  })
 })
 
 describe('i18n', () => {

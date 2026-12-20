@@ -42,6 +42,19 @@ export function loadCatalog(): Promise<void> {
         // editors notice typos.
         const knownMovementIds = new Set(movements.value.map((m) => m.id))
         for (const form of forms.value) {
+          if (!te(`type.${form.type}`)) {
+            console.warn(`Form "${form.id}" uses unknown type "${form.type}".`)
+          }
+          for (const family of form.families ?? []) {
+            if (!te(`family.${family}`)) {
+              console.warn(`Form "${form.id}" uses unknown family "${family}".`)
+            }
+          }
+          for (const club of form.clubs ?? []) {
+            if (!te(`club.${club}`)) {
+              console.warn(`Form "${form.id}" uses unknown club "${club}".`)
+            }
+          }
           for (const entry of form.movements ?? []) {
             if (!knownMovementIds.has(entry.movementId)) {
               console.warn(

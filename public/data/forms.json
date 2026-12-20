@@ -14,6 +14,9 @@
       "uk-UA": "Класична коротка форма стилю Ян: 24 рухи від Початку до Завершення."
     },
     "emoji": "☯️",
+    "type": "fists",
+    "families": ["yang"],
+    "clubs": ["efmie"],
     "youtubeId": "8-JEv7tdLig",
     "movements": [
       {
@@ -173,6 +176,9 @@
       "uk-UA": "Ніжна послідовність із 8 рухів для тих, хто практикує вперше."
     },
     "emoji": "🌱",
+    "type": "fists",
+    "families": ["yang"],
+    "clubs": ["efmie"],
     "movements": [
       {
         "movementId": "commencing",

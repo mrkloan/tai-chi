@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import Chip from '../components/Chip.vue'
 import MovementItem from '../components/MovementItem.vue'
 import YouTubeFacade from '../components/YouTubeFacade.vue'
 import { useOnline } from '../composables/useOnline'
 import { useCatalog } from '../data/store'
+import { typeEmoji } from '../data/vocabularies'
 import { useI18n } from '../i18n'
 
 const route = useRoute()
 const { loading, error, retry, formById, movementById } = useCatalog()
-const { t, resolveLocalized } = useI18n()
+const { t, keyLabel, resolveLocalized } = useI18n()
 const isOnline = useOnline()
 
 const form = computed(() => formById(route.params.id as string))
@@ -42,6 +44,25 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
     <header class="form-header">
       <span class="form-header__emoji" aria-hidden="true">{{ form.emoji }}</span>
       <h1 class="form-header__title">{{ resolveLocalized(form.title) }}</h1>
+      <div class="form-header__chips">
+        <Chip
+          :emoji="typeEmoji(form.type)"
+          :label="keyLabel(`type.${form.type}`)"
+          :title="t('filter.type')"
+        />
+        <Chip
+          v-for="family in form.families"
+          :key="family"
+          :label="keyLabel(`family.${family}`)"
+          :title="t('filter.family')"
+        />
+        <Chip
+          v-for="club in form.clubs ?? []"
+          :key="club"
+          :label="keyLabel(`club.${club}`)"
+          :title="t('filter.club')"
+        />
+      </div>
       <p class="form-header__description">{{ resolveLocalized(form.description) }}</p>
     </header>
     <YouTubeFacade v-if="videoId" :video-id="videoId" class="form-video" />
@@ -70,6 +91,13 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
 
 .form-header__title {
   font-size: 1.6rem;
+}
+
+.form-header__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--space) * 0.75);
 }
 
 .form-header__description {
