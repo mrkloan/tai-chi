@@ -92,10 +92,13 @@ Flows:
 ## 4. Internationalization (i18n)
 
 - **Locales**: `fr-FR` (default), `en-GB`, `zh-CN` (standard Mandarin), `uk-UA`.
-- **Language selector**: in the app header, on the right — one flag-emoji button
-  per locale (🇫🇷 🇬🇧 🇨🇳 🇺🇦). The active locale is highlighted; buttons carry
-  the native language name as `aria-label`/`title` and `aria-pressed`, and keep
-  tap targets ≥ 48px. The header title truncates on very narrow screens.
+- **Language selector**: in the app header, on the right — a single dropdown
+  list (native `<select>`), not one flag button per locale. Each option shows
+  the locale's flag emoji only (🇫🇷 🇬🇧 🇨🇳 🇺🇦); the native language name is
+  kept as the option's `aria-label`/`title` so each choice stays accessible
+  and unambiguous. The select shows the active locale's flag, carries
+  `t('language')` as `aria-label`, and keeps a tap target ≥ 48px. The header
+  title truncates on very narrow screens.
 - **Persistence**: the explicit choice is stored in `localStorage`
   (`taichi-forms-locale`) and restored on the next launch. With no stored
   preference, the app uses the default locale `fr-FR`. The `<html lang>`
