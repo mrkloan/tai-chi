@@ -187,7 +187,10 @@ Flows:
   and the homepage filter bar (three
   compact dropdowns on a single row, each opening a multi-select option list
   with checkmarks; the button shows the selected count, tap targets ≥ 48px).
-- **Icons**: emoji only — no icon library (flags included).
+- **Icons**: emoji only in the UI — no icon library (flags included). The app
+  icon itself (favicon + PWA icons) is the ☯️ emoji: `favicon.svg` renders it
+  as centered SVG text; the PNG icons are generated from an embedded master
+  bitmap of the Twemoji ☯️ artwork (CC-BY 4.0), recolored to the app accent.
 
 ## 6. Deployment
 
