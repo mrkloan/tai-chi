@@ -33,6 +33,14 @@ export function te(key: string): boolean {
 }
 
 /**
+ * Resolves a data-driven message key (direction.*, type.*, family.*, club.*):
+ * the translated label, or the raw key when it has no translation.
+ */
+export function keyLabel(key: string): string {
+  return te(key) ? t(key as MessageKey) : key
+}
+
+/**
  * Resolves a localized content string: active locale → default locale → first
  * available translation, so a missing translation never breaks the UI.
  * Reads the reactive locale, so templates re-render on locale change.
@@ -60,6 +68,7 @@ export function useI18n() {
     setLocale,
     t,
     te,
+    keyLabel,
     resolveLocalized,
   }
 }

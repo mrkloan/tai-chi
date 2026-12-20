@@ -13,6 +13,31 @@ function stubFetchWith(formsData: unknown, movementsData: unknown) {
   )
 }
 
+// jsdom does not implement matchMedia; stub it with a fixed system theme.
+// The registered change listener is captured in systemChangeHandler so tests
+// can simulate a system theme change.
+let systemChangeHandler: ((event: { matches: boolean }) => void) | null = null
+
+function stubMatchMedia(dark: boolean) {
+  systemChangeHandler = null
+  Object.defineProperty(window, 'matchMedia', {
+    value: (query: string) => ({
+      matches: dark && query.includes('dark'),
+      media: query,
+      onchange: null,
+      addEventListener: (_type: string, listener: (event: { matches: boolean }) => void) => {
+        systemChangeHandler = listener
+      },
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }),
+    writable: true,
+    configurable: true,
+  })
+}
+
 // Fresh module state per mount: the catalog store and the i18n locale are
 // module-level; the locale is re-read from localStorage on each import.
 async function mountApp(initialPath: string) {
@@ -46,6 +71,7 @@ describe('catalog app', () => {
   beforeEach(() => {
     localStorage.clear()
     stubFetchWith(forms, movements)
+    stubMatchMedia(false)
     Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
   })
 
@@ -110,42 +136,160 @@ describe('catalog app', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('up'))
     warn.mockRestore()
   })
+
+  it('filters the forms by type, combining selections within a group (OR)', async () => {
+    const wrapper = await mountApp('/')
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    const option = (label: string) =>
+      wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
+    // Both catalog forms are "fists"; selecting "Épée" (sword) matches nothing.
+    await button('Type').trigger('click')
+    await option('Épée').trigger('click')
+    expect(wrapper.text()).toContain('Aucune forme ne correspond')
+    expect(wrapper.text()).not.toContain('Forme 24')
+    // The popup stays open: adding "Poings" to the same group widens the match (OR).
+    await option('Poings').trigger('click')
+    expect(wrapper.text()).toContain('Forme 24')
+    expect(wrapper.text()).toContain('Forme courte débutant')
+  })
+
+  it('applies every active filter group together (AND across groups)', async () => {
+    const wrapper = await mountApp('/')
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    const option = (label: string) =>
+      wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
+    await button('Type').trigger('click')
+    await option('Poings').trigger('click') // type matches both forms
+    await button('Famille').trigger('click') // switches to the family dropdown
+    await option('Chen').trigger('click') // family matches none (forms are Yang)
+    expect(wrapper.text()).toContain('Aucune forme ne correspond')
+    // Deselecting the family option ignores the group again.
+    await option('Chen').trigger('click')
+    expect(wrapper.text()).toContain('Forme 24')
+  })
+
+  it('supports keyboard interaction in the filter dropdowns', async () => {
+    const wrapper = await mountApp('/')
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    await button('Type').trigger('click')
+    const popup = wrapper.find('.filters__popup')
+    expect(popup.exists()).toBe(true)
+    // Active option starts at the first (qi-gong); ArrowDown moves to fists, Enter toggles it.
+    await popup.trigger('keydown', { key: 'ArrowDown' })
+    await popup.trigger('keydown', { key: 'Enter' })
+    const stored = JSON.parse(localStorage.getItem('taichi-forms-filters') ?? '{}')
+    expect(stored.types).toEqual(['fists'])
+    // Escape closes the popup.
+    await popup.trigger('keydown', { key: 'Escape' })
+    await flushPromises()
+    expect(wrapper.find('.filters__popup').exists()).toBe(false)
+  })
+
+  it('closes the filter dropdown on click outside', async () => {
+    const wrapper = await mountApp('/')
+    await wrapper.findAll('.filters__button')[0].trigger('click')
+    expect(wrapper.find('.filters__popup').exists()).toBe(true)
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    await flushPromises()
+    expect(wrapper.find('.filters__popup').exists()).toBe(false)
+  })
+
+  it('persists the selected filters in localStorage', async () => {
+    const wrapper = await mountApp('/')
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    const option = (label: string) =>
+      wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
+    await button('Type').trigger('click')
+    await option('Poings').trigger('click')
+    const stored = JSON.parse(localStorage.getItem('taichi-forms-filters') ?? '{}')
+    expect(stored.types).toEqual(['fists'])
+  })
+
+  it('restores the stored filters on the next launch', async () => {
+    localStorage.setItem(
+      'taichi-forms-filters',
+      JSON.stringify({ types: ['sword'], families: [], clubs: [] }),
+    )
+    const wrapper = await mountApp('/')
+    // The stored type filter applies immediately: no fists form matches "sword".
+    expect(wrapper.text()).toContain('Aucune forme ne correspond')
+    const counts = wrapper.findAll('.filters__count')
+    expect(counts).toHaveLength(1)
+    expect(counts[0].text()).toBe('1')
+  })
+
+  it('drops stored filter keys that are not in the vocabularies', async () => {
+    localStorage.setItem(
+      'taichi-forms-filters',
+      JSON.stringify({ types: ['laser'], families: [], clubs: [] }),
+    )
+    const wrapper = await mountApp('/')
+    expect(wrapper.text()).toContain('Forme 24')
+    expect(wrapper.findAll('.filters__count')).toHaveLength(0)
+  })
+
+  it('shows classification chips on the form page', async () => {
+    const wrapper = await mountApp('/form/24-form')
+    const labels = wrapper.findAll('.chip').map((c) => c.text())
+    expect(labels.some((l) => l.includes('Poings'))).toBe(true)
+    expect(labels.some((l) => l.includes('Yang'))).toBe(true)
+    expect(labels.some((l) => l.includes('EFMIE'))).toBe(true)
+  })
+
+  it('warns about unknown classification keys', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    stubFetchWith(
+      [{ ...forms[0], type: 'laser', families: ['yang'], clubs: ['efmie'] }],
+      movements,
+    )
+    await mountApp('/')
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('laser'))
+    warn.mockRestore()
+  })
 })
 
 describe('i18n', () => {
   beforeEach(() => {
     localStorage.clear()
     stubFetchWith(forms, movements)
+    stubMatchMedia(false)
     Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
   })
 
-  it('shows a language selector with one flag button per locale', async () => {
+  it('shows a language dropdown with one flag option per locale', async () => {
     const wrapper = await mountApp('/')
-    const buttons = wrapper.findAll('.language-selector__button')
-    expect(buttons).toHaveLength(4)
-    const labels = buttons.map((b) => b.attributes('aria-label'))
+    const select = wrapper.find('select.language-selector')
+    expect(select.exists()).toBe(true)
+    const options = select.findAll('option')
+    expect(options).toHaveLength(4)
+    const labels = options.map((o) => o.attributes('aria-label'))
     expect(labels).toEqual(['Français', 'English', '中文 (普通话)', 'Українська'])
-    // French is the default locale: its button is the pressed one.
-    expect(buttons[0].attributes('aria-pressed')).toBe('true')
-    expect(buttons[1].attributes('aria-pressed')).toBe('false')
+    const flags = options.map((o) => o.text())
+    expect(flags).toEqual(['🇫🇷', '🇬🇧', '🇨🇳', '🇺🇦'])
+    // French is the default locale: it is the selected option.
+    expect((select.element as HTMLSelectElement).value).toBe('fr-FR')
   })
 
-  it('switches the whole UI and content to English when the flag is clicked', async () => {
+  it('switches the whole UI and content to English when the dropdown changes', async () => {
     const wrapper = await mountApp('/form/beginner-short-form')
-    await wrapper.find('button[aria-label="English"]').trigger('click')
+    await wrapper.find('select.language-selector').setValue('en-GB')
     const text = wrapper.text()
-    expect(text).toContain('Taï Chi Forms')
+    expect(text).toContain('Taï Chi')
     expect(text).toContain('Beginner Short Form')
     expect(text).toContain("Part the Wild Horse's Mane")
     expect(text).toContain('East')
     expect(text).toContain('Closing')
     expect(text).toContain('← All forms')
-    expect(wrapper.find('button[aria-label="English"]').attributes('aria-pressed')).toBe('true')
+    expect((wrapper.find('select.language-selector').element as HTMLSelectElement).value).toBe('en-GB')
   })
 
   it('remembers the selected language in localStorage', async () => {
     const wrapper = await mountApp('/')
-    await wrapper.find('button[aria-label="English"]').trigger('click')
+    await wrapper.find('select.language-selector').setValue('en-GB')
     expect(localStorage.getItem('taichi-forms-locale')).toBe('en-GB')
   })
 
@@ -156,7 +300,7 @@ describe('i18n', () => {
     expect(text).toContain('Форми')
     expect(text).toContain('Форма 24')
     expect(text).toContain('Коротка форма для початківців')
-    expect(wrapper.find('button[aria-label="Українська"]').attributes('aria-pressed')).toBe('true')
+    expect((wrapper.find('select.language-selector').element as HTMLSelectElement).value).toBe('uk-UA')
   })
 
   it('supports Chinese (standard Mandarin)', async () => {
@@ -178,8 +322,68 @@ describe('i18n', () => {
   it('updates the document language and title with the locale', async () => {
     const wrapper = await mountApp('/')
     expect(document.documentElement.lang).toBe('fr-FR')
-    await wrapper.find('button[aria-label="English"]').trigger('click')
+    await wrapper.find('select.language-selector').setValue('en-GB')
     expect(document.documentElement.lang).toBe('en-GB')
-    expect(document.title).toBe('Taï Chi Forms')
+    expect(document.title).toBe('Taï Chi')
+  })
+})
+
+describe('theme', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    stubFetchWith(forms, movements)
+    stubMatchMedia(false)
+    Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
+  })
+
+  it('follows the system theme when no choice is stored', async () => {
+    stubMatchMedia(true)
+    await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(localStorage.getItem('taichi-forms-theme')).toBeNull()
+  })
+
+  it('toggles the theme and persists the choice', async () => {
+    const wrapper = await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    const button = wrapper.find('.theme-toggle')
+    expect(button.attributes('aria-pressed')).toBe('false')
+    expect(button.attributes('title')).toBe('Basculer en mode sombre') // moon, FR default locale
+    await button.trigger('click')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(localStorage.getItem('taichi-forms-theme')).toBe('dark')
+    expect(button.attributes('aria-pressed')).toBe('true')
+    expect(button.attributes('title')).toBe('Basculer en mode clair') // sun, FR default locale
+    await button.trigger('click')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(localStorage.getItem('taichi-forms-theme')).toBe('light')
+  })
+
+  it('restores the stored theme on the next launch, over the system one', async () => {
+    localStorage.setItem('taichi-forms-theme', 'dark')
+    stubMatchMedia(false)
+    await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+  })
+
+  it('ignores a stored value that is not a theme', async () => {
+    localStorage.setItem('taichi-forms-theme', 'blue')
+    stubMatchMedia(false)
+    await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('light')
+  })
+
+  it('tracks system theme changes until an explicit choice is made', async () => {
+    const wrapper = await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    systemChangeHandler?.({ matches: true })
+    await flushPromises()
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(localStorage.getItem('taichi-forms-theme')).toBeNull()
+    // After an explicit choice, later system changes are ignored.
+    await wrapper.find('.theme-toggle').trigger('click') // dark -> light, stored
+    systemChangeHandler?.({ matches: true })
+    await flushPromises()
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
 })

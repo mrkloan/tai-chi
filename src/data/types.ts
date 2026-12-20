@@ -29,7 +29,20 @@ export interface Form {
   readonly title: LocalizedString
   readonly description: LocalizedString
   readonly emoji: string
+  /** Type key (qi-gong, fists, sword, staff, fan), translated via `type.*` messages. */
+  readonly type: string
+  /** Family keys (yang, chen) — at least one — translated via `family.*` messages. */
+  readonly families: readonly string[]
+  /** Optional club keys (currently efmie), translated via `club.*` messages. */
+  readonly clubs?: readonly string[]
   /** Optional YouTube video id; the embed only shows when online. */
   readonly youtubeId?: string
   readonly movements: readonly FormMovement[]
+}
+
+/** Homepage filter state: selected keys per criterion (an empty group is ignored). */
+export interface FilterSelection {
+  readonly types: readonly string[]
+  readonly families: readonly string[]
+  readonly clubs: readonly string[]
 }

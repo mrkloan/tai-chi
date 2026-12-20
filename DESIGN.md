@@ -1,4 +1,4 @@
-# Taï Chi Forms PWA — Design Doc
+# Taï Chi PWA — Design Doc
 
 A mobile-first, offline-capable progressive web app for a Taï Chi club: a public
 catalog of Taï Chi forms to support the learning process. No accounts, no backend —
@@ -24,7 +24,7 @@ Two statically declared JSON documents:
   `{ id, name, emoji }`. Emojis are used instead of images for now (no assets yet);
   an optional `image` field can be added later without changing the forms.
 - `public/data/forms.json` — the forms:
-  `{ id, title, description, emoji, youtubeId?, movements: [{ movementId, direction }] }`
+  `{ id, title, description, emoji, type, families, clubs?, youtubeId?, movements: [{ movementId, direction }] }`
 
 All user-facing text in the data is a **localized string**: a record keyed by
 locale code (`fr-FR`, `en-GB`, `zh-CN`, `uk-UA`) — see section 4. The **direction
@@ -33,6 +33,21 @@ can face different directions in different forms. Directions are a closed
 vocabulary stored as **keys** (`north`, `south`, `east`, `west`, `north-east`,
 `north-west`, `south-east`, `south-west`), translated through the UI messages so
 the JSON stays compact.
+
+The **classification** of a form uses the same key pattern:
+
+- `type` — a single key from the closed vocabulary `qi-gong`, `fists`, `sword`,
+  `staff`, `fan`. Each type carries its own emoji; labels are translated via
+  `type.*` UI messages.
+- `families` — a non-empty array of keys from `yang`, `chen`, translated via
+  `family.*` UI messages.
+- `clubs` — an optional array of keys (0, 1 or more) from the club vocabulary
+  (currently `efmie` only), translated via `club.*` UI messages.
+
+The allowed keys and the type emojis are declared in a typed vocabulary module
+(`src/data/vocabularies.ts`). The catalog loader warns about unknown keys (like
+it does for unknown direction keys and movement ids); an unknown or untranslated
+key is displayed raw as a last resort.
 
 ```json
 // movements.json
@@ -53,6 +68,9 @@ the JSON stays compact.
   "title": { "fr-FR": "Forme 24", "en-GB": "24 Form", "zh-CN": "二十四式", "uk-UA": "Форма 24" },
   "description": { "fr-FR": "…", "en-GB": "…", "zh-CN": "…", "uk-UA": "…" },
   "emoji": "☯️",
+  "type": "fists",
+  "families": ["yang"],
+  "clubs": ["efmie"],
   "youtubeId": "...",
   "movements": [{ "movementId": "part-wild-horses-mane", "direction": "east" }]
 }
@@ -64,24 +82,39 @@ the JSON stays compact.
 src/
   i18n/            # locales, UI messages, locale state + persistence, helpers
     locales.ts     # supported locales, flags, native labels, default locale
-    messages.ts    # typed UI string dictionaries per locale (incl. direction keys)
-    index.ts       # reactive locale, setLocale (persists), t/te, resolveLocalized
+    messages.ts    # typed UI string dictionaries per locale (incl. direction and classification keys)
+    index.ts       # reactive locale, setLocale (persists), t/te, keyLabel, resolveLocalized
   data/            # JSON loading + typed accessors (forms, movements)
+    vocabularies.ts # allowed type/family/club keys + type emojis
+  composables/     # useOnline (connectivity), useFilterSelection (persisted filters), useTheme (persisted theme)
   views/
-    HomeView.vue   # list of all forms: emoji, title, description
-    FormView.vue   # header (emoji, title, description) → YouTube embed → movement list
+    HomeView.vue   # filter bar + list of forms: emoji, title, description
+    FormView.vue   # header (emoji, title, chips, description) → YouTube embed → movement list
   components/
-    FormCard.vue, MovementItem.vue, YouTubeFacade.vue, LanguageSelector.vue
+    FormCard.vue, MovementItem.vue, YouTubeFacade.vue, LanguageSelector.vue,
+    FormFilters.vue, Chip.vue, ThemeToggle.vue
 public/
   data/forms.json, movements.json
 ```
 
 Flows:
 
-- **Home** (`/#/`): list of all existing forms — emoji icon, title, description.
-- **Form page** (`/#/form/:id`): page header with emoji, title, description; then
-  the list of all movements composing the form, each with emoji, name and
-  direction (specific to this form).
+- **Home** (`/#/`): a filter bar above the list of all existing forms — emoji
+  icon, title, description. Three compact dropdowns on a single row (type,
+  family, club); each dropdown opens a multi-select option list (options stay
+  checked and the list stays open while toggling) and the button shows the
+  number of selected values. A form is displayed when it matches **every**
+  group that has at least one selected value (AND across groups, OR within a
+  group); a group with no selection is ignored. When nothing matches, a
+  localized empty state is shown. Filter state is persisted in `localStorage`
+  (`taichi-forms-filters`) and restored on the next launch — stored keys that
+  are no longer in the vocabularies are dropped. It is not part of the URL.
+- **Form page** (`/#/form/:id`): page header with emoji, title, then
+  classification chips (type with its emoji, families, clubs) between the
+  title and the description; each chip shows its category name (type, family,
+  club — localized) as a hover tooltip; then the list of all movements
+  composing the form, each with emoji, name and direction (specific to this
+  form).
 - **YouTube embed** (optional per form): rendered between the header and the
   movement list, only when `youtubeId` is present *and* the user is online
   (`navigator.onLine`). Click-to-load facade (thumbnail + play button): no
@@ -92,10 +125,20 @@ Flows:
 ## 4. Internationalization (i18n)
 
 - **Locales**: `fr-FR` (default), `en-GB`, `zh-CN` (standard Mandarin), `uk-UA`.
-- **Language selector**: in the app header, on the right — one flag-emoji button
-  per locale (🇫🇷 🇬🇧 🇨🇳 🇺🇦). The active locale is highlighted; buttons carry
-  the native language name as `aria-label`/`title` and `aria-pressed`, and keep
-  tap targets ≥ 48px. The header title truncates on very narrow screens.
+- **Language selector**: in the app header, on the right — a single dropdown
+  list (native `<select>`), not one flag button per locale. Each option shows
+  the locale's flag emoji only (🇫🇷 🇬🇧 🇨🇳 🇺🇦); the native language name is
+  kept as the option's `aria-label`/`title` so each choice stays accessible
+  and unambiguous. The select shows the active locale's flag, carries
+  `t('language')` as `aria-label`, and keeps a tap target ≥ 48px. The header
+  title truncates on very narrow screens. Known limitation: embedded Chromium
+  contexts without full system font support (e.g. Electron-based app panels)
+  render flag emoji as letter pairs ("FR", "GB"); system browsers on
+  Windows 11+ and mobile OSes render the flags correctly.
+- **App name**: the header title and the document title show the localized
+  short name via the `appTitle` message — `Taï Chi` (fr-FR, en-GB), `太极拳`
+  (zh-CN), `Тай Чі` (uk-UA). The static `index.html` title matches the default
+  locale.
 - **Persistence**: the explicit choice is stored in `localStorage`
   (`taichi-forms-locale`) and restored on the next launch. With no stored
   preference, the app uses the default locale `fr-FR`. The `<html lang>`
@@ -110,6 +153,12 @@ Flows:
   `direction.*` UI messages. The catalog loader warns about unknown direction
   keys (like it does for unknown movement ids); an untranslated key is displayed
   raw as a last resort.
+- **Classification strings**: filter group labels (`filter.type`,
+  `filter.family`, `filter.club` — "club" localizes to "association" in
+  French), type labels (`type.*`), family labels (`family.*`), club labels
+  (`club.*`), and the no-match empty state (`noMatchingForms`) are UI messages
+  like any other: every locale defines every key. Proper nouns (Yang, Chen,
+  EFMIE) may stay identical across locales.
 - **Adding a locale**: add the code to `src/i18n/locales.ts` (code, flag, native
   label), a complete dictionary in `src/i18n/messages.ts`, and the translations
   in the JSON data.
@@ -118,15 +167,30 @@ Flows:
 
 - **Layout**: single column, max-width ~640px centered, generous whitespace;
   mobile-first.
-- **Color**: one accent (deep red `#B03A2E`) on neutral gray/white; dark mode via
-  `prefers-color-scheme`.
+- **Color**: one accent (deep red `#B03A2E`) on neutral gray/white. Light/dark
+  theme via a header toggle (🌙/☀️, icon shows the mode the click switches to)
+  right of the language selector: the choice is persisted in `localStorage`
+  (`taichi-forms-theme`), defaults to the system preference
+  (`prefers-color-scheme`, tracked live until an explicit choice), and tokens
+  switch through `data-theme` on `<html>` plus `color-scheme` (set pre-paint by
+  an inline script in `index.html`); the accessible label is the `theme.dark`
+  message and the hover title matches the icon (`theme.toDark` for 🌙,
+  `theme.toLight` for ☀️).
 - **Type**: system font stack (no webfont download, instant offline), large
   readable sizes — readable outdoors, mid-practice.
 - **Components**: form cards (emoji + title + description, full-width tap targets
   ≥ 48px), movement list items (emoji in a fixed-size circle where an image would
   go, name + direction), sticky back button on the form page, header with title
-  on the left and the language selector on the right.
-- **Icons**: emoji only — no icon library (flags included).
+  on the left and the language selector on the right, classification chips
+  (small rounded labels — type with emoji, family, club — read-only on the form
+  page between title and description, with the category name as hover tooltip),
+  and the homepage filter bar (three
+  compact dropdowns on a single row, each opening a multi-select option list
+  with checkmarks; the button shows the selected count, tap targets ≥ 48px).
+- **Icons**: emoji only in the UI — no icon library (flags included). The app
+  icon itself (favicon + PWA icons) is the ☯️ emoji: `favicon.svg` renders it
+  as centered SVG text; the PNG icons are generated from an embedded master
+  bitmap of the Twemoji ☯️ artwork (CC-BY 4.0), recolored to the app accent.
 
 ## 6. Deployment
 
