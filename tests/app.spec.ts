@@ -14,13 +14,20 @@ function stubFetchWith(formsData: unknown, movementsData: unknown) {
 }
 
 // jsdom does not implement matchMedia; stub it with a fixed system theme.
+// The registered change listener is captured in systemChangeHandler so tests
+// can simulate a system theme change.
+let systemChangeHandler: ((event: { matches: boolean }) => void) | null = null
+
 function stubMatchMedia(dark: boolean) {
+  systemChangeHandler = null
   Object.defineProperty(window, 'matchMedia', {
     value: (query: string) => ({
       matches: dark && query.includes('dark'),
       media: query,
       onchange: null,
-      addEventListener: () => {},
+      addEventListener: (_type: string, listener: (event: { matches: boolean }) => void) => {
+        systemChangeHandler = listener
+      },
       removeEventListener: () => {},
       addListener: () => {},
       removeListener: () => {},
@@ -161,6 +168,33 @@ describe('catalog app', () => {
     // Deselecting the family option ignores the group again.
     await option('Chen').trigger('click')
     expect(wrapper.text()).toContain('Forme 24')
+  })
+
+  it('supports keyboard interaction in the filter dropdowns', async () => {
+    const wrapper = await mountApp('/')
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    await button('Type').trigger('click')
+    const popup = wrapper.find('.filters__popup')
+    expect(popup.exists()).toBe(true)
+    // Active option starts at the first (qi-gong); ArrowDown moves to fists, Enter toggles it.
+    await popup.trigger('keydown', { key: 'ArrowDown' })
+    await popup.trigger('keydown', { key: 'Enter' })
+    const stored = JSON.parse(localStorage.getItem('taichi-forms-filters') ?? '{}')
+    expect(stored.types).toEqual(['fists'])
+    // Escape closes the popup.
+    await popup.trigger('keydown', { key: 'Escape' })
+    await flushPromises()
+    expect(wrapper.find('.filters__popup').exists()).toBe(false)
+  })
+
+  it('closes the filter dropdown on click outside', async () => {
+    const wrapper = await mountApp('/')
+    await wrapper.findAll('.filters__button')[0].trigger('click')
+    expect(wrapper.find('.filters__popup').exists()).toBe(true)
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    await flushPromises()
+    expect(wrapper.find('.filters__popup').exists()).toBe(false)
   })
 
   it('persists the selected filters in localStorage', async () => {
@@ -336,6 +370,20 @@ describe('theme', () => {
     localStorage.setItem('taichi-forms-theme', 'blue')
     stubMatchMedia(false)
     await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('light')
+  })
+
+  it('tracks system theme changes until an explicit choice is made', async () => {
+    const wrapper = await mountApp('/')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    systemChangeHandler?.({ matches: true })
+    await flushPromises()
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(localStorage.getItem('taichi-forms-theme')).toBeNull()
+    // After an explicit choice, later system changes are ignored.
+    await wrapper.find('.theme-toggle').trigger('click') // dark -> light, stored
+    systemChangeHandler?.({ matches: true })
+    await flushPromises()
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 })

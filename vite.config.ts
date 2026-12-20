@@ -12,7 +12,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Taï Chi Forms',
+        name: 'Taï Chi',
         short_name: 'Taï Chi',
         description: 'Catalog of Taï Chi forms to support the learning process',
         theme_color: '#B03A2E',

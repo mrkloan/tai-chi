@@ -51,7 +51,7 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
           :title="t('filter.type')"
         />
         <Chip
-          v-for="family in form.families"
+          v-for="family in form.families ?? []"
           :key="family"
           :label="keyLabel(`family.${family}`)"
           :title="t('filter.family')"

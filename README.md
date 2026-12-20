@@ -1,8 +1,18 @@
-# Taï Chi Forms PWA
+# Taï Chi PWA
 
 Mobile-first, offline-capable catalog of Taï Chi forms for the club. Vue 3 + Vite +
 TypeScript, static JSON data, deployed to GitHub Pages via GitHub Actions.
 See [DESIGN.md](DESIGN.md) for the full design.
+
+## Features
+
+- Multilingual catalog (French default, English, Chinese, Ukrainian) with a
+  language dropdown in the header; the app name itself is localized.
+- Homepage filters by type, family and club — compact multi-select dropdowns
+  whose selection is persisted across launches; each form page shows
+  classification chips between the title and description.
+- Light/dark theme toggle in the header, persisted across launches and
+  defaulting to the system preference.
 
 ## Install the app on your phone
 
@@ -37,8 +47,12 @@ Everything is statically declared in two JSON files — no code change needed:
 - `public/data/movements.json` — the fixed movement vocabulary: `id`, `name`,
   `emoji` (an optional `image` path can replace the emoji later).
 - `public/data/forms.json` — the forms: `id`, `title`, `description`, `emoji`,
-  optional `youtubeId`, and the ordered `movements` list. Each entry references a
-  `movementId` and carries its own `direction`, specific to that form.
+  `type` (one of `qi-gong`, `fists`, `sword`, `staff`, `fan`), `families` (one or
+  more of `yang`, `chen`), optional `clubs` (currently `efmie`), optional
+  `youtubeId`, and the ordered `movements` list. Each movement entry references a
+  `movementId` and carries its own `direction`, specific to that form. The allowed
+  classification keys and the type emojis live in `src/data/vocabularies.ts`;
+  their labels are translated in the UI like `direction` (see below).
 
 The app is available in French (default), English, Chinese and Ukrainian. All
 user-facing text in the data (`name`, `title`, `description`) is a record keyed

@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, onScopeDispose, ref } from 'vue'
 
 const STORAGE_KEY = 'taichi-forms-theme'
 
@@ -36,12 +36,14 @@ export function useTheme() {
 
   // Follow the system theme live until the user makes an explicit choice.
   const media = window.matchMedia('(prefers-color-scheme: dark)')
-  media.addEventListener('change', (event) => {
+  const onSystemChange = (event: MediaQueryListEvent) => {
     if (storedTheme() === null) {
       theme.value = event.matches ? 'dark' : 'light'
       apply(theme.value)
     }
-  })
+  }
+  media.addEventListener('change', onSystemChange)
+  onScopeDispose(() => media.removeEventListener('change', onSystemChange))
 
   const isDark = computed(() => theme.value === 'dark')
 
