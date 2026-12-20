@@ -113,27 +113,34 @@ describe('catalog app', () => {
 
   it('filters the forms by type, combining selections within a group (OR)', async () => {
     const wrapper = await mountApp('/')
-    const chip = (label: string) =>
-      wrapper.findAll('.filters__chip').find((c) => c.text().includes(label))!
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    const option = (label: string) =>
+      wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
     // Both catalog forms are "fists"; selecting "Épée" (sword) matches nothing.
-    await chip('Épée').trigger('click')
+    await button('Type').trigger('click')
+    await option('Épée').trigger('click')
     expect(wrapper.text()).toContain('Aucune forme ne correspond')
     expect(wrapper.text()).not.toContain('Forme 24')
-    // Adding "Poings" (fists) to the same group widens the match (OR).
-    await chip('Poings').trigger('click')
+    // The popup stays open: adding "Poings" to the same group widens the match (OR).
+    await option('Poings').trigger('click')
     expect(wrapper.text()).toContain('Forme 24')
     expect(wrapper.text()).toContain('Forme courte débutant')
   })
 
   it('applies every active filter group together (AND across groups)', async () => {
     const wrapper = await mountApp('/')
-    const chip = (label: string) =>
-      wrapper.findAll('.filters__chip').find((c) => c.text().includes(label))!
-    await chip('Poings').trigger('click') // type matches both forms
-    await chip('Chen').trigger('click') // family matches none (forms are Yang)
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    const option = (label: string) =>
+      wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
+    await button('Type').trigger('click')
+    await option('Poings').trigger('click') // type matches both forms
+    await button('Famille').trigger('click') // switches to the family dropdown
+    await option('Chen').trigger('click') // family matches none (forms are Yang)
     expect(wrapper.text()).toContain('Aucune forme ne correspond')
-    // Deselecting the family group ignores it again.
-    await chip('Chen').trigger('click')
+    // Deselecting the family option ignores the group again.
+    await option('Chen').trigger('click')
     expect(wrapper.text()).toContain('Forme 24')
   })
 

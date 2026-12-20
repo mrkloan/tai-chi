@@ -99,12 +99,14 @@ public/
 Flows:
 
 - **Home** (`/#/`): a filter bar above the list of all existing forms — emoji
-  icon, title, description. One labelled group of toggle chips per criterion
-  (type, family, club); each group accepts multiple selected values. A form is
-  displayed when it matches **every** group that has at least one selected
-  value (AND across groups, OR within a group); a group with no selection is
-  ignored. When nothing matches, a localized empty state is shown. Filter
-  state is in-memory only — not persisted, not in the URL.
+  icon, title, description. Three compact dropdowns on a single row (type,
+  family, club); each dropdown opens a multi-select option list (options stay
+  checked and the list stays open while toggling) and the button shows the
+  number of selected values. A form is displayed when it matches **every**
+  group that has at least one selected value (AND across groups, OR within a
+  group); a group with no selection is ignored. When nothing matches, a
+  localized empty state is shown. Filter state is in-memory only — not
+  persisted, not in the URL.
 - **Form page** (`/#/form/:id`): page header with emoji, title, then
   classification chips (type with its emoji, families, clubs) between the
   title and the description; then the list of all movements composing the
@@ -166,9 +168,9 @@ Flows:
   go, name + direction), sticky back button on the form page, header with title
   on the left and the language selector on the right, classification chips
   (small rounded labels — type with emoji, family, club — read-only on the form
-  page between title and description), and the homepage filter bar (one
-  labelled group of toggle chips per criterion, selected chips highlighted with
-  the accent, tap targets ≥ 48px).
+  page between title and description), and the homepage filter bar (three
+  compact dropdowns on a single row, each opening a multi-select option list
+  with checkmarks; the button shows the selected count, tap targets ≥ 48px).
 - **Icons**: emoji only — no icon library (flags included).
 
 ## 6. Deployment
