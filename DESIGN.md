@@ -86,6 +86,7 @@ src/
     index.ts       # reactive locale, setLocale (persists), t/te, keyLabel, resolveLocalized
   data/            # JSON loading + typed accessors (forms, movements)
     vocabularies.ts # allowed type/family/club keys + type emojis
+  composables/     # useOnline (connectivity), useFilterSelection (persisted filters)
   views/
     HomeView.vue   # filter bar + list of forms: emoji, title, description
     FormView.vue   # header (emoji, title, chips, description) → YouTube embed → movement list
@@ -105,8 +106,9 @@ Flows:
   number of selected values. A form is displayed when it matches **every**
   group that has at least one selected value (AND across groups, OR within a
   group); a group with no selection is ignored. When nothing matches, a
-  localized empty state is shown. Filter state is in-memory only — not
-  persisted, not in the URL.
+  localized empty state is shown. Filter state is persisted in `localStorage`
+  (`taichi-forms-filters`) and restored on the next launch — stored keys that
+  are no longer in the vocabularies are dropped. It is not part of the URL.
 - **Form page** (`/#/form/:id`): page header with emoji, title, then
   classification chips (type with its emoji, families, clubs) between the
   title and the description; each chip shows its category name (type, family,

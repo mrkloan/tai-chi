@@ -144,6 +144,41 @@ describe('catalog app', () => {
     expect(wrapper.text()).toContain('Forme 24')
   })
 
+  it('persists the selected filters in localStorage', async () => {
+    const wrapper = await mountApp('/')
+    const button = (label: string) =>
+      wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
+    const option = (label: string) =>
+      wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
+    await button('Type').trigger('click')
+    await option('Poings').trigger('click')
+    const stored = JSON.parse(localStorage.getItem('taichi-forms-filters') ?? '{}')
+    expect(stored.types).toEqual(['fists'])
+  })
+
+  it('restores the stored filters on the next launch', async () => {
+    localStorage.setItem(
+      'taichi-forms-filters',
+      JSON.stringify({ types: ['sword'], families: [], clubs: [] }),
+    )
+    const wrapper = await mountApp('/')
+    // The stored type filter applies immediately: no fists form matches "sword".
+    expect(wrapper.text()).toContain('Aucune forme ne correspond')
+    const counts = wrapper.findAll('.filters__count')
+    expect(counts).toHaveLength(1)
+    expect(counts[0].text()).toBe('1')
+  })
+
+  it('drops stored filter keys that are not in the vocabularies', async () => {
+    localStorage.setItem(
+      'taichi-forms-filters',
+      JSON.stringify({ types: ['laser'], families: [], clubs: [] }),
+    )
+    const wrapper = await mountApp('/')
+    expect(wrapper.text()).toContain('Forme 24')
+    expect(wrapper.findAll('.filters__count')).toHaveLength(0)
+  })
+
   it('shows classification chips on the form page', async () => {
     const wrapper = await mountApp('/form/24-form')
     const labels = wrapper.findAll('.chip').map((c) => c.text())

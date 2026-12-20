@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import FormCard from '../components/FormCard.vue'
 import FormFilters from '../components/FormFilters.vue'
+import { useFilterSelection } from '../composables/useFilterSelection'
 import { useCatalog } from '../data/store'
-import type { FilterSelection } from '../data/types'
 import { useI18n } from '../i18n'
 
 const { forms, loading, error, retry } = useCatalog()
@@ -11,7 +11,7 @@ const { t } = useI18n()
 
 const errorText = computed(() => (error.value ? t(error.value) : ''))
 
-const selection = ref<FilterSelection>({ types: [], families: [], clubs: [] })
+const { selection } = useFilterSelection()
 
 // AND across groups, OR within a group; a group with no selection is ignored.
 const filteredForms = computed(() =>
