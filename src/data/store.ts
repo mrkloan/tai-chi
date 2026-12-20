@@ -1,12 +1,20 @@
 import { readonly, ref } from 'vue'
+import { te } from '../i18n'
+import type { MessageKey } from '../i18n/messages'
 import type { Form, Movement } from './types'
 
 const forms = ref<Form[]>([])
 const movements = ref<Movement[]>([])
 const loading = ref(true)
-const error = ref<string | null>(null)
+const error = ref<MessageKey | null>(null)
 
 let loadPromise: Promise<void> | null = null
+
+class CatalogError extends Error {
+  constructor(readonly key: MessageKey) {
+    super(key)
+  }
+}
 
 /** Fetches and holds the static catalog (forms + movements). Runs once. */
 export function loadCatalog(): Promise<void> {
@@ -21,16 +29,17 @@ export function loadCatalog(): Promise<void> {
           fetch(`${base}data/movements.json`),
         ])
         if (!formsRes.ok || !movementsRes.ok) {
-          throw new Error('Could not load the catalog data.')
+          throw new CatalogError('errorLoad')
         }
         const formsData: unknown = await formsRes.json()
         const movementsData: unknown = await movementsRes.json()
         if (!Array.isArray(formsData) || !Array.isArray(movementsData)) {
-          throw new Error('Catalog data has an invalid format.')
+          throw new CatalogError('errorFormat')
         }
         forms.value = formsData as Form[]
         movements.value = movementsData as Movement[]
-        // Warn about references to unknown movements so data editors notice typos.
+        // Warn about references to unknown movements or directions so data
+        // editors notice typos.
         const knownMovementIds = new Set(movements.value.map((m) => m.id))
         for (const form of forms.value) {
           for (const entry of form.movements ?? []) {
@@ -39,10 +48,15 @@ export function loadCatalog(): Promise<void> {
                 `Form "${form.id}" references unknown movement "${entry.movementId}".`,
               )
             }
+            if (!te(`direction.${entry.direction}`)) {
+              console.warn(
+                `Form "${form.id}" uses unknown direction "${entry.direction}".`,
+              )
+            }
           }
         }
       } catch (e) {
-        error.value = e instanceof Error ? e.message : 'Could not load the catalog data.'
+        error.value = e instanceof CatalogError ? e.key : 'errorLoad'
         loadPromise = null
       } finally {
         loading.value = false

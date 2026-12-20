@@ -40,6 +40,13 @@ Everything is statically declared in two JSON files — no code change needed:
   optional `youtubeId`, and the ordered `movements` list. Each entry references a
   `movementId` and carries its own `direction`, specific to that form.
 
+The app is available in French (default), English, Chinese and Ukrainian. All
+user-facing text in the data (`name`, `title`, `description`) is a record keyed
+by locale (`fr-FR`, `en-GB`, `zh-CN`, `uk-UA`); a missing translation falls back
+to French. `direction` is a key (`north`, `south`, `east`, `west`, `north-east`,
+`north-west`, `south-east`, `south-west`) translated in the UI — see
+[DESIGN.md](DESIGN.md) section 4 for details and how to add a locale.
+
 The sample data (especially the directions and the YouTube video id) is a
 placeholder: the club should review and replace it with its own practice
 conventions and videos.

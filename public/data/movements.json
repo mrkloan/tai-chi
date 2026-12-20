@@ -1,23 +1,212 @@
 [
-  { "id": "commencing", "name": "Commencing", "emoji": "🧘" },
-  { "id": "part-wild-horses-mane", "name": "Part the Wild Horse's Mane", "emoji": "🐴" },
-  { "id": "white-crane-spreads-wings", "name": "White Crane Spreads Its Wings", "emoji": "🕊️" },
-  { "id": "brush-knee-twist-step", "name": "Brush Knee and Twist Step", "emoji": "🤲" },
-  { "id": "play-the-lute", "name": "Play the Lute", "emoji": "🪕" },
-  { "id": "repulse-the-monkey", "name": "Step Back and Repulse the Monkey", "emoji": "🐵" },
-  { "id": "grasp-peacocks-tail", "name": "Grasp the Peacock's Tail", "emoji": "🦚" },
-  { "id": "single-whip", "name": "Single Whip", "emoji": "🥋" },
-  { "id": "wave-hands-like-clouds", "name": "Wave Hands Like Clouds", "emoji": "☁️" },
-  { "id": "high-pat-on-horse", "name": "High Pat on Horse", "emoji": "🐎" },
-  { "id": "kick-with-heel", "name": "Kick with Heel", "emoji": "🦵" },
-  { "id": "strike-to-ears", "name": "Strike to Ears with Both Fists", "emoji": "🥊" },
-  { "id": "snake-creeps-down", "name": "Snake Creeps Down", "emoji": "🐍" },
-  { "id": "golden-rooster-stands-on-one-leg", "name": "Golden Rooster Stands on One Leg", "emoji": "🐓" },
-  { "id": "fair-lady-works-at-shuttles", "name": "Fair Lady Works at Shuttles", "emoji": "🧵" },
-  { "id": "needle-at-sea-bottom", "name": "Needle at Sea Bottom", "emoji": "🪡" },
-  { "id": "flash-the-arm", "name": "Flash the Arm", "emoji": "⚡" },
-  { "id": "turn-deflect-parry-punch", "name": "Turn, Deflect Downward, Parry and Punch", "emoji": "🌀" },
-  { "id": "apparent-close-up", "name": "Apparent Close-Up", "emoji": "🤝" },
-  { "id": "cross-hands", "name": "Cross Hands", "emoji": "✖️" },
-  { "id": "closing", "name": "Closing", "emoji": "🙏" }
+  {
+    "id": "commencing",
+    "name": {
+      "fr-FR": "Commencement",
+      "en-GB": "Commencing",
+      "zh-CN": "起势",
+      "uk-UA": "Початок"
+    },
+    "emoji": "🧘"
+  },
+  {
+    "id": "part-wild-horses-mane",
+    "name": {
+      "fr-FR": "Séparer la crinière du cheval sauvage",
+      "en-GB": "Part the Wild Horse's Mane",
+      "zh-CN": "野马分鬃",
+      "uk-UA": "Розділити гриву дикого коня"
+    },
+    "emoji": "🐴"
+  },
+  {
+    "id": "white-crane-spreads-wings",
+    "name": {
+      "fr-FR": "La grue blanche déploie ses ailes",
+      "en-GB": "White Crane Spreads Its Wings",
+      "zh-CN": "白鹤亮翅",
+      "uk-UA": "Білий журавель розправляє крила"
+    },
+    "emoji": "🕊️"
+  },
+  {
+    "id": "brush-knee-twist-step",
+    "name": {
+      "fr-FR": "Brosser le genou et pas tortueux",
+      "en-GB": "Brush Knee and Twist Step",
+      "zh-CN": "搂膝拗步",
+      "uk-UA": "Змах коліна й скручуючий крок"
+    },
+    "emoji": "🤲"
+  },
+  {
+    "id": "play-the-lute",
+    "name": {
+      "fr-FR": "Jouer du luth",
+      "en-GB": "Play the Lute",
+      "zh-CN": "手挥琵琶",
+      "uk-UA": "Грати на лютні"
+    },
+    "emoji": "🪕"
+  },
+  {
+    "id": "repulse-the-monkey",
+    "name": {
+      "fr-FR": "Reculer et repousser le singe",
+      "en-GB": "Step Back and Repulse the Monkey",
+      "zh-CN": "倒卷肱",
+      "uk-UA": "Відступити й відштовхнути мавпу"
+    },
+    "emoji": "🐵"
+  },
+  {
+    "id": "grasp-peacocks-tail",
+    "name": {
+      "fr-FR": "Saisir la queue du paon",
+      "en-GB": "Grasp the Peacock's Tail",
+      "zh-CN": "揽雀尾",
+      "uk-UA": "Захопити хвіст павича"
+    },
+    "emoji": "🦚"
+  },
+  {
+    "id": "single-whip",
+    "name": {
+      "fr-FR": "Fouet simple",
+      "en-GB": "Single Whip",
+      "zh-CN": "单鞭",
+      "uk-UA": "Один батіг"
+    },
+    "emoji": "🥋"
+  },
+  {
+    "id": "wave-hands-like-clouds",
+    "name": {
+      "fr-FR": "Mains comme les nuages",
+      "en-GB": "Wave Hands Like Clouds",
+      "zh-CN": "云手",
+      "uk-UA": "Хвилі руками, немов хмари"
+    },
+    "emoji": "☁️"
+  },
+  {
+    "id": "high-pat-on-horse",
+    "name": {
+      "fr-FR": "Tape haute sur le cheval",
+      "en-GB": "High Pat on Horse",
+      "zh-CN": "高探马",
+      "uk-UA": "Високе погладжування коня"
+    },
+    "emoji": "🐎"
+  },
+  {
+    "id": "kick-with-heel",
+    "name": {
+      "fr-FR": "Coup de pied avec le talon",
+      "en-GB": "Kick with Heel",
+      "zh-CN": "蹬脚",
+      "uk-UA": "Удар п'ятою"
+    },
+    "emoji": "🦵"
+  },
+  {
+    "id": "strike-to-ears",
+    "name": {
+      "fr-FR": "Frappe aux oreilles avec les deux poings",
+      "en-GB": "Strike to Ears with Both Fists",
+      "zh-CN": "双峰贯耳",
+      "uk-UA": "Удар у вуха обома кулаками"
+    },
+    "emoji": "🥊"
+  },
+  {
+    "id": "snake-creeps-down",
+    "name": {
+      "fr-FR": "Le serpent rampe vers le bas",
+      "en-GB": "Snake Creeps Down",
+      "zh-CN": "下势",
+      "uk-UA": "Змія повзе вниз"
+    },
+    "emoji": "🐍"
+  },
+  {
+    "id": "golden-rooster-stands-on-one-leg",
+    "name": {
+      "fr-FR": "Le coq doré se tient sur une patte",
+      "en-GB": "Golden Rooster Stands on One Leg",
+      "zh-CN": "金鸡独立",
+      "uk-UA": "Золотий півень стоїть на одній нозі"
+    },
+    "emoji": "🐓"
+  },
+  {
+    "id": "fair-lady-works-at-shuttles",
+    "name": {
+      "fr-FR": "La belle dame travaille aux navettes",
+      "en-GB": "Fair Lady Works at Shuttles",
+      "zh-CN": "玉女穿梭",
+      "uk-UA": "Прекрасна дама працює з човниками"
+    },
+    "emoji": "🧵"
+  },
+  {
+    "id": "needle-at-sea-bottom",
+    "name": {
+      "fr-FR": "Aiguille au fond de la mer",
+      "en-GB": "Needle at Sea Bottom",
+      "zh-CN": "海底针",
+      "uk-UA": "Голка на дні моря"
+    },
+    "emoji": "🪡"
+  },
+  {
+    "id": "flash-the-arm",
+    "name": {
+      "fr-FR": "Éclair du bras",
+      "en-GB": "Flash the Arm",
+      "zh-CN": "闪通背",
+      "uk-UA": "Блискавка рукою"
+    },
+    "emoji": "⚡"
+  },
+  {
+    "id": "turn-deflect-parry-punch",
+    "name": {
+      "fr-FR": "Tourner, dévier vers le bas, parer et frapper",
+      "en-GB": "Turn, Deflect Downward, Parry and Punch",
+      "zh-CN": "转身搬拦捶",
+      "uk-UA": "Повернутися, відвести донизу, відбити й вдарити"
+    },
+    "emoji": "🌀"
+  },
+  {
+    "id": "apparent-close-up",
+    "name": {
+      "fr-FR": "Fausse fermeture apparente",
+      "en-GB": "Apparent Close-Up",
+      "zh-CN": "如封似闭",
+      "uk-UA": "Удаване закриття"
+    },
+    "emoji": "🤝"
+  },
+  {
+    "id": "cross-hands",
+    "name": {
+      "fr-FR": "Mains croisées",
+      "en-GB": "Cross Hands",
+      "zh-CN": "十字手",
+      "uk-UA": "Схрещені руки"
+    },
+    "emoji": "✖️"
+  },
+  {
+    "id": "closing",
+    "name": {
+      "fr-FR": "Clôture",
+      "en-GB": "Closing",
+      "zh-CN": "收势",
+      "uk-UA": "Завершення"
+    },
+    "emoji": "🙏"
+  }
 ]

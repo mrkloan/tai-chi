@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import type { Form } from '../data/types'
+import { useI18n } from '../i18n'
 
 defineProps<{ form: Form }>()
+
+const { resolveLocalized } = useI18n()
 </script>
 
 <template>
   <RouterLink :to="`/form/${form.id}`" class="form-card">
     <span class="form-card__emoji" aria-hidden="true">{{ form.emoji }}</span>
     <span class="form-card__body">
-      <span class="form-card__title">{{ form.title }}</span>
-      <span class="form-card__description">{{ form.description }}</span>
+      <span class="form-card__title">{{ resolveLocalized(form.title) }}</span>
+      <span class="form-card__description">{{ resolveLocalized(form.description) }}</span>
     </span>
     <span class="form-card__chevron" aria-hidden="true">›</span>
   </RouterLink>

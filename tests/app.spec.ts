@@ -13,7 +13,8 @@ function stubFetchWith(formsData: unknown, movementsData: unknown) {
   )
 }
 
-// Fresh module state per mount: the catalog store is module-level and loads once.
+// Fresh module state per mount: the catalog store and the i18n locale are
+// module-level; the locale is re-read from localStorage on each import.
 async function mountApp(initialPath: string) {
   vi.resetModules()
   const [
@@ -43,57 +44,142 @@ async function mountApp(initialPath: string) {
 
 describe('catalog app', () => {
   beforeEach(() => {
+    localStorage.clear()
     stubFetchWith(forms, movements)
     Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
   })
 
-  it('lists all forms on the home page', async () => {
+  it('lists all forms on the home page, in French by default', async () => {
     const wrapper = await mountApp('/')
     const text = wrapper.text()
-    expect(text).toContain('24 Form')
-    expect(text).toContain('Beginner Short Form')
+    expect(text).toContain('Formes')
+    expect(text).toContain('Forme 24')
+    expect(text).toContain('Forme courte débutant')
   })
 
   it('shows the movements of a form with their directions', async () => {
     const wrapper = await mountApp('/form/beginner-short-form')
     const text = wrapper.text()
-    expect(text).toContain('Beginner Short Form')
-    expect(text).toContain("Part the Wild Horse's Mane")
-    expect(text).toContain('East')
-    expect(text).toContain('Closing')
+    expect(text).toContain('Forme courte débutant')
+    expect(text).toContain('Séparer la crinière du cheval sauvage')
+    expect(text).toContain('Est')
+    expect(text).toContain('Clôture')
   })
 
   it('offers the video facade on a form with a YouTube id, when online', async () => {
     const wrapper = await mountApp('/form/24-form')
-    expect(wrapper.text()).toContain('Watch the demonstration')
+    expect(wrapper.text()).toContain('Voir la démonstration')
   })
 
   it('hides the video facade when offline', async () => {
     Object.defineProperty(window.navigator, 'onLine', { value: false, configurable: true })
     const wrapper = await mountApp('/form/24-form')
-    expect(wrapper.text()).not.toContain('Watch the demonstration')
-    expect(wrapper.text()).toContain('Commencing')
+    expect(wrapper.text()).not.toContain('Voir la démonstration')
+    expect(wrapper.text()).toContain('Commencement')
   })
 
   it('shows a not-found state for an unknown form', async () => {
     const wrapper = await mountApp('/form/does-not-exist')
-    expect(wrapper.text()).toContain('Form not found')
+    expect(wrapper.text()).toContain('Forme introuvable')
   })
 
   it('shows an error state when the catalog data is malformed', async () => {
     stubFetchWith({ invalid: true }, movements)
     const wrapper = await mountApp('/')
-    expect(wrapper.text()).toContain('invalid format')
+    expect(wrapper.text()).toContain('format invalide')
   })
 
   it('warns about references to unknown movements', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     stubFetchWith(
-      [{ ...forms[0], movements: [{ movementId: 'typo-movement', direction: 'East' }] }],
+      [{ ...forms[0], movements: [{ movementId: 'typo-movement', direction: 'east' }] }],
       movements,
     )
     await mountApp('/')
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('typo-movement'))
     warn.mockRestore()
+  })
+
+  it('warns about unknown direction keys', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    stubFetchWith(
+      [{ ...forms[0], movements: [{ movementId: 'commencing', direction: 'up' }] }],
+      movements,
+    )
+    await mountApp('/')
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('up'))
+    warn.mockRestore()
+  })
+})
+
+describe('i18n', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    stubFetchWith(forms, movements)
+    Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true })
+  })
+
+  it('shows a language selector with one flag button per locale', async () => {
+    const wrapper = await mountApp('/')
+    const buttons = wrapper.findAll('.language-selector__button')
+    expect(buttons).toHaveLength(4)
+    const labels = buttons.map((b) => b.attributes('aria-label'))
+    expect(labels).toEqual(['Français', 'English', '中文 (普通话)', 'Українська'])
+    // French is the default locale: its button is the pressed one.
+    expect(buttons[0].attributes('aria-pressed')).toBe('true')
+    expect(buttons[1].attributes('aria-pressed')).toBe('false')
+  })
+
+  it('switches the whole UI and content to English when the flag is clicked', async () => {
+    const wrapper = await mountApp('/form/beginner-short-form')
+    await wrapper.find('button[aria-label="English"]').trigger('click')
+    const text = wrapper.text()
+    expect(text).toContain('Taï Chi Forms')
+    expect(text).toContain('Beginner Short Form')
+    expect(text).toContain("Part the Wild Horse's Mane")
+    expect(text).toContain('East')
+    expect(text).toContain('Closing')
+    expect(text).toContain('← All forms')
+    expect(wrapper.find('button[aria-label="English"]').attributes('aria-pressed')).toBe('true')
+  })
+
+  it('remembers the selected language in localStorage', async () => {
+    const wrapper = await mountApp('/')
+    await wrapper.find('button[aria-label="English"]').trigger('click')
+    expect(localStorage.getItem('taichi-forms-locale')).toBe('en-GB')
+  })
+
+  it('restores the stored language on the next launch', async () => {
+    localStorage.setItem('taichi-forms-locale', 'uk-UA')
+    const wrapper = await mountApp('/')
+    const text = wrapper.text()
+    expect(text).toContain('Форми')
+    expect(text).toContain('Форма 24')
+    expect(text).toContain('Коротка форма для початківців')
+    expect(wrapper.find('button[aria-label="Українська"]').attributes('aria-pressed')).toBe('true')
+  })
+
+  it('supports Chinese (standard Mandarin)', async () => {
+    localStorage.setItem('taichi-forms-locale', 'zh-CN')
+    const wrapper = await mountApp('/form/24-form')
+    const text = wrapper.text()
+    expect(text).toContain('二十四式')
+    expect(text).toContain('野马分鬃')
+    expect(text).toContain('东')
+    expect(text).toContain('观看演示')
+  })
+
+  it('ignores a stored value that is not a supported locale', async () => {
+    localStorage.setItem('taichi-forms-locale', 'de-DE')
+    const wrapper = await mountApp('/')
+    expect(wrapper.text()).toContain('Forme 24')
+  })
+
+  it('updates the document language and title with the locale', async () => {
+    const wrapper = await mountApp('/')
+    expect(document.documentElement.lang).toBe('fr-FR')
+    await wrapper.find('button[aria-label="English"]').trigger('click')
+    expect(document.documentElement.lang).toBe('en-GB')
+    expect(document.title).toBe('Taï Chi Forms')
   })
 })
