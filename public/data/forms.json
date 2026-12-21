@@ -1,217 +1,340 @@
 [
   {
-    "id": "24-form",
+    "id": "form-6",
     "title": {
-      "fr-FR": "Forme 24",
-      "en-GB": "24 Form",
-      "zh-CN": "二十四式",
-      "uk-UA": "Форма 24"
+      "fr-FR": "Forme 6",
+      "en-GB": "Form 6",
+      "zh-CN": "六式",
+      "uk-UA": "Форма 6"
     },
     "description": {
-      "fr-FR": "La forme courte classique du style Yang : 24 mouvements enchaînés du Commencement à la Clôture.",
-      "en-GB": "The classic Yang-style short form: 24 movements flowing from Commencing to Closing.",
-      "zh-CN": "经典的杨氏短套路：二十四个动作，从起势流畅过渡到收势。",
-      "uk-UA": "Класична коротка форма стилю Ян: 24 рухи від Початку до Завершення."
+      "fr-FR": "Une forme courte permettant de travailler les déplacements et les mouvements de base du style Yang.",
+      "en-GB": "A short form for practicing steps and basic movements of the Yang style.",
+      "zh-CN": "一个短套路，用于练习杨式太极的步法和基本动作。",
+      "uk-UA": "Коротка форма для опрацювання переміщень та базових рухів стилю Ян."
     },
-    "emoji": "☯️",
+    "emoji": "6️⃣",
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
-    "youtubeId": "8-JEv7tdLig",
+    "youtubeId": "v1LK9rrX4-8",
     "movements": [
-      {
-        "movementId": "commencing",
-        "direction": "south"
-      },
-      {
-        "movementId": "part-wild-horses-mane",
-        "direction": "east"
-      },
-      {
-        "movementId": "part-wild-horses-mane",
-        "direction": "east"
-      },
-      {
-        "movementId": "part-wild-horses-mane",
-        "direction": "east"
-      },
-      {
-        "movementId": "white-crane-spreads-wings",
-        "direction": "east"
-      },
-      {
-        "movementId": "brush-knee-twist-step",
-        "direction": "north-east"
-      },
-      {
-        "movementId": "brush-knee-twist-step",
-        "direction": "north"
-      },
-      {
-        "movementId": "brush-knee-twist-step",
-        "direction": "north-west"
-      },
-      {
-        "movementId": "play-the-lute",
-        "direction": "north-west"
-      },
-      {
-        "movementId": "repulse-the-monkey",
-        "direction": "north"
-      },
-      {
-        "movementId": "repulse-the-monkey",
-        "direction": "north"
-      },
-      {
-        "movementId": "repulse-the-monkey",
-        "direction": "north"
-      },
-      {
-        "movementId": "repulse-the-monkey",
-        "direction": "north"
-      },
-      {
-        "movementId": "grasp-peacocks-tail",
-        "direction": "west"
-      },
-      {
-        "movementId": "grasp-peacocks-tail",
-        "direction": "south-west"
-      },
-      {
-        "movementId": "single-whip",
-        "direction": "east"
-      },
-      {
-        "movementId": "wave-hands-like-clouds",
-        "direction": "south"
-      },
-      {
-        "movementId": "wave-hands-like-clouds",
-        "direction": "west"
-      },
-      {
-        "movementId": "wave-hands-like-clouds",
-        "direction": "south"
-      },
-      {
-        "movementId": "single-whip",
-        "direction": "east"
-      },
-      {
-        "movementId": "high-pat-on-horse",
-        "direction": "east"
-      },
-      {
-        "movementId": "kick-with-heel",
-        "direction": "north-east"
-      },
-      {
-        "movementId": "strike-to-ears",
-        "direction": "north-west"
-      },
-      {
-        "movementId": "kick-with-heel",
-        "direction": "south-west"
-      },
-      {
-        "movementId": "snake-creeps-down",
-        "direction": "south"
-      },
-      {
-        "movementId": "golden-rooster-stands-on-one-leg",
-        "direction": "east"
-      },
-      {
-        "movementId": "golden-rooster-stands-on-one-leg",
-        "direction": "west"
-      },
-      {
-        "movementId": "fair-lady-works-at-shuttles",
-        "direction": "north-east"
-      },
-      {
-        "movementId": "fair-lady-works-at-shuttles",
-        "direction": "north-west"
-      },
-      {
-        "movementId": "needle-at-sea-bottom",
-        "direction": "south"
-      },
-      {
-        "movementId": "flash-the-arm",
-        "direction": "south"
-      },
-      {
-        "movementId": "turn-deflect-parry-punch",
-        "direction": "east"
-      },
-      {
-        "movementId": "apparent-close-up",
-        "direction": "east"
-      },
-      {
-        "movementId": "cross-hands",
-        "direction": "south"
-      },
-      {
-        "movementId": "closing",
-        "direction": "south"
-      }
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "right" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+      { "hint": {
+        "fr-FR": "Applatir la main droite",
+        "en-GB": "Flatten the right hand",
+        "zh-CN": "压平右手",
+        "uk-UA": "Випрямити праву руку"
+      } },
+      { "movementId": "play-the-lute", "direction": "west" },
+      { "movementId": "repulse-the-monkey", "direction": "west", "side": "left" },
+      { "movementId": "repulse-the-monkey", "direction": "west", "side": "right" },
+      { "hint": {
+        "fr-FR": "Prendre le ballon à droite",
+        "en-GB": "Take the ball on the right",
+        "zh-CN": "在右侧接球",
+        "uk-UA": "Візьміть м'яч праворуч"
+      } },
+      { "movementId": "part-wild-horses-mane", "direction": "west" },
+      { "movementId": "grasp-peacocks-tail", "direction": "west" },
+      { "movementId": "press", "direction": "west" },
+      { "movementId": "push", "direction": "west" },
+      { "hint": {
+        "fr-FR": "Se retourner en ouvrant les bras comme un éventail, et prendre le ballon à gauche",
+        "en-GB": "Turn around while opening the arms like a fan, and take the ball on the left",
+        "zh-CN": "转体时双臂如扇子般展开，并在左侧接球",
+        "uk-UA": "Поверніться, розкриваючи руки як віяло, і візьміть м'яч ліворуч"
+      } },
+      { "movementId": "part-wild-horses-mane", "direction": "east" },
+      { "movementId": "grasp-peacocks-tail", "direction": "east" },
+      { "movementId": "press", "direction": "east" },
+      { "movementId": "push", "direction": "east" },
+      { "movementId": "closing", "direction": "north" }
     ]
   },
   {
-    "id": "beginner-short-form",
+    "id": "form-6-teaching",
     "title": {
-      "fr-FR": "Forme courte débutant",
-      "en-GB": "Beginner Short Form",
-      "zh-CN": "初学者短套路",
-      "uk-UA": "Коротка форма для початківців"
+      "fr-FR": "Forme 6 (Pédagogique)",
+      "en-GB": "Form 6 (Teaching)",
+      "zh-CN": "六式（教学）",
+      "uk-UA": "Форма 6 (навчальна)"
     },
     "description": {
-      "fr-FR": "Une séquence douce de 8 mouvements pour les pratiquants débutants.",
-      "en-GB": "A gentle 8-movement sequence for first-time practitioners.",
-      "zh-CN": "为初次练习者设计的柔和八动序列。",
-      "uk-UA": "Ніжна послідовність із 8 рухів для тих, хто практикує вперше."
+      "fr-FR": "Variante pédagogique de la Forme 6, pour travailler l'apprentissage en miroir.",
+      "en-GB": "Teaching variant of Form 6, for practicing mirrored learning.",
+      "zh-CN": "六式的教学变体，用于练习镜像学习。",
+      "uk-UA": "Навчальний варіант Форми 6 для опрацювання дзеркального навчання."
     },
-    "emoji": "🌱",
+    "emoji": "📖",
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
     "movements": [
-      {
-        "movementId": "commencing",
-        "direction": "south"
-      },
-      {
-        "movementId": "part-wild-horses-mane",
-        "direction": "east"
-      },
-      {
-        "movementId": "white-crane-spreads-wings",
-        "direction": "east"
-      },
-      {
-        "movementId": "brush-knee-twist-step",
-        "direction": "north"
-      },
-      {
-        "movementId": "grasp-peacocks-tail",
-        "direction": "west"
-      },
-      {
-        "movementId": "single-whip",
-        "direction": "east"
-      },
-      {
-        "movementId": "wave-hands-like-clouds",
-        "direction": "south"
-      },
-      {
-        "movementId": "closing",
-        "direction": "south"
-      }
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "right" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "left" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "right" },
+      { "movementId": "play-the-lute", "direction": "east" },
+      { "movementId": "repulse-the-monkey", "direction": "east", "side": "right" },
+      { "movementId": "repulse-the-monkey", "direction": "east", "side": "left" },
+      { "movementId": "part-wild-horses-mane", "direction": "east" },
+      { "movementId": "grasp-peacocks-tail", "direction": "east" },
+      { "movementId": "press", "direction": "east" },
+      { "movementId": "push", "direction": "east" },
+      { "movementId": "part-wild-horses-mane", "direction": "west" },
+      { "movementId": "grasp-peacocks-tail", "direction": "west" },
+      { "movementId": "press", "direction": "west" },
+      { "movementId": "push", "direction": "west" },
+      { "movementId": "closing", "direction": "north" }
+    ]
+  },
+  {
+    "id": "form-8",
+    "title": {
+      "fr-FR": "Forme 8",
+      "en-GB": "Form 8",
+      "zh-CN": "八式",
+      "uk-UA": "Форма 8"
+    },
+    "description": {
+      "fr-FR": "Une forme en spiral introduisant les mains comme des nuages, le coq doré et les coups de talon.",
+      "en-GB": "A spiral form introducing wave hands like clouds, golden rooster and heel kicks.",
+      "zh-CN": "一个螺旋式套路，介绍云手、金鸡独立和蹬脚。",
+      "uk-UA": "Спіральна форма, що вводить «хмари руками», золотого півня та удари п'ятою."
+    },
+    "emoji": "8️⃣",
+    "type": "fists",
+    "families": ["yang"],
+    "clubs": ["efmie"],
+    "youtubeId": "wDchdsmvYrY",
+    "movements": [
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "repulse-the-monkey-in-place", "direction": "north", "side": "right" },
+      { "movementId": "repulse-the-monkey-in-place", "direction": "north", "side": "left" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "right" },
+      { "movementId": "stroke-horses-mane", "direction": "west", "side": "left" },
+      { "movementId": "stroke-horses-mane", "direction": "east", "side": "right" },
+      { "movementId": "wave-hands-like-clouds", "direction": "east", "side": "left" },
+      { "movementId": "wave-hands-like-clouds", "direction": "east", "side": "left" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "right" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "right" },
+      { "movementId": "golden-rooster-stands-on-one-leg", "direction": "north", "side": "left" },
+      { "movementId": "golden-rooster-stands-on-one-leg", "direction": "north", "side": "right" },
+      { "movementId": "kick-with-heel", "direction": "north", "side": "right" },
+      { "movementId": "kick-with-heel", "direction": "north", "side": "left" },
+      { "movementId": "part-wild-horses-mane", "direction": "east" },
+      { "movementId": "grasp-peacocks-tail", "direction": "east" },
+      { "movementId": "press", "direction": "east" },
+      { "movementId": "push", "direction": "east" },
+      { "movementId": "closing", "direction": "north" }
+    ]
+  },
+  {
+    "id": "the-8-steps",
+    "title": {
+      "fr-FR": "Les 8 Pas",
+      "en-GB": "The 8 Steps",
+      "zh-CN": "八步",
+      "uk-UA": "8 кроків"
+    },
+    "description": {
+      "fr-FR": "Une forme en 8 pas sans transfert de poids entre les mouvements.",
+      "en-GB": "An 8-step form with no weight transfer between movements.",
+      "zh-CN": "一个八步套路，动作之间无重心转移。",
+      "uk-UA": "Форма з 8 кроків без перенесення ваги між рухами."
+    },
+    "emoji": "👣",
+    "type": "fists",
+    "families": ["yang"],
+    "clubs": ["efmie"],
+    "youtubeId": "a6qZnwdir0c",
+    "movements": [
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "part-wild-horses-mane", "direction": "west" },
+      { "movementId": "grasp-peacocks-tail", "direction": "west" },
+      { "movementId": "press", "direction": "west" },
+      { "movementId": "push", "direction": "west" },
+      { "movementId": "single-whip", "direction": "west", "side": "left" },
+      { "movementId": "direct-punch", "direction": "west", "side": "right" },
+      { "movementId": "two-hands-pierce-through", "direction": "west" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+      { "movementId": "part-wild-horses-mane", "direction": "east" },
+      { "movementId": "grasp-peacocks-tail", "direction": "east" },
+      { "movementId": "press", "direction": "east" },
+      { "movementId": "push", "direction": "east" },
+      { "movementId": "single-whip", "direction": "east", "side": "right" },
+      { "movementId": "direct-punch", "direction": "east", "side": "left" },
+      { "movementId": "two-hands-pierce-through", "direction": "east" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "right" },
+      { "movementId": "closing", "direction": "north" }
+    ]
+  },
+  {
+    "id": "form-12",
+    "title": {
+      "fr-FR": "Forme 12",
+      "en-GB": "Form 12",
+      "zh-CN": "十二式",
+      "uk-UA": "Форма 12"
+    },
+    "description": {
+      "fr-FR": "Une forme introduisant la grue, le simple fouet et les nuages.",
+      "en-GB": "A form introducing the crane, single whip and clouds.",
+      "zh-CN": "一个介绍白鹤亮翅、单鞭和云手的套路。",
+      "uk-UA": "Форма, що вводить журавля, один батіг та хмари."
+    },
+    "emoji": "➰",
+    "type": "fists",
+    "families": ["yang"],
+    "clubs": ["efmie"],
+    "youtubeId": "l4AlMzUGzdQ",
+    "movements": [
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "stroke-horses-mane", "direction": "east", "side": "right" },
+      { "movementId": "stroke-horses-mane", "direction": "east", "side": "left" },
+      { "movementId": "white-crane-spreads-wings", "direction": "east", "side": "right" },
+      { "movementId": "parry-punches", "direction": "east" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "left" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "right" },
+      { "movementId": "single-whip", "direction": "west", "side": "left" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "left" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "left" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "left" },
+      { "movementId": "single-whip", "direction": "west", "side": "left" },
+      { "movementId": "palm-edge-strike", "direction": "east" },
+      { "movementId": "white-crane-spreads-wings", "direction": "west", "side": "right" },
+      { "movementId": "parry-punches", "direction": "east" },
+      { "movementId": "brush-knee-twist-step", "direction": "east", "side": "left" },
+      { "movementId": "push", "direction": "east" },
+      { "movementId": "closing", "direction": "north" }
+    ]
+  },
+  {
+    "id": "form-8-teaching",
+    "title": {
+      "fr-FR": "Forme 8 (Pédagogique)",
+      "en-GB": "Form 8 (Teaching)",
+      "zh-CN": "八式（教学）",
+      "uk-UA": "Форма 8 (навчальна)"
+    },
+    "description": {
+      "fr-FR": "Variante pédagogique de la Forme 12, pour travailler l'apprentissage en miroir.",
+      "en-GB": "Teaching variant of Form 12, for practicing mirrored learning.",
+      "zh-CN": "十二式的教学变体，用于练习镜像学习。",
+      "uk-UA": "Навчальний варіант Форми 12 для опрацювання дзеркального навчання."
+    },
+    "emoji": "📖",
+    "type": "fists",
+    "families": ["yang"],
+    "clubs": ["efmie"],
+    "youtubeId": "pmj9OrhwyHo",
+    "movements": [
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "stroke-horses-mane", "direction": "west", "side": "left" },
+      { "movementId": "stroke-horses-mane", "direction": "west", "side": "right" },
+      { "movementId": "white-crane-spreads-wings", "direction": "west", "side": "left" },
+      { "movementId": "parry-punches", "direction": "west" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "right" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+      { "movementId": "single-whip", "direction": "east", "side": "right" },
+      { "movementId": "wave-hands-like-clouds", "direction": "east", "side": "right" },
+      { "movementId": "wave-hands-like-clouds", "direction": "east", "side": "right" },
+      { "movementId": "wave-hands-like-clouds", "direction": "east", "side": "right" },
+      { "movementId": "part-wild-horses-mane", "direction": "east" },
+      { "movementId": "grasp-peacocks-tail", "direction": "east" },
+      { "movementId": "press", "direction": "east" },
+      { "movementId": "push", "direction": "east" },
+      { "movementId": "closing", "direction": "north" }
+    ]
+  },
+  {
+    "id": "form-12-turkey",
+    "title": {
+      "fr-FR": "Forme 12 de Turquie",
+      "en-GB": "Turkish Form 12",
+      "zh-CN": "土耳其十二式",
+      "uk-UA": "Турецька форма 12"
+    },
+    "description": {
+      "fr-FR": "Une forme alliant styles Yang et Chen, transmise par un Maître turque, introduisant le grand caressage de Wu et les navettes.",
+      "en-GB": "A form blending Yang and Chen styles, transmitted by a Turkish master, introducing Wu's Great Caress and shuttles.",
+      "zh-CN": "一个融合杨式与陈式的套路，由土耳其师傅传授，介绍吴氏大抚与穿梭。",
+      "uk-UA": "Форма, що поєднує стилі Ян та Чень, передана турецьким майстром, що вводить велике погладжування У та човники."
+    },
+    "emoji": "🇹🇷",
+    "type": "fists",
+    "families": ["yang", "chen"],
+    "clubs": ["efmie"],
+    "youtubeId": "JxJjJjJRs84",
+    "movements": [
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "white-crane-spreads-wings", "direction": "west", "side": "right" },
+      { "movementId": "brush-knee-twist-step", "direction": "west", "side": "right" },
+      { "movementId": "fan-the-back", "direction": "west", "side": "left" },
+      { "movementId": "turn-deflect-parry-punch", "direction": "east" },
+      { "movementId": "push", "direction": "east" },
+      { "movementId": "snake-creeps-down", "direction": "south" },
+      { "movementId": "golden-rooster-stands-on-one-leg", "direction": "east" },
+      { "movementId": "kick-with-heel", "direction": "east" },
+      { "movementId": "part-wild-horses-mane", "direction": "north" },
+      { "movementId": "grasp-peacocks-tail", "direction": "north" },
+      { "movementId": "press", "direction": "north" },
+      { "movementId": "wu-great-caress", "direction": "east" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "left" },
+      { "movementId": "fair-lady-works-at-shuttles", "direction": "west", "side": "left" },
+      { "movementId": "strike-tiger-ears", "direction": "west" },
+      { "movementId": "closing", "direction": "north" }
+    ]
+  },
+  {
+    "id": "form-12-interactive",
+    "title": {
+      "fr-FR": "Forme 12 (Interactive)",
+      "en-GB": "Form 12 (Interactive)",
+      "zh-CN": "十二式（互动）",
+      "uk-UA": "Форма 12 (інтерактивна)"
+    },
+    "description": {
+      "fr-FR": "Une forme interactive mêlant les familles Yang et Chen, et faisant travailler dans toutes les directions.",
+      "en-GB": "An interactive form blending Yang and Chen families, working in all directions.",
+      "zh-CN": "一个融合杨式与陈式的互动套路，练习所有方向。",
+      "uk-UA": "Інтерактивна форма, що поєднує сім'ї Ян та Чень, та опрацьовує всі напрямки."
+    },
+    "emoji": "🎮",
+    "type": "fists",
+    "families": ["yang", "chen"],
+    "clubs": ["efmie"],
+    "youtubeId": "Vn7y2B7hWSk",
+    "movements": [
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "commencing", "direction": "north" },
+      { "movementId": "white-crane-spreads-wings", "direction": "north", "side": "right" },
+      { "movementId": "white-crane-spreads-wings", "direction": "north", "side": "left" },
+      { "movementId": "parry-punches", "direction": "north" },
+      { "movementId": "brush-knee-twist-step", "direction": "north", "side": "right" },
+      { "movementId": "brush-knee-twist-step", "direction": "north", "side": "left" },
+      { "movementId": "stroke-horses-mane", "direction": "south", "side": "right" },
+      { "movementId": "stroke-horses-mane", "direction": "south", "side": "left" },
+      { "movementId": "carry-tiger-to-mountain", "direction": "east", "side": "left" },
+      { "movementId": "back-fist-strike", "direction": "west", "side": "right" },
+      { "movementId": "carry-tiger-to-mountain", "direction": "west", "side": "right" },
+      { "movementId": "hand-in-clouds", "direction": "south", "side": "left" },
+      { "movementId": "hand-in-clouds", "direction": "south", "side": "right" },
+      { "movementId": "piercing-hand", "direction": "south", "side": "left" },
+      { "movementId": "strike-water-both-hands", "direction": "north" },
+      { "movementId": "golden-rooster-stands-on-one-leg", "direction": "north", "side": "right" },
+      { "movementId": "turn-deflect-parry-punch", "direction": "north" },
+      { "movementId": "push", "direction": "north" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "left" },
+      { "movementId": "wave-hands-like-clouds", "direction": "west", "side": "left" },
+      { "movementId": "wave-hands-like-clouds", "direction": "east", "side": "right" },
+      { "movementId": "wave-hands-like-clouds", "direction": "east", "side": "right" },
+      { "movementId": "closing", "direction": "north" }
     ]
   }
 ]

@@ -1,7 +1,7 @@
 import { readonly, ref } from 'vue'
 import { te } from '../i18n'
 import type { MessageKey } from '../i18n/messages'
-import type { Form, Movement } from './types'
+import { isFormMovement, type Form, type Movement } from './types'
 
 const forms = ref<Form[]>([])
 const movements = ref<Movement[]>([])
@@ -56,6 +56,7 @@ export function loadCatalog(): Promise<void> {
             }
           }
           for (const entry of form.movements ?? []) {
+            if (!isFormMovement(entry)) continue
             if (!knownMovementIds.has(entry.movementId)) {
               console.warn(
                 `Form "${form.id}" references unknown movement "${entry.movementId}".`,
@@ -64,6 +65,11 @@ export function loadCatalog(): Promise<void> {
             if (!te(`direction.${entry.direction}`)) {
               console.warn(
                 `Form "${form.id}" uses unknown direction "${entry.direction}".`,
+              )
+            }
+            if (entry.side && !te(`side.${entry.side}`)) {
+              console.warn(
+                `Form "${form.id}" uses unknown side "${entry.side}".`,
               )
             }
           }

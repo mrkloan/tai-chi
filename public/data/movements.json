@@ -2,7 +2,7 @@
   {
     "id": "commencing",
     "name": {
-      "fr-FR": "Commencement",
+      "fr-FR": "Qi Shi (Ouverture)",
       "en-GB": "Commencing",
       "zh-CN": "起势",
       "uk-UA": "Початок"
@@ -12,10 +12,20 @@
   {
     "id": "part-wild-horses-mane",
     "name": {
-      "fr-FR": "Séparer la crinière du cheval sauvage",
-      "en-GB": "Part the Wild Horse's Mane",
-      "zh-CN": "野马分鬃",
-      "uk-UA": "Розділити гриву дикого коня"
+      "fr-FR": "Séparer la crinière du cheval sauvage (Peng)",
+      "en-GB": "Part the Wild Horse's Mane (Peng)",
+      "zh-CN": "野马分鬃 (掤)",
+      "uk-UA": "Розділити гриву дикого коня (Пен)"
+    },
+    "emoji": "🐎"
+  },
+  {
+    "id": "stroke-horses-mane",
+    "name": {
+      "fr-FR": "Caresser la crinière du cheval",
+      "en-GB": "Stroke the Horse's Mane",
+      "zh-CN": "抚马鬃",
+      "uk-UA": "Гладити гриву коня"
     },
     "emoji": "🐴"
   },
@@ -60,44 +70,44 @@
     "emoji": "🐵"
   },
   {
+    "id": "repulse-the-monkey-in-place",
+    "name": {
+      "fr-FR": "Repousser le singe sur place",
+      "en-GB": "Repulse the Monkey in Place",
+      "zh-CN": "原地倒卷肱",
+      "uk-UA": "Відштовхнути мавпу на місці"
+    },
+    "emoji": "🐵"
+  },
+  {
     "id": "grasp-peacocks-tail",
     "name": {
-      "fr-FR": "Saisir la queue du paon",
-      "en-GB": "Grasp the Peacock's Tail",
-      "zh-CN": "揽雀尾",
-      "uk-UA": "Захопити хвіст павича"
+      "fr-FR": "Saisir la queue du paon (Lu)",
+      "en-GB": "Grasp the Peacock's Tail (Lu)",
+      "zh-CN": "揽雀尾 (履)",
+      "uk-UA": "Захопити хвіст павича (Лу)"
     },
     "emoji": "🦚"
   },
   {
     "id": "single-whip",
     "name": {
-      "fr-FR": "Fouet simple",
+      "fr-FR": "Simple fouet",
       "en-GB": "Single Whip",
       "zh-CN": "单鞭",
       "uk-UA": "Один батіг"
     },
-    "emoji": "🥋"
+    "emoji": "➰"
   },
   {
     "id": "wave-hands-like-clouds",
     "name": {
-      "fr-FR": "Mains comme les nuages",
+      "fr-FR": "Mains comme des nuages",
       "en-GB": "Wave Hands Like Clouds",
       "zh-CN": "云手",
       "uk-UA": "Хвилі руками, немов хмари"
     },
     "emoji": "☁️"
-  },
-  {
-    "id": "high-pat-on-horse",
-    "name": {
-      "fr-FR": "Tape haute sur le cheval",
-      "en-GB": "High Pat on Horse",
-      "zh-CN": "高探马",
-      "uk-UA": "Високе погладжування коня"
-    },
-    "emoji": "🐎"
   },
   {
     "id": "kick-with-heel",
@@ -110,14 +120,14 @@
     "emoji": "🦵"
   },
   {
-    "id": "strike-to-ears",
+    "id": "strike-tiger-ears",
     "name": {
-      "fr-FR": "Frappe aux oreilles avec les deux poings",
-      "en-GB": "Strike to Ears with Both Fists",
+      "fr-FR": "Frapper les oreilles du tigre",
+      "en-GB": "Strike the Tiger's Ears",
       "zh-CN": "双峰贯耳",
-      "uk-UA": "Удар у вуха обома кулаками"
+      "uk-UA": "Вдарити у вуха тигра"
     },
-    "emoji": "🥊"
+    "emoji": "🐯"
   },
   {
     "id": "snake-creeps-down",
@@ -160,19 +170,19 @@
     "emoji": "🪡"
   },
   {
-    "id": "flash-the-arm",
+    "id": "fan-the-back",
     "name": {
-      "fr-FR": "Éclair du bras",
-      "en-GB": "Flash the Arm",
+      "fr-FR": "Dos en éventail",
+      "en-GB": "Fan the Back",
       "zh-CN": "闪通背",
-      "uk-UA": "Блискавка рукою"
+      "uk-UA": "Спина віялом"
     },
-    "emoji": "⚡"
+    "emoji": "🪭"
   },
   {
     "id": "turn-deflect-parry-punch",
     "name": {
-      "fr-FR": "Tourner, dévier vers le bas, parer et frapper",
+      "fr-FR": "Tourner, dévier vers le bas, parer et frapper (La roue du train)",
       "en-GB": "Turn, Deflect Downward, Parry and Punch",
       "zh-CN": "转身搬拦捶",
       "uk-UA": "Повернутися, відвести донизу, відбити й вдарити"
@@ -182,7 +192,7 @@
   {
     "id": "apparent-close-up",
     "name": {
-      "fr-FR": "Fausse fermeture apparente",
+      "fr-FR": "Fermeture en apparence",
       "en-GB": "Apparent Close-Up",
       "zh-CN": "如封似闭",
       "uk-UA": "Удаване закриття"
@@ -190,23 +200,133 @@
     "emoji": "🤝"
   },
   {
-    "id": "cross-hands",
-    "name": {
-      "fr-FR": "Mains croisées",
-      "en-GB": "Cross Hands",
-      "zh-CN": "十字手",
-      "uk-UA": "Схрещені руки"
-    },
-    "emoji": "✖️"
-  },
-  {
     "id": "closing",
     "name": {
-      "fr-FR": "Clôture",
+      "fr-FR": "Sao Shi (Fermeture)",
       "en-GB": "Closing",
       "zh-CN": "收势",
       "uk-UA": "Завершення"
     },
     "emoji": "🙏"
+  },
+  {
+    "id": "press",
+    "name": {
+      "fr-FR": "Presser (Ji)",
+      "en-GB": "Press (Ji)",
+      "zh-CN": "挤",
+      "uk-UA": "Натискати (Цзі)"
+    },
+    "emoji": "🖐️"
+  },
+  {
+    "id": "push",
+    "name": {
+      "fr-FR": "Repousser (An)",
+      "en-GB": "Push (An)",
+      "zh-CN": "按",
+      "uk-UA": "Відштовхувати (Ань)"
+    },
+    "emoji": "🙌"
+  },
+  {
+    "id": "direct-punch",
+    "name": {
+      "fr-FR": "Coup de poing direct",
+      "en-GB": "Direct Punch",
+      "zh-CN": "直拳",
+      "uk-UA": "Прямий удар кулаком"
+    },
+    "emoji": "👊"
+  },
+  {
+    "id": "two-hands-pierce-through",
+    "name": {
+      "fr-FR": "Les deux mains qui transpercent",
+      "en-GB": "Two Hands Pierce Through",
+      "zh-CN": "双贯掌",
+      "uk-UA": "Обидві руки пронизують"
+    },
+    "emoji": "🗡️"
+  },
+  {
+    "id": "parry-punches",
+    "name": {
+      "fr-FR": "Parer les coups de poings",
+      "en-GB": "Parry Punches",
+      "zh-CN": "拦拳",
+      "uk-UA": "Парувати удари кулаками"
+    },
+    "emoji": "🛡️"
+  },
+  {
+    "id": "palm-edge-strike",
+    "name": {
+      "fr-FR": "Frapper avec le tranchant des mains",
+      "en-GB": "Strike with the Edge of the Hands",
+      "zh-CN": "劈掌",
+      "uk-UA": "Удар ребром долоні"
+    },
+    "emoji": "🔪"
+  },
+  {
+    "id": "wu-great-caress",
+    "name": {
+      "fr-FR": "Grand caressage de Wu",
+      "en-GB": "Wu's Great Caress",
+      "zh-CN": "吴氏大抚",
+      "uk-UA": "Велике погладжування У"
+    },
+    "emoji": "🌊"
+  },
+  {
+    "id": "carry-tiger-to-mountain",
+    "name": {
+      "fr-FR": "Porter le tigre sur la montagne",
+      "en-GB": "Carry the Tiger to the Mountain",
+      "zh-CN": "骑虎上山",
+      "uk-UA": "Нести тигра на гору"
+    },
+    "emoji": "🏔️"
+  },
+  {
+    "id": "back-fist-strike",
+    "name": {
+      "fr-FR": "Frapper avec le revers du poing",
+      "en-GB": "Strike with the Back of the Fist",
+      "zh-CN": "背拳",
+      "uk-UA": "Удар тильним боком кулака"
+    },
+    "emoji": "🤜"
+  },
+  {
+    "id": "hand-in-clouds",
+    "name": {
+      "fr-FR": "La main dans les nuages",
+      "en-GB": "The Hand in the Clouds",
+      "zh-CN": "云中手",
+      "uk-UA": "Рука в хмарах"
+    },
+    "emoji": "🌥️"
+  },
+  {
+    "id": "piercing-hand",
+    "name": {
+      "fr-FR": "La main qui transperce",
+      "en-GB": "The Piercing Hand",
+      "zh-CN": "穿手",
+      "uk-UA": "Пронизлива рука"
+    },
+    "emoji": "☝️"
+  },
+  {
+    "id": "strike-water-both-hands",
+    "name": {
+      "fr-FR": "Frapper l'eau des deux mains",
+      "en-GB": "Strike the Water with Both Hands",
+      "zh-CN": "双手击水",
+      "uk-UA": "Ударяти воду обома руками"
+    },
+    "emoji": "💦"
   }
 ]
