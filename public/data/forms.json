@@ -312,6 +312,7 @@
     "youtubeId": "Vn7y2B7hWSk",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
+      { "movementId": "commencing", "direction": "north" },
       { "movementId": "white-crane-spreads-wings", "direction": "north", "side": "right" },
       { "movementId": "white-crane-spreads-wings", "direction": "north", "side": "left" },
       { "movementId": "parry-punches", "direction": "north" },
