@@ -22,13 +22,31 @@
       { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
       { "movementId": "brush-knee-twist-step", "direction": "west", "side": "right" },
       { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+      { "hint": {
+        "fr-FR": "Applatir la main droite",
+        "en-GB": "Flatten the right hand",
+        "zh-CN": "压平右手",
+        "uk-UA": "Випрямити праву руку"
+      } },
       { "movementId": "play-the-lute", "direction": "west" },
       { "movementId": "repulse-the-monkey", "direction": "west", "side": "left" },
       { "movementId": "repulse-the-monkey", "direction": "west", "side": "right" },
+      { "hint": {
+        "fr-FR": "Prendre le ballon à droite",
+        "en-GB": "Take the ball on the right",
+        "zh-CN": "在右侧接球",
+        "uk-UA": "Візьміть м'яч праворуч"
+      } },
       { "movementId": "part-wild-horses-mane", "direction": "west" },
       { "movementId": "grasp-peacocks-tail", "direction": "west" },
       { "movementId": "press", "direction": "west" },
       { "movementId": "push", "direction": "west" },
+      { "hint": {
+        "fr-FR": "Se retourner en ouvrant les bras comme un éventail, et prendre le ballon à gauche",
+        "en-GB": "Turn around while opening the arms like a fan, and take the ball on the left",
+        "zh-CN": "转体时双臂如扇子般展开，并在左侧接球",
+        "uk-UA": "Поверніться, розкриваючи руки як віяло, і візьміть м'яч ліворуч"
+      } },
       { "movementId": "part-wild-horses-mane", "direction": "east" },
       { "movementId": "grasp-peacocks-tail", "direction": "east" },
       { "movementId": "press", "direction": "east" },

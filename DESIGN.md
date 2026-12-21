@@ -24,7 +24,37 @@ Two statically declared JSON documents:
   `{ id, name, emoji }`. Emojis are used instead of images for now (no assets yet);
   an optional `image` field can be added later without changing the forms.
 - `public/data/forms.json` — the forms:
-  `{ id, title, description, emoji, type, families, clubs?, youtubeId?, movements: [{ movementId, direction }] }`
+  `{ id, title, description, emoji, type, families, clubs?, youtubeId?, movements: FormEntry[] }`
+
+### Form entries: movements and hints
+
+The `movements` array on a form is a list of **entries**, each of which is
+either a **movement** or a **hint**, discriminated by which field is present:
+
+- **Movement entry**: `{ movementId, direction, side? }` — references a movement
+  from the vocabulary, with a direction key and an optional side (`left`/`right`)
+  displayed in parentheses after the name.
+- **Hint entry**: `{ hint: LocalizedString }` — a free-form localized text
+  displayed between movements, providing context (breathing cues, key points,
+  transitions). Hints have no number, no emoji, and no direction; they render
+  as a visually distinct block (italic, muted, 💡 icon) in the movement list.
+
+The discriminator is structural: an entry with `movementId` is a movement, an
+entry with `hint` is a hint. Existing forms need no migration — entries without
+a `hint` field are movements. The field name `movements` is kept for backward
+compatibility even though it now also carries hints.
+
+```json
+// forms.json — movements array with interleaved hints
+"movements": [
+  { "movementId": "commencing", "direction": "north" },
+  { "hint": { "fr-FR": "Respirez profondément, ancrez les pieds.", "en-GB": "Breathe deeply, root your feet." } },
+  { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+  { "movementId": "brush-knee-twist-step", "direction": "west", "side": "right" },
+  { "hint": { "fr-FR": "Gardez le dos droit pendant la transition." } },
+  { "movementId": "closing", "direction": "north" }
+]
+```
 
 All user-facing text in the data is a **localized string**: a record keyed by
 locale code (`fr-FR`, `en-GB`, `zh-CN`, `uk-UA`) — see section 4. The **direction
@@ -32,7 +62,9 @@ lives on the form's movement entry**, not on the movement itself: the same movem
 can face different directions in different forms. Directions are a closed
 vocabulary stored as **keys** (`north`, `south`, `east`, `west`, `north-east`,
 `north-west`, `south-east`, `south-west`), translated through the UI messages so
-the JSON stays compact.
+the JSON stays compact. The optional **side** (`left`/`right`) is also a key,
+translated via `side.*` UI messages and displayed in parentheses after the
+movement name.
 
 The **classification** of a form uses the same key pattern:
 
@@ -54,25 +86,29 @@ key is displayed raw as a last resort.
 {
   "id": "part-wild-horses-mane",
   "name": {
-    "fr-FR": "Séparer la crinière du cheval sauvage",
-    "en-GB": "Part the Wild Horse's Mane",
-    "zh-CN": "野马分鬃",
-    "uk-UA": "Розділити гриву дикого коня"
+    "fr-FR": "Séparer la crinière du cheval sauvage (Peng)",
+    "en-GB": "Part the Wild Horse's Mane (Peng)",
+    "zh-CN": "野马分鬃 (掤)",
+    "uk-UA": "Розділити гриву дикого коня (Пен)"
   },
   "emoji": "🐴"
 }
 
 // forms.json
 {
-  "id": "24-form",
-  "title": { "fr-FR": "Forme 24", "en-GB": "24 Form", "zh-CN": "二十四式", "uk-UA": "Форма 24" },
+  "id": "forme-6",
+  "title": { "fr-FR": "Forme 6", "en-GB": "Form 6", "zh-CN": "六式", "uk-UA": "Форма 6" },
   "description": { "fr-FR": "…", "en-GB": "…", "zh-CN": "…", "uk-UA": "…" },
-  "emoji": "☯️",
+  "emoji": "6️⃣",
   "type": "fists",
   "families": ["yang"],
   "clubs": ["efmie"],
-  "youtubeId": "...",
-  "movements": [{ "movementId": "part-wild-horses-mane", "direction": "east" }]
+  "movements": [
+    { "movementId": "commencing", "direction": "north" },
+    { "hint": { "fr-FR": "Respirez profondément.", "en-GB": "Breathe deeply." } },
+    { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
+    { "movementId": "closing", "direction": "north" }
+  ]
 }
 ```
 
@@ -89,9 +125,9 @@ src/
   composables/     # useOnline (connectivity), useFilterSelection (persisted filters), useTheme (persisted theme)
   views/
     HomeView.vue   # filter bar + list of forms: emoji, title, description
-    FormView.vue   # header (emoji, title, chips, description) → YouTube embed → movement list
+    FormView.vue   # header (emoji, title, chips, description) → YouTube embed → entry list (movements + hints)
   components/
-    FormCard.vue, MovementItem.vue, YouTubeFacade.vue, LanguageSelector.vue,
+    FormCard.vue, MovementItem.vue, HintItem.vue, YouTubeFacade.vue, LanguageSelector.vue,
     FormFilters.vue, Chip.vue, ThemeToggle.vue
 public/
   data/forms.json, movements.json
@@ -112,9 +148,12 @@ Flows:
 - **Form page** (`/#/form/:id`): page header with emoji, title, then
   classification chips (type with its emoji, families, clubs) between the
   title and the description; each chip shows its category name (type, family,
-  club — localized) as a hover tooltip; then the list of all movements
-  composing the form, each with emoji, name and direction (specific to this
-  form).
+  club — localized) as a hover tooltip; then the list of all entries
+  composing the form. **Movement entries** render with emoji, name, optional
+  side in parentheses, and direction (specific to this form), numbered
+  sequentially. **Hint entries** render as a visually distinct block —
+  italic, muted color, 💡 icon, no number — interleaved between movements at
+  the position declared in the data.
 - **YouTube embed** (optional per form): rendered between the header and the
   movement list, only when `youtubeId` is present *and* the user is online
   (`navigator.onLine`). Click-to-load facade (thumbnail + play button): no
@@ -146,9 +185,9 @@ Flows:
 - **UI strings**: typed dictionaries in `src/i18n/messages.ts` (every locale must
   define every key — checked at compile time). `t(key)` resolves against the
   active locale, falling back to `fr-FR`.
-- **Content strings** (form titles/descriptions, movement names): localized
-  records in the JSON data. Resolution order: active locale → `fr-FR` → first
-  available locale, so a missing translation never breaks the UI.
+- **Content strings** (form titles/descriptions, movement names, hint text):
+  localized records in the JSON data. Resolution order: active locale → `fr-FR`
+  → first available locale, so a missing translation never breaks the UI.
 - **Directions**: stored as keys on each form movement entry and translated via
   `direction.*` UI messages. The catalog loader warns about unknown direction
   keys (like it does for unknown movement ids); an untranslated key is displayed
@@ -180,7 +219,9 @@ Flows:
   readable sizes — readable outdoors, mid-practice.
 - **Components**: form cards (emoji + title + description, full-width tap targets
   ≥ 48px), movement list items (emoji in a fixed-size circle where an image would
-  go, name + direction), sticky back button on the form page, header with title
+  go, name + optional side in parentheses + direction), hint blocks (💡 icon +
+  italic muted text, no number, visually distinct from movements, full-width),
+  sticky back button on the form page, header with title
   on the left and the language selector on the right, classification chips
   (small rounded labels — type with emoji, family, club — read-only on the form
   page between title and description, with the category name as hover tooltip),

@@ -2,10 +2,12 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import Chip from '../components/Chip.vue'
+import HintItem from '../components/HintItem.vue'
 import MovementItem from '../components/MovementItem.vue'
 import YouTubeFacade from '../components/YouTubeFacade.vue'
 import { useOnline } from '../composables/useOnline'
 import { useCatalog } from '../data/store'
+import { isFormMovement } from '../data/types'
 import { typeEmoji } from '../data/vocabularies'
 import { useI18n } from '../i18n'
 
@@ -18,13 +20,28 @@ const form = computed(() => formById(route.params.id as string))
 
 const errorText = computed(() => (error.value ? t(error.value) : ''))
 
-const movements = computed(() =>
-  (form.value?.movements ?? []).map((entry) => ({
-    direction: entry.direction,
-    side: entry.side,
-    movement: movementById(entry.movementId),
-  })),
-)
+// Map form entries to display data. Hints don't increment the movement number.
+const entries = computed(() => {
+  let movementNumber = 0
+  return (form.value?.movements ?? []).map((entry, index) => {
+    if (isFormMovement(entry)) {
+      movementNumber++
+      return {
+        kind: 'movement' as const,
+        key: `${entry.movementId}-${index}`,
+        number: movementNumber,
+        direction: entry.direction,
+        side: entry.side,
+        movement: movementById(entry.movementId),
+      }
+    }
+    return {
+      kind: 'hint' as const,
+      key: `hint-${index}`,
+      content: entry.hint,
+    }
+  })
+})
 
 // The embed only renders when the form has a video and the user is online.
 const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefined))
@@ -68,13 +85,15 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
     </header>
     <YouTubeFacade v-if="videoId" :video-id="videoId" class="form-video" />
     <ol class="movement-list">
-      <li v-for="(entry, index) in movements" :key="`${entry.movement?.id ?? 'unknown'}-${index}`">
+      <li v-for="entry in entries" :key="entry.key">
         <MovementItem
-          :index="index + 1"
+          v-if="entry.kind === 'movement'"
+          :index="entry.number"
           :movement="entry.movement"
           :direction="entry.direction"
           :side="entry.side"
         />
+        <HintItem v-else :content="entry.content" />
       </li>
     </ol>
   </article>
