@@ -17,6 +17,7 @@
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
+    "youtubeId": "v1LK9rrX4-8",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
@@ -109,6 +110,7 @@
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
+    "youtubeId": "wDchdsmvYrY",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "repulse-the-monkey-in-place", "direction": "north", "side": "right" },
@@ -150,6 +152,7 @@
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
+    "youtubeId": "a6qZnwdir0c",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "part-wild-horses-mane", "direction": "west" },
@@ -189,6 +192,7 @@
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
+    "youtubeId": "l4AlMzUGzdQ",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "stroke-horses-mane", "direction": "east", "side": "right" },
@@ -228,6 +232,7 @@
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
+    "youtubeId": "pmj9OrhwyHo",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "stroke-horses-mane", "direction": "west", "side": "left" },
@@ -265,6 +270,7 @@
     "type": "fists",
     "families": ["yang", "chen"],
     "clubs": ["efmie"],
+    "youtubeId": "JxJjJjJRs84",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "white-crane-spreads-wings", "direction": "west", "side": "right" },
@@ -303,6 +309,7 @@
     "type": "fists",
     "families": ["yang", "chen"],
     "clubs": ["efmie"],
+    "youtubeId": "Vn7y2B7hWSk",
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "white-crane-spreads-wings", "direction": "north", "side": "right" },
