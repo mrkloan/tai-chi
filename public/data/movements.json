@@ -182,7 +182,7 @@
   {
     "id": "turn-deflect-parry-punch",
     "name": {
-      "fr-FR": "Tourner, dévier vers le bas, parer et frapper",
+      "fr-FR": "Tourner, dévier vers le bas, parer et frapper (La roue du train)",
       "en-GB": "Turn, Deflect Downward, Parry and Punch",
       "zh-CN": "转身搬拦捶",
       "uk-UA": "Повернутися, відвести донизу, відбити й вдарити"
@@ -248,5 +248,85 @@
       "uk-UA": "Обидві руки пронизують"
     },
     "emoji": "🗡️"
+  },
+  {
+    "id": "parry-punches",
+    "name": {
+      "fr-FR": "Parer les coups de poings",
+      "en-GB": "Parry Punches",
+      "zh-CN": "拦拳",
+      "uk-UA": "Парувати удари кулаками"
+    },
+    "emoji": "🛡️"
+  },
+  {
+    "id": "palm-edge-strike",
+    "name": {
+      "fr-FR": "Frapper avec le tranchant des mains",
+      "en-GB": "Strike with the Edge of the Hands",
+      "zh-CN": "劈掌",
+      "uk-UA": "Удар ребром долоні"
+    },
+    "emoji": "🔪"
+  },
+  {
+    "id": "wu-great-caress",
+    "name": {
+      "fr-FR": "Grand caressage de Wu",
+      "en-GB": "Wu's Great Caress",
+      "zh-CN": "吴氏大抚",
+      "uk-UA": "Велике погладжування У"
+    },
+    "emoji": "🌊"
+  },
+  {
+    "id": "carry-tiger-to-mountain",
+    "name": {
+      "fr-FR": "Porter le tigre sur la montagne",
+      "en-GB": "Carry the Tiger to the Mountain",
+      "zh-CN": "骑虎上山",
+      "uk-UA": "Нести тигра на гору"
+    },
+    "emoji": "🏔️"
+  },
+  {
+    "id": "back-fist-strike",
+    "name": {
+      "fr-FR": "Frapper avec le revers du poing",
+      "en-GB": "Strike with the Back of the Fist",
+      "zh-CN": "背拳",
+      "uk-UA": "Удар тильним боком кулака"
+    },
+    "emoji": "🤜"
+  },
+  {
+    "id": "hand-in-clouds",
+    "name": {
+      "fr-FR": "La main dans les nuages",
+      "en-GB": "The Hand in the Clouds",
+      "zh-CN": "云中手",
+      "uk-UA": "Рука в хмарах"
+    },
+    "emoji": "🌥️"
+  },
+  {
+    "id": "piercing-hand",
+    "name": {
+      "fr-FR": "La main qui transperce",
+      "en-GB": "The Piercing Hand",
+      "zh-CN": "穿手",
+      "uk-UA": "Пронизлива рука"
+    },
+    "emoji": "☝️"
+  },
+  {
+    "id": "strike-water-both-hands",
+    "name": {
+      "fr-FR": "Frapper l'eau des deux mains",
+      "en-GB": "Strike the Water with Both Hands",
+      "zh-CN": "双手击水",
+      "uk-UA": "Ударяти воду обома руками"
+    },
+    "emoji": "💦"
   }
 ]
