@@ -1,6 +1,6 @@
 [
   {
-    "id": "forme-6",
+    "id": "form-6",
     "title": {
       "fr-FR": "Forme 6",
       "en-GB": "Form 6",
@@ -55,9 +55,9 @@
     ]
   },
   {
-    "id": "forme-6-pedagogique",
+    "id": "form-6-teaching",
     "title": {
-      "fr-FR": "Forme 6 Pédagogique",
+      "fr-FR": "Forme 6 (Pédagogique)",
       "en-GB": "Form 6 (Teaching)",
       "zh-CN": "六式（教学）",
       "uk-UA": "Форма 6 (навчальна)"
@@ -92,7 +92,7 @@
     ]
   },
   {
-    "id": "forme-8",
+    "id": "form-8",
     "title": {
       "fr-FR": "Forme 8",
       "en-GB": "Form 8",
@@ -133,10 +133,10 @@
     ]
   },
   {
-    "id": "8-pas",
+    "id": "the-8-steps",
     "title": {
-      "fr-FR": "8 Pas",
-      "en-GB": "8 Steps",
+      "fr-FR": "Les 8 Pas",
+      "en-GB": "The 8 Steps",
       "zh-CN": "八步",
       "uk-UA": "8 кроків"
     },
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "id": "forme-12",
+    "id": "form-12",
     "title": {
       "fr-FR": "Forme 12",
       "en-GB": "Form 12",
@@ -180,12 +180,12 @@
       "uk-UA": "Форма 12"
     },
     "description": {
-      "fr-FR": "Une forme de 16 mouvements introduisant la grue, les parades et les frappes au tranchant des mains.",
-      "en-GB": "A 16-movement form introducing the crane, parries and palm-edge strikes.",
-      "zh-CN": "一个16动作的套路，介绍白鹤亮翅、拦截与劈掌。",
-      "uk-UA": "Форма з 16 рухів, що вводить журавля, парирування та удари ребром долоні."
+      "fr-FR": "Une forme introduisant la grue, le simple fouet et les nuages.",
+      "en-GB": "A form introducing the crane, single whip and clouds.",
+      "zh-CN": "一个介绍白鹤亮翅、单鞭和云手的套路。",
+      "uk-UA": "Форма, що вводить журавля, один батіг та хмари."
     },
-    "emoji": "🔟",
+    "emoji": "➰",
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
@@ -211,18 +211,18 @@
     ]
   },
   {
-    "id": "forme-8-pedagogique",
+    "id": "form-8-teaching",
     "title": {
-      "fr-FR": "Forme 8 Pédagogique",
+      "fr-FR": "Forme 8 (Pédagogique)",
       "en-GB": "Form 8 (Teaching)",
       "zh-CN": "八式（教学）",
       "uk-UA": "Форма 8 (навчальна)"
     },
     "description": {
-      "fr-FR": "Variante pédagogique de la Forme 8, pour travailler l'apprentissage en miroir.",
-      "en-GB": "Teaching variant of Form 8, for practicing mirrored learning.",
-      "zh-CN": "八式的教学变体，用于练习镜像学习。",
-      "uk-UA": "Навчальний варіант Форми 8 для опрацювання дзеркального навчання."
+      "fr-FR": "Variante pédagogique de la Forme 12, pour travailler l'apprentissage en miroir.",
+      "en-GB": "Teaching variant of Form 12, for practicing mirrored learning.",
+      "zh-CN": "十二式的教学变体，用于练习镜像学习。",
+      "uk-UA": "Навчальний варіант Форми 12 для опрацювання дзеркального навчання."
     },
     "emoji": "📖",
     "type": "fists",
@@ -248,7 +248,7 @@
     ]
   },
   {
-    "id": "forme-12-turquie",
+    "id": "form-12-turkey",
     "title": {
       "fr-FR": "Forme 12 de Turquie",
       "en-GB": "Turkish Form 12",
@@ -256,14 +256,14 @@
       "uk-UA": "Турецька форма 12"
     },
     "description": {
-      "fr-FR": "Une forme de 15 mouvements d'origine turque introduisant le grand caressage de Wu et les navettes.",
-      "en-GB": "A 15-movement form of Turkish origin introducing Wu's Great Caress and shuttles.",
-      "zh-CN": "一个源自土耳其的15动作套路，介绍吴氏大抚与穿梭。",
-      "uk-UA": "Форма з 15 рухів турецького походження, що вводить велике погладжування У та човники."
+      "fr-FR": "Une forme alliant styles Yang et Chen, transmise par un Maître turque, introduisant le grand caressage de Wu et les navettes.",
+      "en-GB": "A form blending Yang and Chen styles, transmitted by a Turkish master, introducing Wu's Great Caress and shuttles.",
+      "zh-CN": "一个融合杨式与陈式的套路，由土耳其师傅传授，介绍吴氏大抚与穿梭。",
+      "uk-UA": "Форма, що поєднує стилі Ян та Чень, передана турецьким майстром, що вводить велике погладжування У та човники."
     },
     "emoji": "🇹🇷",
     "type": "fists",
-    "families": ["yang"],
+    "families": ["yang", "chen"],
     "clubs": ["efmie"],
     "movements": [
       { "movementId": "commencing", "direction": "north" },
@@ -286,7 +286,7 @@
     ]
   },
   {
-    "id": "forme-12-interactive",
+    "id": "form-12-interactive",
     "title": {
       "fr-FR": "Forme 12 (Interactive)",
       "en-GB": "Form 12 (Interactive)",
@@ -294,10 +294,10 @@
       "uk-UA": "Форма 12 (інтерактивна)"
     },
     "description": {
-      "fr-FR": "Une forme interactive de 21 mouvements mêlant les familles Yang et Chen.",
-      "en-GB": "An interactive 21-movement form blending Yang and Chen families.",
-      "zh-CN": "一个21动作的互动套路，融合杨式与陈式。",
-      "uk-UA": "Інтерактивна форма з 21 руху, що поєднує сім'ї Ян та Чень."
+      "fr-FR": "Une forme interactive mêlant les familles Yang et Chen, et faisant travailler dans toutes les directions.",
+      "en-GB": "An interactive form blending Yang and Chen families, working in all directions.",
+      "zh-CN": "一个融合杨式与陈式的互动套路，练习所有方向。",
+      "uk-UA": "Інтерактивна форма, що поєднує сім'ї Ян та Чень, та опрацьовує всі напрямки."
     },
     "emoji": "🎮",
     "type": "fists",
