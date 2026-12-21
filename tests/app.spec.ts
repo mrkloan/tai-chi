@@ -79,29 +79,36 @@ describe('catalog app', () => {
     const wrapper = await mountApp('/')
     const text = wrapper.text()
     expect(text).toContain('Formes')
-    expect(text).toContain('Forme 24')
-    expect(text).toContain('Forme courte débutant')
+    expect(text).toContain('Forme 6')
+    expect(text).toContain('Forme 8')
   })
 
   it('shows the movements of a form with their directions', async () => {
-    const wrapper = await mountApp('/form/beginner-short-form')
+    const wrapper = await mountApp('/form/form-6')
     const text = wrapper.text()
-    expect(text).toContain('Forme courte débutant')
+    expect(text).toContain('Forme 6')
     expect(text).toContain('Séparer la crinière du cheval sauvage')
-    expect(text).toContain('Est')
-    expect(text).toContain('Clôture')
+    expect(text).toContain('Ouest')
+    expect(text).toContain('Sao Shi (Fermeture)')
+  })
+
+  it('shows hints interleaved between movements', async () => {
+    const wrapper = await mountApp('/form/form-6')
+    const text = wrapper.text()
+    expect(text).toContain('Applatir la main droite')
+    expect(text).toContain('Prendre le ballon à droite')
   })
 
   it('offers the video facade on a form with a YouTube id, when online', async () => {
-    const wrapper = await mountApp('/form/24-form')
+    const wrapper = await mountApp('/form/form-6')
     expect(wrapper.text()).toContain('Voir la démonstration')
   })
 
   it('hides the video facade when offline', async () => {
     Object.defineProperty(window.navigator, 'onLine', { value: false, configurable: true })
-    const wrapper = await mountApp('/form/24-form')
+    const wrapper = await mountApp('/form/form-6')
     expect(wrapper.text()).not.toContain('Voir la démonstration')
-    expect(wrapper.text()).toContain('Commencement')
+    expect(wrapper.text()).toContain('Qi Shi (Ouverture)')
   })
 
   it('shows a not-found state for an unknown form', async () => {
@@ -143,15 +150,15 @@ describe('catalog app', () => {
       wrapper.findAll('.filters__button').find((b) => b.text().includes(label))!
     const option = (label: string) =>
       wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
-    // Both catalog forms are "fists"; selecting "Épée" (sword) matches nothing.
+    // All catalog forms are "fists"; selecting "Épée" (sword) matches nothing.
     await button('Type').trigger('click')
     await option('Épée').trigger('click')
     expect(wrapper.text()).toContain('Aucune forme ne correspond')
-    expect(wrapper.text()).not.toContain('Forme 24')
+    expect(wrapper.text()).not.toContain('Forme 6')
     // The popup stays open: adding "Poings" to the same group widens the match (OR).
     await option('Poings').trigger('click')
-    expect(wrapper.text()).toContain('Forme 24')
-    expect(wrapper.text()).toContain('Forme courte débutant')
+    expect(wrapper.text()).toContain('Forme 6')
+    expect(wrapper.text()).toContain('Forme 8')
   })
 
   it('applies every active filter group together (AND across groups)', async () => {
@@ -161,13 +168,14 @@ describe('catalog app', () => {
     const option = (label: string) =>
       wrapper.findAll('.filters__option').find((o) => o.text().includes(label))!
     await button('Type').trigger('click')
-    await option('Poings').trigger('click') // type matches both forms
+    await option('Poings').trigger('click') // type matches all forms
     await button('Famille').trigger('click') // switches to the family dropdown
-    await option('Chen').trigger('click') // family matches none (forms are Yang)
-    expect(wrapper.text()).toContain('Aucune forme ne correspond')
+    await option('Chen').trigger('click') // family matches only form-12-turkey and form-12-interactive
+    expect(wrapper.text()).toContain('Forme 12 de Turquie')
+    expect(wrapper.text()).not.toContain('Forme 6')
     // Deselecting the family option ignores the group again.
     await option('Chen').trigger('click')
-    expect(wrapper.text()).toContain('Forme 24')
+    expect(wrapper.text()).toContain('Forme 6')
   })
 
   it('supports keyboard interaction in the filter dropdowns', async () => {
@@ -228,12 +236,12 @@ describe('catalog app', () => {
       JSON.stringify({ types: ['laser'], families: [], clubs: [] }),
     )
     const wrapper = await mountApp('/')
-    expect(wrapper.text()).toContain('Forme 24')
+    expect(wrapper.text()).toContain('Forme 6')
     expect(wrapper.findAll('.filters__count')).toHaveLength(0)
   })
 
   it('shows classification chips on the form page', async () => {
-    const wrapper = await mountApp('/form/24-form')
+    const wrapper = await mountApp('/form/form-6')
     const labels = wrapper.findAll('.chip').map((c) => c.text())
     expect(labels.some((l) => l.includes('Poings'))).toBe(true)
     expect(labels.some((l) => l.includes('Yang'))).toBe(true)
@@ -275,13 +283,13 @@ describe('i18n', () => {
   })
 
   it('switches the whole UI and content to English when the dropdown changes', async () => {
-    const wrapper = await mountApp('/form/beginner-short-form')
+    const wrapper = await mountApp('/form/form-6')
     await wrapper.find('select.language-selector').setValue('en-GB')
     const text = wrapper.text()
     expect(text).toContain('Taï Chi')
-    expect(text).toContain('Beginner Short Form')
+    expect(text).toContain('Form 6')
     expect(text).toContain("Part the Wild Horse's Mane")
-    expect(text).toContain('East')
+    expect(text).toContain('West')
     expect(text).toContain('Closing')
     expect(text).toContain('← All forms')
     expect((wrapper.find('select.language-selector').element as HTMLSelectElement).value).toBe('en-GB')
@@ -298,25 +306,25 @@ describe('i18n', () => {
     const wrapper = await mountApp('/')
     const text = wrapper.text()
     expect(text).toContain('Форми')
-    expect(text).toContain('Форма 24')
-    expect(text).toContain('Коротка форма для початківців')
+    expect(text).toContain('Форма 6')
+    expect(text).toContain('Форма 8')
     expect((wrapper.find('select.language-selector').element as HTMLSelectElement).value).toBe('uk-UA')
   })
 
   it('supports Chinese (standard Mandarin)', async () => {
     localStorage.setItem('taichi-forms-locale', 'zh-CN')
-    const wrapper = await mountApp('/form/24-form')
+    const wrapper = await mountApp('/form/form-6')
     const text = wrapper.text()
-    expect(text).toContain('二十四式')
+    expect(text).toContain('六式')
     expect(text).toContain('野马分鬃')
-    expect(text).toContain('东')
+    expect(text).toContain('西')
     expect(text).toContain('观看演示')
   })
 
   it('ignores a stored value that is not a supported locale', async () => {
     localStorage.setItem('taichi-forms-locale', 'de-DE')
     const wrapper = await mountApp('/')
-    expect(wrapper.text()).toContain('Forme 24')
+    expect(wrapper.text()).toContain('Forme 6')
   })
 
   it('updates the document language and title with the locale', async () => {
