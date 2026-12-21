@@ -21,6 +21,7 @@ const errorText = computed(() => (error.value ? t(error.value) : ''))
 const movements = computed(() =>
   (form.value?.movements ?? []).map((entry) => ({
     direction: entry.direction,
+    side: entry.side,
     movement: movementById(entry.movementId),
   })),
 )
@@ -68,7 +69,12 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
     <YouTubeFacade v-if="videoId" :video-id="videoId" class="form-video" />
     <ol class="movement-list">
       <li v-for="(entry, index) in movements" :key="`${entry.movement?.id ?? 'unknown'}-${index}`">
-        <MovementItem :index="index + 1" :movement="entry.movement" :direction="entry.direction" />
+        <MovementItem
+          :index="index + 1"
+          :movement="entry.movement"
+          :direction="entry.direction"
+          :side="entry.side"
+        />
       </li>
     </ol>
   </article>

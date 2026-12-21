@@ -22,6 +22,11 @@ export interface FormMovement {
    * Direction is specific to this form, not to the movement itself.
    */
   readonly direction: string
+  /**
+   * Optional side key (left, right), translated via the `side.*` UI messages.
+   * Displayed in parentheses after the movement name when specified.
+   */
+  readonly side?: string
 }
 
 export interface Form {

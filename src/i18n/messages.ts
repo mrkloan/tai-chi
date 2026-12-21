@@ -40,6 +40,8 @@ const frFR = {
   'direction.north-west': 'Nord-Ouest',
   'direction.south-east': 'Sud-Est',
   'direction.south-west': 'Sud-Ouest',
+  'side.left': 'gauche',
+  'side.right': 'droite',
 }
 
 export type MessageKey = keyof typeof frFR
@@ -82,6 +84,8 @@ const enGB: Record<MessageKey, string> = {
   'direction.north-west': 'North-West',
   'direction.south-east': 'South-East',
   'direction.south-west': 'South-West',
+  'side.left': 'left',
+  'side.right': 'right',
 }
 
 const zhCN: Record<MessageKey, string> = {
@@ -122,6 +126,8 @@ const zhCN: Record<MessageKey, string> = {
   'direction.north-west': '西北',
   'direction.south-east': '东南',
   'direction.south-west': '西南',
+  'side.left': '左',
+  'side.right': '右',
 }
 
 const ukUA: Record<MessageKey, string> = {
@@ -162,6 +168,8 @@ const ukUA: Record<MessageKey, string> = {
   'direction.north-west': 'Північний захід',
   'direction.south-east': 'Південний схід',
   'direction.south-west': 'Південний захід',
+  'side.left': 'ліва',
+  'side.right': 'права',
 }
 
 export const MESSAGES: Record<Locale, Record<MessageKey, string>> = {

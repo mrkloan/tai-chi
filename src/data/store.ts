@@ -66,6 +66,11 @@ export function loadCatalog(): Promise<void> {
                 `Form "${form.id}" uses unknown direction "${entry.direction}".`,
               )
             }
+            if (entry.side && !te(`side.${entry.side}`)) {
+              console.warn(
+                `Form "${form.id}" uses unknown side "${entry.side}".`,
+              )
+            }
           }
         }
       } catch (e) {

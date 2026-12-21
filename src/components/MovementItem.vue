@@ -8,6 +8,7 @@ const props = defineProps<{
   index: number
   movement: Movement | undefined
   direction: string
+  side?: string
 }>()
 
 const { t, te, resolveLocalized } = useI18n()
@@ -21,6 +22,13 @@ const directionLabel = computed(() => {
   const key = `direction.${props.direction}`
   return te(key) ? t(key as MessageKey) : props.direction
 })
+
+// Optional side (left/right), displayed in parentheses after the name.
+const sideLabel = computed(() => {
+  if (!props.side) return ''
+  const key = `side.${props.side}`
+  return te(key) ? t(key as MessageKey) : props.side
+})
 </script>
 
 <template>
@@ -33,7 +41,7 @@ const directionLabel = computed(() => {
       {{ movement?.emoji ?? '❓' }}
     </span>
     <span class="movement-item__body">
-      <span class="movement-item__name">{{ name }}</span>
+      <span class="movement-item__name">{{ name }}<template v-if="sideLabel"> ({{ sideLabel }})</template></span>
       <span class="movement-item__direction">{{ directionLabel }}</span>
     </span>
   </div>
