@@ -28,3 +28,27 @@ jobs:
         run: npm run test
       - name: Build
         run: npm run build
+      - name: Upload Pages artifact
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy-pr:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages-pr
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
