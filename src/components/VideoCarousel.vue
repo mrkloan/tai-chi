@@ -100,6 +100,7 @@ function onKeydown(event: KeyboardEvent) {
   flex: 0 0 100%;
   scroll-snap-align: start;
   min-width: 0;
+  padding-inline: calc(var(--space) * 0.25);
 }
 
 .video-carousel__controls {
