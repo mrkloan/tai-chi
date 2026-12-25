@@ -13,6 +13,9 @@ See [DESIGN.md](DESIGN.md) for the full design.
   classification chips between the title and description.
 - Light/dark theme toggle in the header, persisted across launches and
   defaulting to the system preference.
+- YouTube demonstration videos on each form page — a single video renders as
+  a plain embed; multiple videos are shown in a swipeable carousel with
+  prev/next navigation.
 
 ## Install the app on your phone
 
@@ -27,7 +30,7 @@ screen and launches fullscreen.
 Home Screen** → **Add**. Launch it from the home screen like a native app.
 
 After the first online visit, the catalog works fully offline (airplane mode
-included); only the YouTube demonstration video needs connectivity. Updates are
+included); only the YouTube demonstration videos need connectivity. Updates are
 applied automatically on the next launch.
 
 ## Develop
@@ -49,7 +52,8 @@ Everything is statically declared in two JSON files — no code change needed:
 - `public/data/forms.json` — the forms: `id`, `title`, `description`, `emoji`,
   `type` (one of `qi-gong`, `fists`, `sword`, `staff`, `fan`), `families` (one or
   more of `yang`, `chen`), optional `clubs` (currently `efmie`), optional
-  `youtubeId`, and the ordered `movements` list. Each movement entry references a
+  `youtubeIds` (array of YouTube video ids, displayed as a carousel when there
+  are multiple), and the ordered `movements` list. Each movement entry references a
   `movementId` and carries its own `direction`, specific to that form. The allowed
   classification keys and the type emojis live in `src/data/vocabularies.ts`;
   their labels are translated in the UI like `direction` (see below).
@@ -61,7 +65,7 @@ to French. `direction` is a key (`north`, `south`, `east`, `west`, `north-east`,
 `north-west`, `south-east`, `south-west`) translated in the UI — see
 [DESIGN.md](DESIGN.md) section 4 for details and how to add a locale.
 
-The sample data (especially the directions and the YouTube video id) is a
+The sample data (especially the directions and the YouTube video ids) is a
 placeholder: the club should review and replace it with its own practice
 conventions and videos.
 

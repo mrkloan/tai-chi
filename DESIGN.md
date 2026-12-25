@@ -24,7 +24,7 @@ Two statically declared JSON documents:
   `{ id, name, emoji }`. Emojis are used instead of images for now (no assets yet);
   an optional `image` field can be added later without changing the forms.
 - `public/data/forms.json` — the forms:
-  `{ id, title, description, emoji, type, families, clubs?, youtubeId?, movements: FormEntry[] }`
+  `{ id, title, description, emoji, type, families, clubs?, youtubeIds?, movements: FormEntry[] }`
 
 ### Form entries: movements and hints
 
@@ -81,6 +81,17 @@ The allowed keys and the type emojis are declared in a typed vocabulary module
 it does for unknown direction keys and movement ids); an unknown or untranslated
 key is displayed raw as a last resort.
 
+### Video carousel
+
+A form can reference **multiple YouTube videos** via the optional `youtubeIds`
+field — an array of video id strings (replacing the previous single `youtubeId`
+string). When a form has more than one video, they are displayed in a **carousel**
+on the form page: a horizontally scrollable row of video facades with snap
+points, one video visible at a time. When a form has exactly one video, it
+renders as a single embed (no carousel chrome). The legacy `youtubeId` (singular)
+field is still accepted at load time and normalized into `youtubeIds` for
+backward compatibility with existing data.
+
 ```json
 // movements.json
 {
@@ -103,6 +114,7 @@ key is displayed raw as a last resort.
   "type": "fists",
   "families": ["yang"],
   "clubs": ["efmie"],
+  "youtubeIds": ["v1LK9rrX4-8", "abc123def45"],
   "movements": [
     { "movementId": "commencing", "direction": "north" },
     { "hint": { "fr-FR": "Respirez profondément.", "en-GB": "Breathe deeply." } },
@@ -125,10 +137,10 @@ src/
   composables/     # useOnline (connectivity), useFilterSelection (persisted filters), useTheme (persisted theme)
   views/
     HomeView.vue   # filter bar + list of forms: emoji, title, description
-    FormView.vue   # header (emoji, title, chips, description) → YouTube embed → entry list (movements + hints)
+    FormView.vue   # header (emoji, title, chips, description) → video carousel → entry list (movements + hints)
   components/
-    FormCard.vue, MovementItem.vue, HintItem.vue, YouTubeFacade.vue, LanguageSelector.vue,
-    FormFilters.vue, Chip.vue, ThemeToggle.vue
+    FormCard.vue, MovementItem.vue, HintItem.vue, YouTubeFacade.vue, VideoCarousel.vue,
+    LanguageSelector.vue, FormFilters.vue, Chip.vue, ThemeToggle.vue
 public/
   data/forms.json, movements.json
 ```
@@ -148,18 +160,25 @@ Flows:
 - **Form page** (`/#/form/:id`): page header with emoji, title, then
   classification chips (type with its emoji, families, clubs) between the
   title and the description; each chip shows its category name (type, family,
-  club — localized) as a hover tooltip; then the list of all entries
+  club — localized) as a hover tooltip; then the video carousel (when the
+  form has videos and the user is online); then the list of all entries
   composing the form. **Movement entries** render with emoji, name, optional
   side in parentheses, and direction (specific to this form), numbered
   sequentially. **Hint entries** render as a visually distinct block —
   italic, muted color, 💡 icon, no number — interleaved between movements at
   the position declared in the data.
-- **YouTube embed** (optional per form): rendered between the header and the
-  movement list, only when `youtubeId` is present *and* the user is online
-  (`navigator.onLine`). Click-to-load facade (thumbnail + play button): no
-  YouTube iframe or JS loads until the user taps play.
+- **Video carousel** (optional per form): rendered between the header and the
+  movement list, only when `youtubeIds` is non-empty *and* the user is online
+  (`navigator.onLine`). Each video uses the same click-to-load facade as
+  before (thumbnail + play button): no YouTube iframe or JS loads until the
+  user taps play. When there are **multiple videos**, they are laid out in a
+  horizontally scrollable row with CSS scroll-snap (one video per "page"),
+  with prev/next navigation buttons and a position indicator (e.g. "1 / 3").
+  When there is **exactly one video**, it renders as a plain single embed
+  with no carousel chrome. Swiping and arrow-key navigation are supported.
 - **Offline**: the service worker precaches the entire app (shell + JSON). The
-  only online-dependent feature is the YouTube embed, which degrades gracefully.
+  only online-dependent feature is the video carousel, which degrades gracefully
+  (hidden entirely when offline).
 
 ## 4. Internationalization (i18n)
 
@@ -225,9 +244,12 @@ Flows:
   on the left and the language selector on the right, classification chips
   (small rounded labels — type with emoji, family, club — read-only on the form
   page between title and description, with the category name as hover tooltip),
-  and the homepage filter bar (three
+  the homepage filter bar (three
   compact dropdowns on a single row, each opening a multi-select option list
-  with checkmarks; the button shows the selected count, tap targets ≥ 48px).
+  with checkmarks; the button shows the selected count, tap targets ≥ 48px),
+  and the video carousel (horizontal scroll-snap row of YouTube facades with
+  prev/next buttons and a position indicator, shown only when a form has
+  multiple videos; a single video renders without carousel chrome).
 - **Icons**: emoji only in the UI — no icon library (flags included). The app
   icon itself (favicon + PWA icons) is the ☯️ emoji: `favicon.svg` renders it
   as centered SVG text; the PNG icons are generated from an embedded master
