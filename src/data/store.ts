@@ -36,7 +36,13 @@ export function loadCatalog(): Promise<void> {
         if (!Array.isArray(formsData) || !Array.isArray(movementsData)) {
           throw new CatalogError('errorFormat')
         }
-        forms.value = formsData as Form[]
+        const loadedForms = formsData as Form[]
+        // Normalize legacy singular `youtubeId` into `youtubeIds` array.
+        forms.value = loadedForms.map((form) =>
+          form.youtubeId && !form.youtubeIds
+            ? { ...form, youtubeIds: [form.youtubeId] }
+            : form,
+        )
         movements.value = movementsData as Movement[]
         // Warn about references to unknown movements or directions so data
         // editors notice typos.

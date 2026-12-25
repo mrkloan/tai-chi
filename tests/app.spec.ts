@@ -100,7 +100,7 @@ describe('catalog app', () => {
   })
 
   it('offers the video facade on a form with a YouTube id, when online', async () => {
-    const wrapper = await mountApp('/form/form-6')
+    const wrapper = await mountApp('/form/form-8')
     expect(wrapper.text()).toContain('Voir la démonstration')
   })
 
@@ -109,6 +109,94 @@ describe('catalog app', () => {
     const wrapper = await mountApp('/form/form-6')
     expect(wrapper.text()).not.toContain('Voir la démonstration')
     expect(wrapper.text()).toContain('Qi Shi (Ouverture)')
+  })
+
+  it('renders a single video without carousel chrome', async () => {
+    const wrapper = await mountApp('/form/form-8')
+    expect(wrapper.find('.video-carousel').exists()).toBe(false)
+    expect(wrapper.find('.youtube-facade').exists()).toBe(true)
+    expect(wrapper.text()).toContain('Voir la démonstration')
+  })
+
+  it('renders a carousel with navigation when a form has multiple videos', async () => {
+    const wrapper = await mountApp('/form/form-6')
+    const carousel = wrapper.find('.video-carousel')
+    expect(carousel.exists()).toBe(true)
+    // One slide per video id.
+    expect(wrapper.findAll('.video-carousel__slide')).toHaveLength(3)
+    // Position indicator starts at 1 / 3.
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('1 / 3')
+    // Prev is disabled on the first slide, next is enabled.
+    const navButtons = wrapper.findAll('.video-carousel__nav')
+    expect(navButtons).toHaveLength(2)
+    expect(navButtons[0].attributes('disabled')).toBeDefined()
+    expect(navButtons[1].attributes('disabled')).toBeUndefined()
+  })
+
+  it('updates the position indicator on scroll', async () => {
+    const wrapper = await mountApp('/form/form-6')
+    const track = wrapper.find('.video-carousel__track')
+    Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })
+    // Simulate scrolling to the second slide.
+    Object.defineProperty(track.element, 'scrollLeft', { value: 600, configurable: true })
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('2 / 3')
+    const navButtons = wrapper.findAll('.video-carousel__nav')
+    expect(navButtons[0].attributes('disabled')).toBeUndefined()
+    // Scroll to the last slide: next becomes disabled.
+    Object.defineProperty(track.element, 'scrollLeft', { value: 1200, configurable: true })
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('3 / 3')
+    expect(navButtons[1].attributes('disabled')).toBeDefined()
+    // Scroll back to the first slide.
+    Object.defineProperty(track.element, 'scrollLeft', { value: 0, configurable: true })
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('1 / 3')
+    expect(navButtons[0].attributes('disabled')).toBeDefined()
+  })
+
+  it('navigates the carousel with the next/prev buttons', async () => {
+    const wrapper = await mountApp('/form/form-6')
+    const track = wrapper.find('.video-carousel__track')
+    Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })
+    const navButtons = wrapper.findAll('.video-carousel__nav')
+    // Clicking next scrolls the track; jsdom lacks smooth scroll so the
+    // component falls back to setting scrollLeft directly.
+    await navButtons[1].trigger('click')
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('2 / 3')
+    await navButtons[1].trigger('click')
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('3 / 3')
+    expect(navButtons[1].attributes('disabled')).toBeDefined()
+    await navButtons[0].trigger('click')
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('2 / 3')
+  })
+
+  it('supports keyboard navigation in the carousel', async () => {
+    const wrapper = await mountApp('/form/form-6')
+    const carousel = wrapper.find('.video-carousel')
+    const track = wrapper.find('.video-carousel__track')
+    Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })
+    await carousel.trigger('keydown', { key: 'ArrowRight' })
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('2 / 3')
+    await carousel.trigger('keydown', { key: 'ArrowLeft' })
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('1 / 3')
+  })
+
+  it('normalizes a legacy singular youtubeId into youtubeIds', async () => {
+    const legacyForms = [
+      { ...forms[0], youtubeIds: undefined, youtubeId: 'v1LK9rrX4-8' },
+    ]
+    stubFetchWith(legacyForms, movements)
+    const wrapper = await mountApp('/form/form-6')
+    // Single legacy id renders as a plain embed, not a carousel.
+    expect(wrapper.find('.video-carousel').exists()).toBe(false)
+    expect(wrapper.find('.youtube-facade').exists()).toBe(true)
+    expect(wrapper.text()).toContain('Voir la démonstration')
   })
 
   it('shows a not-found state for an unknown form', async () => {

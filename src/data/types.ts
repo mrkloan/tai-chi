@@ -46,6 +46,16 @@ export function isFormMovement(entry: FormEntry): entry is FormMovement {
   return 'movementId' in entry
 }
 
+/**
+ * Resolves the list of YouTube video ids for a form, normalizing the legacy
+ * singular `youtubeId` field into `youtubeIds` for backward compatibility.
+ */
+export function formVideoIds(form: Form): readonly string[] {
+  if (form.youtubeIds && form.youtubeIds.length > 0) return form.youtubeIds
+  if (form.youtubeId) return [form.youtubeId]
+  return []
+}
+
 export interface Form {
   readonly id: string
   readonly title: LocalizedString
@@ -57,7 +67,12 @@ export interface Form {
   readonly families: readonly string[]
   /** Optional club keys (currently efmie), translated via `club.*` messages. */
   readonly clubs?: readonly string[]
-  /** Optional YouTube video id; the embed only shows when online. */
+  /**
+   * Optional YouTube video ids; the embed(s) only show when online.
+   * Multiple ids render as a carousel; a single id renders as a plain embed.
+   */
+  readonly youtubeIds?: readonly string[]
+  /** @deprecated Legacy single video id, normalized into `youtubeIds` at load time. */
   readonly youtubeId?: string
   readonly movements: readonly FormEntry[]
 }

@@ -4,10 +4,10 @@ import { RouterLink, useRoute } from 'vue-router'
 import Chip from '../components/Chip.vue'
 import HintItem from '../components/HintItem.vue'
 import MovementItem from '../components/MovementItem.vue'
-import YouTubeFacade from '../components/YouTubeFacade.vue'
+import VideoCarousel from '../components/VideoCarousel.vue'
 import { useOnline } from '../composables/useOnline'
 import { useCatalog } from '../data/store'
-import { isFormMovement } from '../data/types'
+import { formVideoIds, isFormMovement } from '../data/types'
 import { typeEmoji } from '../data/vocabularies'
 import { useI18n } from '../i18n'
 
@@ -43,8 +43,8 @@ const entries = computed(() => {
   })
 })
 
-// The embed only renders when the form has a video and the user is online.
-const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefined))
+// The embed only renders when the form has videos and the user is online.
+const videoIds = computed(() => (isOnline.value && form.value ? formVideoIds(form.value) : []))
 </script>
 
 <template>
@@ -83,7 +83,7 @@ const videoId = computed(() => (isOnline.value ? form.value?.youtubeId : undefin
       </div>
       <p class="form-header__description">{{ resolveLocalized(form.description) }}</p>
     </header>
-    <YouTubeFacade v-if="videoId" :video-id="videoId" class="form-video" />
+    <VideoCarousel v-if="videoIds.length > 0" :video-ids="videoIds" class="form-video" />
     <ol class="movement-list">
       <li v-for="entry in entries" :key="entry.key">
         <MovementItem
