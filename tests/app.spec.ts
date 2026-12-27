@@ -104,6 +104,24 @@ describe('catalog app', () => {
     expect(wrapper.text()).toContain('Voir la démonstration')
   })
 
+  it('shows a direct thumbnail without loading the player before interaction', async () => {
+    const wrapper = await mountApp('/form/form-8')
+    const thumbnail = wrapper.find('.youtube-facade__thumbnail')
+    expect(thumbnail.exists()).toBe(true)
+    expect(thumbnail.attributes('src')).toBe(
+      'https://i.ytimg.com/vi/wDchdsmvYrY/hqdefault.jpg',
+    )
+    expect(thumbnail.attributes('alt')).toBe('')
+    expect(thumbnail.attributes('loading')).toBe('lazy')
+    expect(thumbnail.attributes('referrerpolicy')).toBe('no-referrer')
+    expect(wrapper.find('iframe').exists()).toBe(false)
+
+    await wrapper.find('.youtube-facade__poster').trigger('click')
+    expect(wrapper.find('iframe').attributes('src')).toBe(
+      'https://www.youtube-nocookie.com/embed/wDchdsmvYrY?autoplay=1&rel=0',
+    )
+  })
+
   it('hides the video facade when offline', async () => {
     Object.defineProperty(window.navigator, 'onLine', { value: false, configurable: true })
     const wrapper = await mountApp('/form/form-6')

@@ -11,6 +11,7 @@ const playing = ref(false)
 const embedUrl = computed(
   () => `https://www.youtube-nocookie.com/embed/${props.videoId}?autoplay=1&rel=0`,
 )
+const thumbnailUrl = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqdefault.jpg`)
 </script>
 
 <template>
@@ -30,6 +31,13 @@ const embedUrl = computed(
       :aria-label="t('playDemo')"
       @click="playing = true"
     >
+      <img
+        class="youtube-facade__thumbnail"
+        :src="thumbnailUrl"
+        alt=""
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      />
       <span class="youtube-facade__play" aria-hidden="true">▶</span>
       <span class="youtube-facade__label">{{ t('watchDemo') }}</span>
     </button>
@@ -67,7 +75,18 @@ const embedUrl = computed(
   justify-content: center;
 }
 
+.youtube-facade__thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .youtube-facade__play {
+  position: relative;
+  z-index: 1;
   width: 64px;
   height: 64px;
   border-radius: 50%;
@@ -82,6 +101,7 @@ const embedUrl = computed(
 
 .youtube-facade__label {
   position: absolute;
+  z-index: 1;
   left: 0;
   right: 0;
   bottom: 0;
