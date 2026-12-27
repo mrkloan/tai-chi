@@ -55,7 +55,7 @@ jobs:
       - name: Validate OpenSpec artifacts
         run: openspec validate --all --strict
       - name: Report archive gate check
-        run: bash .github/scripts/report-archive-gate.sh
+        run: bash .github/workflows/scripts/report-archive-gate.sh
 
   deploy-pr:
     if: github.event.pull_request.head.repo.full_name == github.repository
