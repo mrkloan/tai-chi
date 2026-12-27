@@ -36,8 +36,13 @@ jobs:
 
   openspec:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
     env:
       OPENSPEC_TELEMETRY: 0
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -49,14 +54,8 @@ jobs:
         run: bash .agents/skills/openspec-bootstrap/install.sh
       - name: Validate OpenSpec artifacts
         run: openspec validate --all --strict
-      - name: Block merge on unarchived changes
-        run: |
-          count=$(openspec list --json | jq '.changes | length')
-          if [ "$count" -gt 0 ]; then
-            echo "::error::${count} unarchived OpenSpec change(s) found. Archive them (openspec archive) in this PR before merging."
-            openspec list
-            exit 1
-          fi
+      - name: Report archive gate check
+        run: bash .github/scripts/report-archive-gate.sh
 
   deploy-pr:
     if: github.event.pull_request.head.repo.full_name == github.repository

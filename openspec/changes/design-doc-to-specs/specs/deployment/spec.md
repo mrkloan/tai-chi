@@ -38,9 +38,15 @@ and build pass. Pull requests from forks SHALL NOT deploy a preview.
 - **THEN** tests and build run but no preview is deployed
 
 ### Requirement: Spec validation gate
-Pull requests SHALL be validated against the OpenSpec specs, and the
-validation SHALL fail while unarchived changes exist.
+Pull requests SHALL be validated against the OpenSpec specs. While
+unarchived changes exist, a dedicated archive gate check SHALL remain
+pending, blocking the merge without failing the CI run.
 
 #### Scenario: Unarchived change
 - **WHEN** a pull request contains unarchived OpenSpec changes
-- **THEN** the spec validation check fails until the changes are archived
+- **THEN** the archive gate check stays pending until the changes are
+  archived, and the CI run itself does not fail
+
+#### Scenario: Archived state
+- **WHEN** no unarchived changes exist
+- **THEN** the archive gate check reports success
