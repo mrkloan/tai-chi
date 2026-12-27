@@ -46,7 +46,7 @@ jobs:
         with:
           node-version: 26
       - name: Install OpenSpec CLI
-        run: npm install -g @fission-ai/openspec@2.4.2
+        run: bash .agents/skills/openspec-bootstrap/install.sh
       - name: Validate OpenSpec artifacts
         run: openspec validate --all --strict
       - name: Block merge on unarchived changes

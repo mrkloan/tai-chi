@@ -15,7 +15,7 @@ Guidance for AI coding agents working in this repository.
 
 Before any OpenSpec work, execute the **openspec-bootstrap** skill: read
 `.agents/skills/openspec-bootstrap/SKILL.md` and follow its steps. It
-installs the pinned OpenSpec CLI (`2.4.2`) idempotently. If the install
+installs the pinned OpenSpec CLI idempotently. If the install
 fails, fall back to plain Markdown edits of `openspec/` artifacts and state
 that CLI validation could not be run — CI validates regardless.
 
