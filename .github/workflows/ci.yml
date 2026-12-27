@@ -34,6 +34,30 @@ jobs:
         with:
           path: dist
 
+  openspec:
+    runs-on: ubuntu-latest
+    env:
+      OPENSPEC_TELEMETRY: 0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install OpenSpec CLI
+        run: npm install -g @fission-ai/openspec@2.4.2
+      - name: Validate OpenSpec artifacts
+        run: openspec validate --all --strict
+      - name: Block merge on unarchived changes
+        run: |
+          count=$(openspec list --json | jq '.changes | length')
+          if [ "$count" -gt 0 ]; then
+            echo "::error::${count} unarchived OpenSpec change(s) found. Archive them (openspec archive) in this PR before merging."
+            openspec list
+            exit 1
+          fi
+
   deploy-pr:
     if: github.event.pull_request.head.repo.full_name == github.repository
     needs: test-and-build
