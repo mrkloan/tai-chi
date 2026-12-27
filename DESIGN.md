@@ -169,9 +169,15 @@ Flows:
   the position declared in the data.
 - **Video carousel** (optional per form): rendered between the header and the
   movement list, only when `youtubeIds` is non-empty *and* the user is online
-  (`navigator.onLine`). Each video uses the same click-to-load facade as
-  before (thumbnail + play button): no YouTube iframe or JS loads until the
-  user taps play. When there are **multiple videos**, they are laid out in a
+  (`navigator.onLine`). Each video uses a click-to-load facade with a
+  lazy-loaded thumbnail from `https://i.ytimg.com/vi/<videoId>/hqdefault.jpg`
+  (`referrerpolicy="no-referrer"`), a play button, and a caption. No YouTube
+  iframe or player JS loads until the user taps play; the player then uses
+  `youtube-nocookie.com`. The thumbnail is still a third-party Google request:
+  this avoids loading the YouTube player by default, but does not guarantee
+  that the thumbnail host sets no cookies. A strict no-third-party-cookie
+  guarantee would require serving build-time thumbnail copies from the app's
+  own origin. When there are **multiple videos**, they are laid out in a
   horizontally scrollable row with CSS scroll-snap (one video per "page"),
   with prev/next navigation buttons and a position indicator (e.g. "1 / 3").
   When there is **exactly one video**, it renders as a plain single embed
