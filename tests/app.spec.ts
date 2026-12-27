@@ -67,6 +67,18 @@ async function mountApp(initialPath: string) {
   return wrapper
 }
 
+async function mountMultiVideoForm() {
+  stubFetchWith(
+    forms.map((form) =>
+      form.id === 'form-6'
+        ? { ...form, youtubeIds: ['v1LK9rrX4-8', 'wDchdsmvYrY', 'a6qZnwdir0c'] }
+        : form,
+    ),
+    movements,
+  )
+  return mountApp('/form/form-6')
+}
+
 describe('catalog app', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -129,15 +141,18 @@ describe('catalog app', () => {
     expect(wrapper.text()).toContain('Qi Shi (Ouverture)')
   })
 
-  it('renders a single video without carousel chrome', async () => {
-    const wrapper = await mountApp('/form/form-8')
+  it('renders only the initial video on form 6 without carousel chrome', async () => {
+    const wrapper = await mountApp('/form/form-6')
     expect(wrapper.find('.video-carousel').exists()).toBe(false)
     expect(wrapper.find('.youtube-facade').exists()).toBe(true)
+    expect(wrapper.find('.youtube-facade__thumbnail').attributes('src')).toBe(
+      'https://i.ytimg.com/vi/v1LK9rrX4-8/hqdefault.jpg',
+    )
     expect(wrapper.text()).toContain('Voir la démonstration')
   })
 
   it('renders a carousel with navigation when a form has multiple videos', async () => {
-    const wrapper = await mountApp('/form/form-6')
+    const wrapper = await mountMultiVideoForm()
     const carousel = wrapper.find('.video-carousel')
     expect(carousel.exists()).toBe(true)
     // One slide per video id.
@@ -152,7 +167,7 @@ describe('catalog app', () => {
   })
 
   it('updates the position indicator on scroll', async () => {
-    const wrapper = await mountApp('/form/form-6')
+    const wrapper = await mountMultiVideoForm()
     const track = wrapper.find('.video-carousel__track')
     Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })
     // Simulate scrolling to the second slide.
@@ -174,7 +189,7 @@ describe('catalog app', () => {
   })
 
   it('navigates the carousel with the next/prev buttons', async () => {
-    const wrapper = await mountApp('/form/form-6')
+    const wrapper = await mountMultiVideoForm()
     const track = wrapper.find('.video-carousel__track')
     Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })
     const navButtons = wrapper.findAll('.video-carousel__nav')
@@ -193,7 +208,7 @@ describe('catalog app', () => {
   })
 
   it('supports keyboard navigation in the carousel', async () => {
-    const wrapper = await mountApp('/form/form-6')
+    const wrapper = await mountMultiVideoForm()
     const carousel = wrapper.find('.video-carousel')
     const track = wrapper.find('.video-carousel__track')
     Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })

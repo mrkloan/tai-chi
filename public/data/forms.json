@@ -17,7 +17,7 @@
     "type": "fists",
     "families": ["yang"],
     "clubs": ["efmie"],
-    "youtubeIds": ["v1LK9rrX4-8", "wDchdsmvYrY", "a6qZnwdir0c"],
+    "youtubeIds": ["v1LK9rrX4-8"],
     "movements": [
       { "movementId": "commencing", "direction": "north" },
       { "movementId": "brush-knee-twist-step", "direction": "west", "side": "left" },
