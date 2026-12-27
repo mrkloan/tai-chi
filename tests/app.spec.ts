@@ -126,6 +126,9 @@ describe('catalog app', () => {
     expect(thumbnail.attributes('alt')).toBe('')
     expect(thumbnail.attributes('loading')).toBe('lazy')
     expect(thumbnail.attributes('referrerpolicy')).toBe('no-referrer')
+    expect(wrapper.find('.youtube-facade__poster').attributes('aria-label')).toBe(
+      'Lire la vidéo de démonstration de la forme',
+    )
     expect(wrapper.find('iframe').exists()).toBe(false)
 
     await wrapper.find('.youtube-facade__poster').trigger('click')
@@ -157,6 +160,13 @@ describe('catalog app', () => {
     expect(carousel.exists()).toBe(true)
     // One slide per video id.
     expect(wrapper.findAll('.video-carousel__slide')).toHaveLength(3)
+    expect(
+      wrapper.findAll('.youtube-facade__poster').map((poster) => poster.attributes('aria-label')),
+    ).toEqual([
+      'Lire la vidéo de démonstration de la forme 1/3',
+      'Lire la vidéo de démonstration de la forme 2/3',
+      'Lire la vidéo de démonstration de la forme 3/3',
+    ])
     // Position indicator starts at 1 / 3.
     expect(wrapper.find('.video-carousel__indicator').text()).toBe('1 / 3')
     // Prev is disabled on the first slide, next is enabled.
@@ -218,6 +228,58 @@ describe('catalog app', () => {
     await carousel.trigger('keydown', { key: 'ArrowLeft' })
     await track.trigger('scroll')
     expect(wrapper.find('.video-carousel__indicator').text()).toBe('1 / 3')
+  })
+
+  it('stops playback when leaving the active slide', async () => {
+    const wrapper = await mountMultiVideoForm()
+    await wrapper.findAll('.youtube-facade__poster')[0].trigger('click')
+    expect(wrapper.findAll('iframe')).toHaveLength(1)
+    expect(wrapper.find('iframe').attributes('src')).toContain('/v1LK9rrX4-8?')
+
+    const track = wrapper.find('.video-carousel__track')
+    Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })
+    Object.defineProperty(track.element, 'scrollLeft', {
+      value: 600,
+      configurable: true,
+      writable: true,
+    })
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('2 / 3')
+    expect(wrapper.findAll('iframe')).toHaveLength(0)
+    expect(wrapper.findAll('.youtube-facade__poster')).toHaveLength(3)
+
+    await wrapper.findAll('.youtube-facade__poster')[0].trigger('click')
+    expect(wrapper.findAll('iframe')).toHaveLength(0)
+    await wrapper.findAll('.youtube-facade__poster')[1].trigger('click')
+    expect(wrapper.findAll('iframe')).toHaveLength(1)
+    expect(wrapper.find('iframe').attributes('src')).toContain('/wDchdsmvYrY?')
+
+    Object.defineProperty(track.element, 'scrollLeft', {
+      value: 0,
+      configurable: true,
+      writable: true,
+    })
+    await track.trigger('scroll')
+    expect(wrapper.findAll('iframe')).toHaveLength(0)
+  })
+
+  it('resets position when the video list changes', async () => {
+    vi.resetModules()
+    const { default: VideoCarousel } = await import('../src/components/VideoCarousel.vue')
+    const wrapper = mount(VideoCarousel, { props: { videoIds: ['a', 'b', 'c'] } })
+    const track = wrapper.find('.video-carousel__track')
+    Object.defineProperty(track.element, 'clientWidth', { value: 600, configurable: true })
+    Object.defineProperty(track.element, 'scrollLeft', {
+      value: 1200,
+      configurable: true,
+      writable: true,
+    })
+    await track.trigger('scroll')
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('3 / 3')
+
+    await wrapper.setProps({ videoIds: ['x', 'y'] })
+    expect(wrapper.find('.video-carousel__indicator').text()).toBe('1 / 2')
+    expect(track.element.scrollLeft).toBe(0)
   })
 
   it('normalizes a legacy singular youtubeId into youtubeIds', async () => {

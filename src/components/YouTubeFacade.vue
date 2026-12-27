@@ -1,8 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from '../i18n'
 
-const props = defineProps<{ videoId: string }>()
+const props = withDefaults(
+  defineProps<{
+    videoId: string
+    active?: boolean
+    videoIndex?: number
+    videoCount?: number
+  }>(),
+  { active: true, videoIndex: 0, videoCount: 1 },
+)
 
 const { t } = useI18n()
 
@@ -12,6 +20,26 @@ const embedUrl = computed(
   () => `https://www.youtube-nocookie.com/embed/${props.videoId}?autoplay=1&rel=0`,
 )
 const thumbnailUrl = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqdefault.jpg`)
+
+function withPosition(label: string) {
+  return props.videoCount > 1
+    ? `${label} ${props.videoIndex + 1}/${props.videoCount}`
+    : label
+}
+
+const playLabel = computed(() => withPosition(t('playDemo')))
+const frameTitle = computed(() => withPosition(t('videoTitle')))
+
+watch(
+  () => props.active,
+  (active) => {
+    if (!active) playing.value = false
+  },
+)
+
+function play() {
+  if (props.active) playing.value = true
+}
 </script>
 
 <template>
@@ -19,7 +47,7 @@ const thumbnailUrl = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqd
     <iframe
       v-if="playing"
       :src="embedUrl"
-      :title="t('videoTitle')"
+      :title="frameTitle"
       allow="autoplay; encrypted-media; picture-in-picture"
       allowfullscreen
       class="youtube-facade__frame"
@@ -28,8 +56,8 @@ const thumbnailUrl = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqd
       v-else
       type="button"
       class="youtube-facade__poster"
-      :aria-label="t('playDemo')"
-      @click="playing = true"
+      :aria-label="playLabel"
+      @click="play"
     >
       <img
         class="youtube-facade__thumbnail"

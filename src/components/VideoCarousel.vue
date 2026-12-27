@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import YouTubeFacade from './YouTubeFacade.vue'
 import { useI18n } from '../i18n'
 
@@ -10,6 +10,14 @@ const { t } = useI18n()
 const isCarousel = computed(() => props.videoIds.length > 1)
 const currentIndex = ref(0)
 const track = ref<HTMLElement | null>(null)
+
+watch(
+  () => props.videoIds,
+  () => {
+    currentIndex.value = 0
+    if (track.value) track.value.scrollLeft = 0
+  },
+)
 
 function goTo(index: number) {
   const el = track.value
@@ -53,8 +61,13 @@ function onKeydown(event: KeyboardEvent) {
   <YouTubeFacade v-if="!isCarousel && videoIds.length === 1" :video-id="videoIds[0]" />
   <div v-else-if="isCarousel" class="video-carousel" @keydown="onKeydown">
     <div ref="track" class="video-carousel__track" @scroll.passive="onScroll">
-      <div v-for="id in videoIds" :key="id" class="video-carousel__slide">
-        <YouTubeFacade :video-id="id" />
+      <div v-for="(id, index) in videoIds" :key="id" class="video-carousel__slide">
+        <YouTubeFacade
+          :video-id="id"
+          :active="index === currentIndex"
+          :video-index="index"
+          :video-count="videoIds.length"
+        />
       </div>
     </div>
     <div class="video-carousel__controls">

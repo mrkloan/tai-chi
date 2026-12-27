@@ -83,7 +83,12 @@ const videoIds = computed(() => (isOnline.value && form.value ? formVideoIds(for
       </div>
       <p class="form-header__description">{{ resolveLocalized(form.description) }}</p>
     </header>
-    <VideoCarousel v-if="videoIds.length > 0" :video-ids="videoIds" class="form-video" />
+    <VideoCarousel
+      v-if="videoIds.length > 0"
+      :key="form.id"
+      :video-ids="videoIds"
+      class="form-video"
+    />
     <ol class="movement-list">
       <li v-for="entry in entries" :key="entry.key">
         <MovementItem

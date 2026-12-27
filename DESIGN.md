@@ -182,6 +182,10 @@ Flows:
   with prev/next navigation buttons and a position indicator (e.g. "1 / 3").
   When there is **exactly one video**, it renders as a plain single embed
   with no carousel chrome. Swiping and arrow-key navigation are supported.
+  Only the active slide can start playback; leaving a slide resets its player
+  so audio does not continue offscreen. Each play control's accessible name
+  and iframe title includes its position (for example, `1/3`). Changing forms
+  or replacing the video list resets the carousel position.
 - **Offline**: the service worker precaches the entire app (shell + JSON). The
   only online-dependent feature is the video carousel, which degrades gracefully
   (hidden entirely when offline).

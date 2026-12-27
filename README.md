@@ -13,9 +13,9 @@ See [DESIGN.md](DESIGN.md) for the full design.
   classification chips between the title and description.
 - Light/dark theme toggle in the header, persisted across launches and
   defaulting to the system preference.
-- YouTube demonstration videos on each form page — a single video renders as
-  a plain embed; multiple videos are shown in a swipeable carousel with
-  prev/next navigation.
+- YouTube demonstration videos on form pages that provide them — a single video
+  renders as a plain embed; multiple videos are shown in a swipeable carousel
+  with prev/next navigation.
 
 ## Install the app on your phone
 
