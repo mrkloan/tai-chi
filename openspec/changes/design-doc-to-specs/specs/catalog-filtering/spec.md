@@ -20,7 +20,8 @@ be localized.
 ### Requirement: Multi-select interaction
 Each dropdown SHALL open a multi-select option list: options stay checked and
 the list stays open while toggling, and the dropdown button SHALL show the
-number of selected values. Tap targets SHALL be at least 48px.
+number of selected values when at least one is selected. Tap targets SHALL be
+at least 48px.
 
 #### Scenario: Toggling several options
 - **WHEN** a user toggles several options in one dropdown

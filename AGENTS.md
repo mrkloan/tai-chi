@@ -5,7 +5,8 @@ Guidance for AI coding agents working in this repository.
 ## Project
 
 - Vue 3 + Vite + TypeScript PWA: a multilingual Taï Chi forms catalog.
-  Static data lives in `public/data/*.json`; see `README.md` and `DESIGN.md`.
+  Static data lives in `public/data/*.json`; see `README.md` and
+  `openspec/specs/`.
 - Commands: `npm ci` (install), `npm run test` (Vitest), `npm run build`
   (type-check + production build). Run both before pushing.
 - Deployment: pushes to `main` trigger `.github/workflows/deploy.yml`

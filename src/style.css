@@ -1,4 +1,4 @@
-/* Design tokens — see DESIGN.md section 5. */
+/* Design tokens — see openspec/specs/theming/spec.md. */
 :root {
   color-scheme: light;
   --accent: #b03a2e;

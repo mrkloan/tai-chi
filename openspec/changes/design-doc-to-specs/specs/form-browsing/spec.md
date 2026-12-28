@@ -39,8 +39,9 @@ family, club) as a hover tooltip.
   its category tooltip
 
 ### Requirement: Movement entry rendering
-Movement entries SHALL render with the movement emoji, localized name,
-optional side in parentheses after the name, and the form-specific direction.
+Movement entries SHALL render with the movement's emoji (or its optional
+image when present), localized name, optional side in parentheses after the
+name, and the form-specific direction.
 Movements SHALL be numbered sequentially; hint entries SHALL NOT increment
 the numbering.
 
