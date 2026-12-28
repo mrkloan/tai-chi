@@ -34,6 +34,29 @@ jobs:
         with:
           path: dist
 
+  openspec-validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    env:
+      OPENSPEC_TELEMETRY: 0
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Install OpenSpec CLI
+        run: bash .agents/skills/openspec-bootstrap/install.sh
+      - name: Validate OpenSpec artifacts
+        run: openspec validate --all --strict
+      - name: Report archive gate check
+        run: bash .github/workflows/scripts/openspec-archive-gate.sh
+
   deploy-pr:
     if: github.event.pull_request.head.repo.full_name == github.repository
     needs: test-and-build

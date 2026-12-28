@@ -2,7 +2,7 @@
 
 Mobile-first, offline-capable catalog of Taï Chi forms for the club. Vue 3 + Vite +
 TypeScript, static JSON data, deployed to GitHub Pages via GitHub Actions.
-See [DESIGN.md](DESIGN.md) for the full design.
+Behavior is specified in the OpenSpec capability specs under `openspec/specs/`.
 
 ## Features
 
@@ -62,8 +62,9 @@ The app is available in French (default), English, Chinese and Ukrainian. All
 user-facing text in the data (`name`, `title`, `description`) is a record keyed
 by locale (`fr-FR`, `en-GB`, `zh-CN`, `uk-UA`); a missing translation falls back
 to French. `direction` is a key (`north`, `south`, `east`, `west`, `north-east`,
-`north-west`, `south-east`, `south-west`) translated in the UI — see
-[DESIGN.md](DESIGN.md) section 4 for details and how to add a locale.
+`north-west`, `south-east`, `south-west`) translated in the UI — see the
+[internationalization spec](openspec/specs/internationalization/spec.md) for
+details and how to add a locale.
 
 The sample data (especially the directions and the YouTube video ids) is a
 placeholder: the club should review and replace it with its own practice
@@ -80,9 +81,7 @@ https://github.com/twitter/twemoji), recolored to the app accent color. Re-run
 
 ## Deploy
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the app and
-publishes it to GitHub Pages. One-time setup in the repository settings:
-**Settings → Pages → Source: "GitHub Actions"**. The site is published at
-`https://<owner>.github.io/<repo>/` — the Vite `base` in `vite.config.ts`
-(`/tai-chi/`) must match the repository name. If a **custom domain** is
-configured later in **Settings → Pages**, change `base` back to `'/'`.
+One-time setup in the repository settings:
+**Settings → Pages → Source: "GitHub Actions"**. The build and publish
+pipeline, base-path convention, and PR previews are specified in
+`openspec/specs/deployment/spec.md`.

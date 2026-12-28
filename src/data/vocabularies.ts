@@ -1,5 +1,5 @@
 /**
- * Closed classification vocabularies (see DESIGN.md section 2).
+ * Closed classification vocabularies (see openspec/specs/catalog-data/spec.md).
  * Labels are translated via the `type.*`, `family.*` and `club.*` UI messages.
  */
 
