@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Reports the "OpenSpec archive gate" check run for the current head SHA.
+# Reports the "openspec-archive-gate" check run for the current head SHA.
 # Option 2: the check stays in_progress (permanently pending) while
 # unarchived changes exist, and completes as success once they are archived.
 # The workflow job itself stays green; the merge block is carried by the
 # pending check, not by a CI failure.
 set -euo pipefail
 
-CHECK_NAME="OpenSpec archive gate"
+CHECK_NAME="openspec-archive-gate"
 REPO="${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
 HEAD_SHA="${HEAD_SHA:?HEAD_SHA is required}"
 

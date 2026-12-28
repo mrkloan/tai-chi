@@ -29,10 +29,10 @@ that CLI validation could not be run — CI validates regardless.
   no code edits) → `openspec-apply-change` (implementation) →
   `openspec-archive-change` (archive + merge specs).
 - **Archive before merge**: CI runs `openspec validate --all --strict` and
-  reports an **OpenSpec archive gate** check that stays pending while any
+  reports an **openspec-archive-gate** check that stays pending while any
   unarchived change exists (a merge block shown as "Expected", not a CI
-  failure; see the `openspec` job in `.github/workflows/ci.yml`). Include
-  the archive in the same PR as the implementation.
+  failure; see the `openspec-validate` job in `.github/workflows/ci.yml`).
+  Include the archive in the same PR as the implementation.
 - OpenSpec-generated skills are refreshed with `openspec update`, not
   hand-edited. Custom skills (like `openspec-bootstrap`) are maintained
   directly.
